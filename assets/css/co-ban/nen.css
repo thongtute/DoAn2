@@ -1,0 +1,26 @@
+/* =========================================================
+   co-ban/nen.css
+   Nền trang, phông chữ và các lớp tiện ích nhỏ riêng của dự án
+   (.fs-xs, .fs-sm, .mono, .num, .neg, .pos, .text-brand, .note-db…).
+   ========================================================= */
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: .925rem;
+}
+
+.fw-600 { font-weight: 600; }
+.fs-xs { font-size: .75rem; }
+.fs-sm { font-size: .85rem; }
+.mono { font-family: var(--font-mono); }
+.num, .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.neg { color: var(--red); }
+.pos { color: var(--green); }
+.text-brand { color: var(--brand) !important; }
+.bg-brand-soft { background: var(--brand-soft) !important; }
+/* Khối tóm tắt bên phải dính theo khi cuộn (lập hợp đồng, lập hóa đơn, thanh lý) – gắn trên .card */
+.sticky-side { position: sticky; top: calc(var(--topbar-h) + 1rem); }
+
+/* ---------- Ghi chú "giao diện đi trước CSDL" (README – Góp ý CSDL) ---------- */
+.note-db { font-size: .75rem; color: var(--amber); }
