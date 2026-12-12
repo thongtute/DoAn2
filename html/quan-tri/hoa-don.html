@@ -213,7 +213,7 @@ UI.page(() => {
         <td>${UI.st(s)}${ck ? `<div class="cach-tren-nho"><span class="tag"><i class="ic ic-hourglass-split"></i>${ck} CK chờ xác nhận</span></div>` : ''}</td>
         <td class="actions-col">
           ${ck ? `<a class="nut nut-nho nut-nhe" href="xac-nhan-thanh-toan.html">Xác nhận CK</a>` : cl ? `<button class="nut nut-nho nut-nhe" data-thu="${h.MaHoaDon}">Thu tiền</button>` : lanCuoi ? `<a class="nut nut-nho nut-nhat" href="../in/phieu-thu.html?id=${lanCuoi.MaThanhToan}" target="_blank" title="In phiếu thu"><i class="ic ic-printer"></i></a>` : ''}
-          <div class="nhom-nut">
+          <div class="cum-nut">
             <a class="nut nut-nho nut-nhat" href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}" title="Xem"><i class="ic ic-eye"></i></a>
             <button class="nut nut-nho nut-nhat menu-tha-nut menu-tha-nut-tach" data-mo="menu-tha" aria-label="Thêm"></button>
             <ul class="menu-tha-noi-dung menu-tha-phai">
