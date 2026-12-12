@@ -2,7 +2,7 @@
    css/khach/hop-dong.css – riêng cho html/khach/hop-dong.html
    Lớp của trang: .khu-tieu-de-trang, .khu-thong-tin-hop-dong, .khu-dieu-khoan, .khu-phu-luc
    Lớp JS: .tieu-de-hop-dong, .phu-de-hop-dong, .nut-in-hop-dong (đặt href), .trang-thai-hop-dong-chi-tiet,
-     .bang-thong-tin-hop-dong, .dieu-khoan (khối thu gọn, bật/tắt bằng data-target), .noi-dung-dieu-khoan,
+     .bang-thong-tin-hop-dong, .dieu-khoan (khối thu gọn, bật/tắt bằng data-dich), .noi-dung-dieu-khoan,
      .so-phu-luc, .than-bang-phu-luc
    ========================================================= */
 .noi-dung-dieu-khoan { white-space: pre-line; }
