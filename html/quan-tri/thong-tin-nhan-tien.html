@@ -201,7 +201,7 @@ UI.page(() => {
     const cu = DB.ttntHienTai();
     $('.than-bang-lich-su-tt').innerHTML = DB.all('ThongTinNhanTien').slice().sort((a, b) => b.NgayCapNhat.localeCompare(a.NgayCapNhat) || b.MaTTNT - a.MaTTNT).map(t => {
       const n = DB.where('HoaDon', h => h.MaTTNT === t.MaTTNT).length;
-      return `<tr class="${t === cu ? '' : 'row-muted'}"><td>${UI.date(t.NgayCapNhat)}</td><td>${e(t.NganHang)} · …${e(t.SoTaiKhoan.slice(-4))}<div class="cell-sub">${n} hóa đơn dùng tài khoản này</div></td><td>${t === cu ? '<span class="trang-thai trang-thai-xanh">Đang dùng</span>' : '<span class="trang-thai trang-thai-xam">Cũ</span>'}</td></tr>`;
+      return `<tr class="${t === cu ? '' : 'row-muted'}"><td>${UI.date(t.NgayCapNhat)}</td><td>${e(t.NganHang)} · …${e(t.SoTaiKhoan.slice(-4))}<div class="cell-sub">${n} hóa đơn dùng tài khoản này</div></td><td>${t === cu ? '<span class="trang-thai trang-thai-xanh-la">Đang dùng</span>' : '<span class="trang-thai trang-thai-xam">Cũ</span>'}</td></tr>`;
     }).join('');
   }
   f.addEventListener('input', xemTruoc);
