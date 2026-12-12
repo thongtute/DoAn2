@@ -9,7 +9,7 @@
      .oc-chi-tiet-su-co (.ct-tieu-de-su-co, .ct-phu-su-co, .ct-noi-dung-su-co)
    ========================================================= */
 .khu-danh-sach-su-co { padding: 0; }
-.khu-danh-sach-su-co .card { border: 0; }
+.khu-danh-sach-su-co .the { border: 0; }
 .nhom-ngan { width: auto; }
 .mo-ta-su-co { white-space: pre-line; }
 .oc-chi-tiet-su-co { width: min(460px, 100%); }
