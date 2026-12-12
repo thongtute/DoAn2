@@ -2,7 +2,7 @@
    css/quan-tri/day-tro.css – riêng cho html/quan-tri/day-tro.html
    Lớp của trang: .khu-tieu-de, .khu-danh-sach, .anh-day-tro (ảnh thẻ dãy), .anh-day-tro-nho (ảnh trong hộp thoại)
    Lớp JS: .tom-tat-day-tro, .o-tim-day-tro, .nut-them-day-tro, .danh-sach-day-tro (vẽ lại),
-     .md-day-tro (.form-day-tro, .anh-hien-tai, .nut-xoa-anh)
+     .md-day-tro (.bieu-mau-day-tro, .anh-hien-tai, .nut-xoa-anh)
    ========================================================= */
 .anh-day-tro { height: 140px; }
 .anh-day-tro-nho { height: 80px; width: 110px; }
