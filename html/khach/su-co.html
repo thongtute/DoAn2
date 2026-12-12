@@ -30,8 +30,8 @@
     <div class="hosokhach">
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Khách</span>
-      <a class="btn-hoso" href="thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so" href="thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -49,14 +49,14 @@
           <div class="nhom-menu">Phòng đang thuê</div>
           <a class="menu-item" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng của tôi</a>
           <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem badge rounded-pill text-bg-danger d-none" data-dem="hoa-don"></span></a>
+          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
           <a class="menu-item active" href="su-co.html"><i class="ic ic-tools"></i>Sự cố</a>
         </div>
         <!--[JS] .chi-khach-chua-thue: dòng gợi ý; bị xóa khi khách đã đứng tên hợp đồng-->
-        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle me-1"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
+        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle cach-phai-nho"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
         <div class="chan-menu-trai">
-          <a href="../../index.html"><i class="ic ic-search me-1"></i>Tìm phòng trống</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng trống</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -70,85 +70,85 @@
               <h2 class="tieu-de-su-co">Sự cố</h2>
               <p>Báo hỏng hóc, mất điện, rò nước… và theo dõi đến khi xử lý xong.</p>
             </div>
-            <div class="actions"><button class="btn btn-primary" data-toggle="modal" data-target=".md-bao-su-co"><i class="ic ic-plus-lg me-1"></i>Báo sự cố</button></div>
+            <div class="actions"><button class="nut nut-chinh" data-mo="hop-thoai" data-dich=".md-bao-su-co"><i class="ic ic-plus-lg cach-phai-nho"></i>Báo sự cố</button></div>
           </div>
         </div>
 
         <!--khu danh sách. [JS] .thanh-tab-su-co: hai tab "Đang mở" và "Tất cả" (kèm số đếm); .danh-sach-su-co: thẻ từng sự cố-->
         <div class="o-khung khu-danh-sach-su-co">
-          <ul class="nav tabs-line mb-3 thanh-tab-su-co"></ul>
-          <div class="d-grid gap-3 danh-sach-su-co"></div>
+          <ul class="tab-thanh tab-gach-chan cach-duoi-trung thanh-tab-su-co"></ul>
+          <div class="xep-luoi khoang-trung danh-sach-su-co"></div>
         </div>
 
       </div>
     </div>
   </div>
 
-  <!--Hộp thoại báo sự cố. [JS] .md-bao-su-co: script đặt lại form khi mở; .bao-tieu-de ghi tên phòng; .form-bao-su-co: UI.form() gửi báo cáo-->
-  <div class="modal fade md-bao-su-co" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-bao-su-co" novalidate>
-        <div class="modal-header">
-          <h5 class="modal-title bao-tieu-de">Báo sự cố</h5>
-          <button type="button" class="btn-close" data-dismiss="modal"></button>
+  <!--Hộp thoại báo sự cố. [JS] .md-bao-su-co: script đặt lại form khi mở; .bao-tieu-de ghi tên phòng; .bieu-mau-bao-su-co: UI.form() gửi báo cáo-->
+  <div class="hop-thoai mo-dan md-bao-su-co" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-bao-su-co" novalidate>
+        <div class="hop-thoai-dau">
+          <h5 class="hop-thoai-tieu-de bao-tieu-de">Báo sự cố</h5>
+          <button type="button" class="nut-dong" data-dong="hop-thoai"></button>
         </div>
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <label class="form-label" for="bao-loai">Loại sự cố <span class="req">*</span></label>
-              <select class="form-select" id="bao-loai" name="LoaiSuCo" required>
+        <div class="hop-thoai-than">
+          <div class="hang hang-cach-trung">
+            <div class="cot-1-2-sm">
+              <label class="nhan-o" for="bao-loai">Loại sự cố <span class="req">*</span></label>
+              <select class="o-chon" id="bao-loai" name="LoaiSuCo" required>
                 <option value="">– Chọn –</option><option>Điện</option><option>Nước</option><option>Thiết bị</option><option>Internet</option><option>Khác</option>
               </select>
             </div>
-            <div class="col-sm-6">
-              <span class="form-label d-block">Mức độ</span>
-              <div class="d-flex gap-3 pt-1">
-                <label class="form-check"><input class="form-check-input" type="radio" name="MucDo" value="Thường" checked><span class="form-check-label">Thường</span></label>
-                <label class="form-check"><input class="form-check-input" type="radio" name="MucDo" value="Khẩn cấp"><span class="form-check-label text-danger fw-semibold">Khẩn cấp</span></label>
+            <div class="cot-1-2-sm">
+              <span class="nhan-o khoi">Mức độ</span>
+              <div class="xep-hang khoang-trung dem-tren-nho">
+                <label class="o-tick"><input class="o-tick-nut" type="radio" name="MucDo" value="Thường" checked><span class="o-tick-nhan">Thường</span></label>
+                <label class="o-tick"><input class="o-tick-nut" type="radio" name="MucDo" value="Khẩn cấp"><span class="o-tick-nhan chu-do dam-vua">Khẩn cấp</span></label>
               </div>
             </div>
-            <div class="col-12">
-              <label class="form-label" for="bao-tieu-de-su-co">Tiêu đề <span class="req">*</span></label>
-              <input class="form-control" id="bao-tieu-de-su-co" name="TieuDe" maxlength="200" placeholder="VD: Ổ cắm cạnh giường bị chập" required>
+            <div class="cot-het">
+              <label class="nhan-o" for="bao-tieu-de-su-co">Tiêu đề <span class="req">*</span></label>
+              <input class="o-nhap" id="bao-tieu-de-su-co" name="TieuDe" maxlength="200" placeholder="VD: Ổ cắm cạnh giường bị chập" required>
             </div>
-            <div class="col-12">
-              <label class="form-label" for="bao-mo-ta">Mô tả chi tiết <span class="req">*</span></label>
-              <textarea class="form-control" id="bao-mo-ta" name="MoTa" rows="3" placeholder="Xảy ra từ khi nào, ở vị trí nào…" required></textarea>
+            <div class="cot-het">
+              <label class="nhan-o" for="bao-mo-ta">Mô tả chi tiết <span class="req">*</span></label>
+              <textarea class="o-nhap" id="bao-mo-ta" name="MoTa" rows="3" placeholder="Xảy ra từ khi nào, ở vị trí nào…" required></textarea>
             </div>
-            <div class="col-12">
-              <span class="form-label d-block">Ảnh minh họa</span>
-              <label class="dropzone d-block"><i class="ic ic-camera"></i>Chọn một hoặc nhiều ảnh (tối đa 4)<input type="file" name="AnhSuCo" accept="image/*" multiple class="d-none"></label>
+            <div class="cot-het">
+              <span class="nhan-o khoi">Ảnh minh họa</span>
+              <label class="dropzone khoi"><i class="ic ic-camera"></i>Chọn một hoặc nhiều ảnh (tối đa 4)<input type="file" name="AnhSuCo" accept="image/*" multiple class="an"></label>
             </div>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
-          <button class="btn btn-primary">Gửi báo cáo</button>
+        <div class="hop-thoai-chan">
+          <button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button>
+          <button class="nut nut-chinh">Gửi báo cáo</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!--Hộp thoại hủy báo cáo: bắt buộc có lý do. [JS] .chon-ly-do-huy: chọn lý do thường gặp thì điền vào ô lý do; .form-huy-su-co: UI.form() gửi-->
-  <div class="modal fade md-huy-su-co" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-huy-su-co" novalidate>
-        <div class="modal-header"><h5 class="modal-title">Hủy báo cáo sự cố</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <label class="form-label" for="ly-do-huy">Lý do hủy <span class="req">*</span></label>
-          <select class="form-select mb-2 chon-ly-do-huy" aria-label="Lý do thường gặp">
+  <!--Hộp thoại hủy báo cáo: bắt buộc có lý do. [JS] .chon-ly-do-huy: chọn lý do thường gặp thì điền vào ô lý do; .bieu-mau-huy-su-co: UI.form() gửi-->
+  <div class="hop-thoai mo-dan md-huy-su-co" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-huy-su-co" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Hủy báo cáo sự cố</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
+          <label class="nhan-o" for="ly-do-huy">Lý do hủy <span class="req">*</span></label>
+          <select class="o-chon cach-duoi-vua chon-ly-do-huy" aria-label="Lý do thường gặp">
             <option value="">– Chọn lý do thường gặp –</option><option>Đã tự khắc phục được.</option><option>Báo nhầm.</option><option>Báo trùng sự cố khác.</option>
           </select>
-          <textarea class="form-control" id="ly-do-huy" name="LyDoHuy" rows="2" maxlength="255" required></textarea>
+          <textarea class="o-nhap" id="ly-do-huy" name="LyDoHuy" rows="2" maxlength="255" required></textarea>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Đóng</button><button class="btn btn-danger">Hủy báo cáo</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Đóng</button><button class="nut nut-do">Hủy báo cáo</button></div>
       </form>
     </div>
   </div>
 
   <!--Hộp thoại xem ảnh lớn. [JS] .anh-lon: script đặt đường dẫn ảnh khi bấm vào ảnh nhỏ-->
-  <div class="modal fade md-xem-anh" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-body p-2 text-center"><img class="anh-lon" alt=""></div></div></div>
+  <div class="hop-thoai mo-dan md-xem-anh" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung hop-thoai-giua hop-thoai-rong"><div class="hop-thoai-noi-dung"><div class="hop-thoai-than dem-vua chu-giua"><img class="anh-lon" alt=""></div></div></div>
   </div>
 
   <!--chân trang-->
@@ -201,40 +201,40 @@ UI.page(() => {
     UI.tabs($('.thanh-tab-su-co'), [['mo', 'Đang mở', mo.length], ['tat-ca', 'Tất cả', all.length]], tab, k => { tab = k; render(); });
     const list = tab === 'mo' ? mo : all;
     if (!list.length) {
-      $('.danh-sach-su-co').innerHTML = `<div class="o-khung"><div class="empty"><i class="ic ic-emoji-smile"></i><div class="fw-semibold text-body">${tab === 'mo' ? 'Không có sự cố nào đang mở' : 'Chưa có sự cố nào'}</div><div>Có hỏng hóc gì, bấm “Báo sự cố” để nhân viên xử lý.</div></div></div>`;
+      $('.danh-sach-su-co').innerHTML = `<div class="o-khung"><div class="empty"><i class="ic ic-emoji-smile"></i><div class="dam-vua chu-thuong">${tab === 'mo' ? 'Không có sự cố nào đang mở' : 'Chưa có sự cố nào'}</div><div>Có hỏng hóc gì, bấm “Báo sự cố” để nhân viên xử lý.</div></div></div>`;
       return;
     }
     $('.danh-sach-su-co').innerHTML = list.map(x => {
       const anh = DB.where('AnhSuCo', a => a.MaSuCo === x.MaSuCo);
       const idx = BUOC.indexOf(x.TrangThai);
       const steps = x.TrangThai === 'Đã hủy'
-        ? `<ol class="progress-steps cancelled my-3"><li class="done">Chờ tiếp nhận</li><li class="current">Đã hủy</li></ol>`
-        : `<ol class="progress-steps my-3">${BUOC.map((b, i) => `<li class="${i < idx || x.TrangThai === 'Đã xử lý' ? 'done' : i === idx ? 'current' : ''}">${b}</li>`).join('')}</ol>`;
+        ? `<ol class="thanh-tien-do-steps cancelled cach-doc-trung"><li class="done">Chờ tiếp nhận</li><li class="current">Đã hủy</li></ol>`
+        : `<ol class="thanh-tien-do-steps cach-doc-trung">${BUOC.map((b, i) => `<li class="${i < idx || x.TrangThai === 'Đã xử lý' ? 'done' : i === idx ? 'current' : ''}">${b}</li>`).join('')}</ol>`;
       let info = '';
-      if (x.TrangThai === 'Đang xử lý') info = `<div class="p-3 rounded-3 bg-light fs-sm">
-          <div><i class="ic ic-person-gear me-1 text-muted"></i>Người xử lý: <b>${e(x.NguoiXuLy)}</b>${x.SdtNguoiXuLy ? ' · ' + e(UI.fmtPhone(x.SdtNguoiXuLy)) : ''}</div>
-          <div><i class="ic ic-calendar-check me-1 text-muted"></i>Hẹn đến sửa: <b>${UI.date(x.NgayHenXuLy)}</b></div></div>`;
-      if (x.TrangThai === 'Đã xử lý') info = `<div class="alert alert-success py-2 fs-sm mb-0"><i class="ic ic-check2-circle me-1"></i><b>Sự cố đã được xử lý xong</b> ngày ${UI.date(x.NgayHoanThanh)} – ${e(x.KetQuaXuLy)}${x.ChiPhiSuaChua ? ` Chi phí ${UI.money(x.ChiPhiSuaChua)}, ${e(x.BenChiuChiPhi.toLowerCase())} chịu${x.BenChiuChiPhi === 'Khách thuê' ? (x.DaThuPhi ? ' (đã tính vào hóa đơn)' : ' – sẽ tính vào hóa đơn kỳ tới') : ''}.` : ''}</div>`;
-      if (x.TrangThai === 'Đã hủy') info = `<div class="alert alert-secondary py-2 fs-sm mb-0">Đã hủy · Lý do: ${e(x.LyDoHuy)}</div>`;
+      if (x.TrangThai === 'Đang xử lý') info = `<div class="dem-trung bo-goc-vua nen-sang co-nho">
+          <div><i class="ic ic-person-gear cach-phai-nho chu-mo"></i>Người xử lý: <b>${e(x.NguoiXuLy)}</b>${x.SdtNguoiXuLy ? ' · ' + e(UI.fmtPhone(x.SdtNguoiXuLy)) : ''}</div>
+          <div><i class="ic ic-calendar-check cach-phai-nho chu-mo"></i>Hẹn đến sửa: <b>${UI.date(x.NgayHenXuLy)}</b></div></div>`;
+      if (x.TrangThai === 'Đã xử lý') info = `<div class="canh-bao canh-bao-xanh-la dem-doc-vua co-nho cach-duoi-khong"><i class="ic ic-check2-circle cach-phai-nho"></i><b>Sự cố đã được xử lý xong</b> ngày ${UI.date(x.NgayHoanThanh)} – ${e(x.KetQuaXuLy)}${x.ChiPhiSuaChua ? ` Chi phí ${UI.money(x.ChiPhiSuaChua)}, ${e(x.BenChiuChiPhi.toLowerCase())} chịu${x.BenChiuChiPhi === 'Khách thuê' ? (x.DaThuPhi ? ' (đã tính vào hóa đơn)' : ' – sẽ tính vào hóa đơn kỳ tới') : ''}.` : ''}</div>`;
+      if (x.TrangThai === 'Đã hủy') info = `<div class="canh-bao canh-bao-xam dem-doc-vua co-nho cach-duoi-khong">Đã hủy · Lý do: ${e(x.LyDoHuy)}</div>`;
       const toi = s.kt && x.MaKhachThue === s.kt.MaKhachThue;
-      return `<div class="o-khung the-su-co"><div class="card-body p-0">
-        <div class="d-flex flex-wrap gap-2 align-items-start mb-2">
-          <div class="flex-grow-1">
-            <div class="d-flex flex-wrap gap-2 align-items-center"><span class="fw-bold">${e(x.TieuDe)}</span><span class="tag">${e(x.LoaiSuCo)}</span>${x.MucDo === 'Khẩn cấp' ? '<span class="tag tag-urgent">Khẩn cấp</span>' : ''}</div>
-            <div class="fs-xs text-muted">${DB.ma.sc(x.MaSuCo)} · báo lúc ${UI.dt(x.ThoiGianBao)} · ${x.MaKhachThue ? 'người báo: ' + e(DB.get('KhachThue', x.MaKhachThue).HoTen) : 'nhân viên ghi nhận'}</div>
+      return `<div class="o-khung the-su-co"><div class="the-than dem-khong">
+        <div class="xep-hang xuong-dong khoang-vua can-tren cach-duoi-vua">
+          <div class="gian-het">
+            <div class="xep-hang xuong-dong khoang-vua can-giua-doc"><span class="dam">${e(x.TieuDe)}</span><span class="tag">${e(x.LoaiSuCo)}</span>${x.MucDo === 'Khẩn cấp' ? '<span class="tag tag-urgent">Khẩn cấp</span>' : ''}</div>
+            <div class="co-rat-nho chu-mo">${DB.ma.sc(x.MaSuCo)} · báo lúc ${UI.dt(x.ThoiGianBao)} · ${x.MaKhachThue ? 'người báo: ' + e(DB.get('KhachThue', x.MaKhachThue).HoTen) : 'nhân viên ghi nhận'}</div>
           </div>
           ${UI.st(x.TrangThai)}
         </div>
         ${steps}
-        <p class="fs-sm mb-3">${e(x.MoTa)}</p>
-        ${anh.length ? `<div class="thumbs mb-3">${anh.map(a => `<a href="#" data-anh="${a.MaAnh}">${UI.ph(a.DuongDan, a.MaAnh, '', 'image', 'ph-sm')}</a>`).join('')}</div>` : ''}
+        <p class="co-nho cach-duoi-trung">${e(x.MoTa)}</p>
+        ${anh.length ? `<div class="thumbs cach-duoi-trung">${anh.map(a => `<a href="#" data-anh="${a.MaAnh}">${UI.ph(a.DuongDan, a.MaAnh, '', 'image', 'ph-sm')}</a>`).join('')}</div>` : ''}
         ${info}
-        ${x.TrangThai === 'Chờ tiếp nhận' && toi ? `<button class="btn btn-sm btn-light text-danger mt-2" data-huy="${x.MaSuCo}"><i class="ic ic-x-circle me-1"></i>Hủy báo cáo</button>` : ''}
+        ${x.TrangThai === 'Chờ tiếp nhận' && toi ? `<button class="nut nut-nho nut-nhat chu-do cach-tren-vua" data-huy="${x.MaSuCo}"><i class="ic ic-x-circle cach-phai-nho"></i>Hủy báo cáo</button>` : ''}
       </div></div>`;
     }).join('');
   }
 
-  UI.form($('.form-bao-su-co'), async d => {
+  UI.form($('.bieu-mau-bao-su-co'), async d => {
     const s = UI.session();
     const files = [...(d.AnhSuCo || [])].slice(0, 4);
     const anh = await UI.readImages(files, 900, 0.7);
@@ -243,14 +243,14 @@ UI.page(() => {
     tab = 'mo';
     return `Đã gửi sự cố ${DB.ma.sc(sc.MaSuCo)} – trạng thái: Chờ tiếp nhận`;
   });
-  $('.md-bao-su-co').addEventListener('show.modal', () => UI.resetForm($('.form-bao-su-co')));
+  $('.md-bao-su-co').addEventListener('hop-thoai-mo', () => UI.resetForm($('.bieu-mau-bao-su-co')));
 
   // Chọn lý do thường gặp thì điền vào ô lý do
-  $('.chon-ly-do-huy').addEventListener('change', ev => { if (ev.target.value) $('.form-huy-su-co').elements.LyDoHuy.value = ev.target.value; });
-  UI.form($('.form-huy-su-co'), d => { DB.huySuCo(huyId, d.LyDoHuy, true); return 'Đã hủy báo cáo ' + DB.ma.sc(huyId); });
+  $('.chon-ly-do-huy').addEventListener('change', ev => { if (ev.target.value) $('.bieu-mau-huy-su-co').elements.LyDoHuy.value = ev.target.value; });
+  UI.form($('.bieu-mau-huy-su-co'), d => { DB.huySuCo(huyId, d.LyDoHuy, true); return 'Đã hủy báo cáo ' + DB.ma.sc(huyId); });
   $('.danh-sach-su-co').addEventListener('click', ev => {
     const h = ev.target.closest('[data-huy]');
-    if (h) { huyId = +h.dataset.huy; UI.resetForm($('.form-huy-su-co')); UI.modal('.md-huy-su-co').show(); return; }
+    if (h) { huyId = +h.dataset.huy; UI.resetForm($('.bieu-mau-huy-su-co')); UI.modal('.md-huy-su-co').show(); return; }
     const a = ev.target.closest('[data-anh]');
     if (a) { ev.preventDefault(); const r = DB.get('AnhSuCo', a.dataset.anh); if (UI.isImg(r.DuongDan)) { $('.anh-lon').src = r.DuongDan; UI.modal('.md-xem-anh').show(); } }
   });
