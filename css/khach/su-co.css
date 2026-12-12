@@ -2,7 +2,7 @@
    css/khach/su-co.css – riêng cho html/khach/su-co.html
    Lớp của trang: .khu-tieu-de-trang, .khu-danh-sach-su-co, .the-su-co (một sự cố), .anh-lon (ảnh xem lớn)
    Lớp JS: .tieu-de-su-co, .thanh-tab-su-co (tab + số đếm), .danh-sach-su-co (vẽ lại),
-     .md-bao-su-co (.bao-tieu-de, .form-bao-su-co), .md-huy-su-co (.form-huy-su-co, .chon-ly-do-huy),
+     .md-bao-su-co (.bao-tieu-de, .bieu-mau-bao-su-co), .md-huy-su-co (.bieu-mau-huy-su-co, .chon-ly-do-huy),
      .md-xem-anh (.anh-lon)
    ========================================================= */
 .anh-lon { max-width: 100%; max-height: 80vh; }
