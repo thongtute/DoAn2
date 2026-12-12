@@ -10,7 +10,7 @@
      .chon-mau, .txt-dieu-khoan, .nut-lay-lai-mau, .sum-*, .canh-bao-tom-tat, .mo-ta-sau-luu
    ========================================================= */
 .khu-lap-hd { padding: 0; }
-.khu-lap-hd .form-section:first-child { border-top: 0; }
+.khu-lap-hd .muc-bieu-mau:first-child { border-top: 0; }
 .cot-chk { width: 40px; }
 .cot-sdt { width: 150px; }
 .cot-cccd { width: 160px; }
