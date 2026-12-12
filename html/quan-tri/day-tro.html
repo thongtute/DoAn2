@@ -32,10 +32,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -61,8 +61,8 @@
         <a class="menu-item" href="phong.html"><i class="ic ic-door-open"></i>Phòng trọ</a>
         <a class="menu-item" href="dich-vu.html"><i class="ic ic-plug"></i>Dịch vụ &amp; đơn giá</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -79,16 +79,16 @@
             </div>
             <div class="actions">
               <!--[JS] .o-tim-day-tro: gõ là lọc theo mã, tên, địa chỉ-->
-              <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-day-tro" placeholder="Tìm theo mã, tên, địa chỉ…"></div>
+              <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-day-tro" placeholder="Tìm theo mã, tên, địa chỉ…"></div>
               <!--[JS] .nut-them-day-tro: mở hộp thoại thêm dãy (.md-day-tro)-->
-              <button class="btn btn-primary nut-them-day-tro"><i class="ic ic-plus-lg me-1"></i>Thêm dãy trọ</button>
+              <button class="nut nut-chinh nut-them-day-tro"><i class="ic ic-plus-lg cach-phai-nho"></i>Thêm dãy trọ</button>
             </div>
           </div>
         </div>
 
         <!--[JS] .danh-sach-day-tro: script vẽ mỗi dãy thành một thẻ: ảnh, số phòng theo trạng thái, nút Sửa / Xem phòng / Xóa-->
         <div class="o-khung khu-danh-sach">
-          <div class="row g-3 danh-sach-day-tro"></div>
+          <div class="hang hang-cach-trung danh-sach-day-tro"></div>
         </div>
 
       </div>
@@ -96,52 +96,52 @@
   </div>
 
   <!--Hộp thoại thêm / sửa dãy trọ. Mã dãy do CSDL tự sinh nên không có ô nhập mã.
-      [JS] .form-day-tro: UI.form() lưu; .anh-hien-tai: ảnh đang có, nút .nut-xoa-anh bỏ ảnh-->
-  <div class="modal fade md-day-tro" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <form class="modal-content form-day-tro" novalidate>
-        <div class="modal-header"><h5 class="modal-title">Thêm dãy trọ</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label" for="ten-day-tro">Tên dãy trọ <span class="req">*</span></label>
-              <input class="form-control" id="ten-day-tro" name="TenDayTro" maxlength="100" placeholder="VD: Nhà trọ An Cư D" required>
+      [JS] .bieu-mau-day-tro: UI.form() lưu; .anh-hien-tai: ảnh đang có, nút .nut-xoa-anh bỏ ảnh-->
+  <div class="hop-thoai mo-dan md-day-tro" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung hop-thoai-rong">
+      <form class="hop-thoai-noi-dung bieu-mau-day-tro" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Thêm dãy trọ</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
+          <div class="hang hang-cach-trung">
+            <div class="cot-het">
+              <label class="nhan-o" for="ten-day-tro">Tên dãy trọ <span class="req">*</span></label>
+              <input class="o-nhap" id="ten-day-tro" name="TenDayTro" maxlength="100" placeholder="VD: Nhà trọ An Cư D" required>
             </div>
-            <div class="col-sm-4">
-              <label class="form-label" for="so-nha">Số nhà <span class="req">*</span></label>
-              <input class="form-control" id="so-nha" name="SoNha" maxlength="50" required>
+            <div class="cot-1-3-sm">
+              <label class="nhan-o" for="so-nha">Số nhà <span class="req">*</span></label>
+              <input class="o-nhap" id="so-nha" name="SoNha" maxlength="50" required>
             </div>
-            <div class="col-sm-8">
-              <label class="form-label" for="duong">Đường <span class="req">*</span></label>
-              <input class="form-control" id="duong" name="Duong" maxlength="100" required>
+            <div class="cot-2-3-sm">
+              <label class="nhan-o" for="duong">Đường <span class="req">*</span></label>
+              <input class="o-nhap" id="duong" name="Duong" maxlength="100" required>
             </div>
-            <div class="col-sm-4">
-              <label class="form-label" for="phuong-xa">Phường/Xã <span class="req">*</span></label>
-              <input class="form-control" id="phuong-xa" name="PhuongXa" maxlength="100" required>
+            <div class="cot-1-3-sm">
+              <label class="nhan-o" for="phuong-xa">Phường/Xã <span class="req">*</span></label>
+              <input class="o-nhap" id="phuong-xa" name="PhuongXa" maxlength="100" required>
             </div>
-            <div class="col-sm-4">
-              <label class="form-label" for="quan-huyen">Quận/Huyện</label>
-              <input class="form-control" id="quan-huyen" name="QuanHuyen" maxlength="100">
-              <div class="form-text">Bỏ trống nếu địa phương không còn cấp huyện.</div>
+            <div class="cot-1-3-sm">
+              <label class="nhan-o" for="quan-huyen">Quận/Huyện</label>
+              <input class="o-nhap" id="quan-huyen" name="QuanHuyen" maxlength="100">
+              <div class="chu-goi-y">Bỏ trống nếu địa phương không còn cấp huyện.</div>
             </div>
-            <div class="col-sm-4">
-              <label class="form-label" for="tinh-thanh">Tỉnh/Thành phố <span class="req">*</span></label>
-              <input class="form-control" id="tinh-thanh" name="TinhThanhPho" maxlength="100" value="Hưng Yên" required>
+            <div class="cot-1-3-sm">
+              <label class="nhan-o" for="tinh-thanh">Tỉnh/Thành phố <span class="req">*</span></label>
+              <input class="o-nhap" id="tinh-thanh" name="TinhThanhPho" maxlength="100" value="Hưng Yên" required>
             </div>
-            <div class="col-12">
-              <label class="form-label" for="mo-ta-day">Mô tả</label>
-              <textarea class="form-control" id="mo-ta-day" name="MoTa" rows="2" maxlength="500" placeholder="Giờ giấc, khóa cổng, chỗ để xe…"></textarea>
+            <div class="cot-het">
+              <label class="nhan-o" for="mo-ta-day">Mô tả</label>
+              <textarea class="o-nhap" id="mo-ta-day" name="MoTa" rows="2" maxlength="500" placeholder="Giờ giấc, khóa cổng, chỗ để xe…"></textarea>
             </div>
-            <div class="col-12">
-              <span class="form-label d-block">Ảnh đại diện</span>
-              <div class="d-flex gap-2 align-items-stretch">
+            <div class="cot-het">
+              <span class="nhan-o khoi">Ảnh đại diện</span>
+              <div class="xep-hang khoang-vua keo-doc">
                 <div class="thumbs anh-hien-tai"></div>
-                <label class="dropzone flex-grow-1"><i class="ic ic-image"></i>Chọn ảnh mặt tiền dãy trọ<input type="file" name="AnhDaiDien" accept="image/*" class="d-none"></label>
+                <label class="dropzone gian-het"><i class="ic ic-image"></i>Chọn ảnh mặt tiền dãy trọ<input type="file" name="AnhDaiDien" accept="image/*" class="an"></label>
               </div>
             </div>
           </div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu dãy trọ</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-chinh">Lưu dãy trọ</button></div>
       </form>
     </div>
   </div>
@@ -180,7 +180,7 @@
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
   const e = UI.esc;
-  const f = $('.form-day-tro');
+  const f = $('.bieu-mau-day-tro');
   let suaId = null, xoaAnh = false;
 
   function render() {
@@ -193,45 +193,45 @@ UI.page(() => {
       const n = s => ps.filter(p => p.TrangThai === s).length;
       const tang = new Set(ps.map(p => p.Tang)).size;
       const thue = n('Đã thuê');
-      return `<div class="col-md-6 col-xl-4"><div class="card h-100 overflow-hidden">
+      return `<div class="cot-1-2-md cot-1-3-xl"><div class="the cao-het tran-an">
         ${UI.ph(d.AnhDaiDien, d.MaDayTro * 5, '', 'buildings', 'anh-day-tro')}
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-start mb-1">
-            <div><div class="fw-bold fs-5">${e(d.TenDayTro)}</div><div class="fs-xs text-muted">Mã ${DB.ma.dt(d.MaDayTro)}</div></div>
-            <div class="dropdown">
-              <button class="btn-icon" data-toggle="dropdown" aria-label="Thao tác"><i class="ic ic-three-dots"></i></button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#" data-sua="${d.MaDayTro}"><i class="ic ic-pencil me-2"></i>Sửa</a></li>
-                <li><a class="dropdown-item" href="phong.html?day=${d.MaDayTro}"><i class="ic ic-door-open me-2"></i>Xem phòng</a></li>
-                <li><hr class="dropdown-divider"></li>
+        <div class="the-than">
+          <div class="xep-hang dan-hai-dau can-tren cach-duoi-nho">
+            <div><div class="dam co-to">${e(d.TenDayTro)}</div><div class="co-rat-nho chu-mo">Mã ${DB.ma.dt(d.MaDayTro)}</div></div>
+            <div class="menu-tha">
+              <button class="nut-bieu-tuong" data-mo="menu-tha" aria-label="Thao tác"><i class="ic ic-three-dots"></i></button>
+              <ul class="menu-tha-noi-dung menu-tha-phai">
+                <li><a class="menu-tha-muc" href="#" data-sua="${d.MaDayTro}"><i class="ic ic-pencil cach-phai-vua"></i>Sửa</a></li>
+                <li><a class="menu-tha-muc" href="phong.html?day=${d.MaDayTro}"><i class="ic ic-door-open cach-phai-vua"></i>Xem phòng</a></li>
+                <li><hr class="menu-tha-gach"></li>
                 ${(() => { const k = DB.xoaDayTroDuKien(d.MaDayTro); return k.coHopDong.length
-                  ? `<li><span class="dropdown-item disabled" title="Phòng có hợp đồng: ${e(k.coHopDong.join(', '))}"><i class="ic ic-trash me-2"></i>Xóa (${k.coHopDong.length} phòng đã có hợp đồng)</span></li>`
-                  : `<li><a class="dropdown-item text-danger" href="#" data-xoa="${d.MaDayTro}"><i class="ic ic-trash me-2"></i>Xóa dãy${ps.length ? ` và ${ps.length} phòng` : ''}</a></li>`; })()}
+                  ? `<li><span class="menu-tha-muc disabled" title="Phòng có hợp đồng: ${e(k.coHopDong.join(', '))}"><i class="ic ic-trash cach-phai-vua"></i>Xóa (${k.coHopDong.length} phòng đã có hợp đồng)</span></li>`
+                  : `<li><a class="menu-tha-muc chu-do" href="#" data-xoa="${d.MaDayTro}"><i class="ic ic-trash cach-phai-vua"></i>Xóa dãy${ps.length ? ` và ${ps.length} phòng` : ''}</a></li>`; })()}
               </ul>
             </div>
           </div>
-          <div class="fs-sm text-muted mb-2"><i class="ic ic-geo-alt me-1"></i>${e(DB.diaChi(d))}</div>
-          ${d.MoTa ? `<div class="fs-xs text-muted mb-3">${e(d.MoTa)}</div>` : ''}
-          <div class="d-flex flex-wrap gap-2 mb-3">
-            ${thue ? `<span class="st st-blue">${thue} đã thuê</span>` : ''}${n('Trống') ? `<span class="st st-green">${n('Trống')} trống</span>` : ''}${n('Đang sửa chữa') ? `<span class="st st-amber">${n('Đang sửa chữa')} sửa chữa</span>` : ''}
-            ${!ps.length ? '<span class="st st-gray">Chưa có phòng</span>' : ''}
+          <div class="co-nho chu-mo cach-duoi-vua"><i class="ic ic-geo-alt cach-phai-nho"></i>${e(DB.diaChi(d))}</div>
+          ${d.MoTa ? `<div class="co-rat-nho chu-mo cach-duoi-trung">${e(d.MoTa)}</div>` : ''}
+          <div class="xep-hang xuong-dong khoang-vua cach-duoi-trung">
+            ${thue ? `<span class="trang-thai trang-thai-xanh-duong">${thue} đã thuê</span>` : ''}${n('Trống') ? `<span class="trang-thai trang-thai-xanh">${n('Trống')} trống</span>` : ''}${n('Đang sửa chữa') ? `<span class="trang-thai trang-thai-vang">${n('Đang sửa chữa')} sửa chữa</span>` : ''}
+            ${!ps.length ? '<span class="trang-thai trang-thai-xam">Chưa có phòng</span>' : ''}
           </div>
-          <div class="d-flex justify-content-between align-items-center">
-            <span class="fs-sm"><b>${ps.length}</b> phòng${ps.length ? ` · ${tang} tầng · lấp đầy ${Math.round(thue / ps.length * 100)}%` : ''}</span>
-            <a class="btn btn-sm btn-soft" href="phong.html?day=${d.MaDayTro}">Xem phòng <i class="ic ic-arrow-right"></i></a>
+          <div class="xep-hang dan-hai-dau can-giua-doc">
+            <span class="co-nho"><b>${ps.length}</b> phòng${ps.length ? ` · ${tang} tầng · lấp đầy ${Math.round(thue / ps.length * 100)}%` : ''}</span>
+            <a class="nut nut-nho nut-nhe" href="phong.html?day=${d.MaDayTro}">Xem phòng <i class="ic ic-arrow-right"></i></a>
           </div>
         </div>
       </div></div>`;
-    }).join('') || '<div class="col-12"><div class="card"><div class="empty"><i class="ic ic-buildings"></i><div>Không tìm thấy dãy trọ phù hợp.</div></div></div></div>';
+    }).join('') || '<div class="cot-het"><div class="the"><div class="empty"><i class="ic ic-buildings"></i><div>Không tìm thấy dãy trọ phù hợp.</div></div></div></div>';
   }
 
   function moForm(id) {
     suaId = id || null; xoaAnh = false;
     UI.resetForm(f);
     const d = id ? DB.get('DayTro', id) : null;
-    f.querySelector('.modal-title').textContent = d ? 'Sửa ' + d.TenDayTro : 'Thêm dãy trọ';
+    f.querySelector('.hop-thoai-tieu-de').textContent = d ? 'Sửa ' + d.TenDayTro : 'Thêm dãy trọ';
     if (d) UI.fill(f, d);
-    $('.anh-hien-tai').innerHTML = d && d.AnhDaiDien ? `<div class="position-relative">${UI.ph(d.AnhDaiDien, 1, '', 'image', 'anh-day-tro-nho')}<button type="button" class="btn btn-xs btn-light position-absolute top-0 end-0 nut-xoa-anh" title="Bỏ ảnh"><i class="ic ic-x"></i></button></div>` : '';
+    $('.anh-hien-tai').innerHTML = d && d.AnhDaiDien ? `<div class="vi-tri-tuong-doi">${UI.ph(d.AnhDaiDien, 1, '', 'image', 'anh-day-tro-nho')}<button type="button" class="nut nut-rat-nho nut-nhat vi-tri-tuyet-doi sat-tren sat-phai nut-xoa-anh" title="Bỏ ảnh"><i class="ic ic-x"></i></button></div>` : '';
     UI.modal('.md-day-tro').show();
   }
   $('.anh-hien-tai').addEventListener('click', ev => { if (ev.target.closest('.nut-xoa-anh')) { xoaAnh = true; $('.anh-hien-tai').innerHTML = ''; } });
