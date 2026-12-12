@@ -2,7 +2,7 @@
    css/quan-tri/yeu-cau-thue.css – riêng cho html/quan-tri/yeu-cau-thue.html
    Lớp của trang: .khu-tieu-de, .khu-danh-sach, .cot-ghi-chu (ô ghi chú hẹp)
    Lớp JS: .canh-bao-phong-trung, .thanh-tab-yeu-cau, .o-tim-yeu-cau, .chon-day-yeu-cau,
-     .than-bang-yeu-cau, .phan-trang-yeu-cau, .md-tu-choi-yeu-cau (.form-tu-choi, .tu-choi-thong-tin,
+     .than-bang-yeu-cau, .phan-trang-yeu-cau, .md-tu-choi-yeu-cau (.bieu-mau-tu-choi, .tu-choi-thong-tin,
      .chon-ly-do-tu-choi)
    ========================================================= */
 .cot-ghi-chu { max-width: 220px; }
