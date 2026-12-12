@@ -1,8 +1,8 @@
 /* =========================================================
    css/quan-tri/nhan-vien.css – riêng cho html/quan-tri/nhan-vien.html (chỉ Chủ trọ)
    Lớp của trang: .khu-tieu-de, .khu-bang-nv (khung bảng)
-   Lớp JS: .o-tim-nv, .nut-them-nv, .thanh-tab-nv, .than-bang-nv (vẽ lại), .md-nv (.form-nv, .khu-tk-moi-nv,
+   Lớp JS: .o-tim-nv, .nut-them-nv, .thanh-tab-nv, .than-bang-nv (vẽ lại), .md-nv (.bieu-mau-nv, .khu-tk-moi-nv,
      .tk-moi, .tk-co, .o-tk-co, .goi-y-tk-nv, .khu-tk-sua-nv)
    ========================================================= */
 .khu-bang-nv { padding: 0; }
-.khu-bang-nv .card { border: 0; }
+.khu-bang-nv .the { border: 0; }
