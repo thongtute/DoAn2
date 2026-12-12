@@ -32,10 +32,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -58,11 +58,11 @@
         <div class="nhom-menu">Hằng tháng</div>
         <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-speedometer2"></i>Chỉ số điện nước</a>
         <a class="menu-item active" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn</a>
-        <a class="menu-item" href="xac-nhan-thanh-toan.html"><i class="ic ic-patch-check"></i>Xác nhận CK<span class="so-dem badge rounded-pill text-bg-warning d-none" data-dem="xac-nhan"></span></a>
-        <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố<span class="so-dem badge rounded-pill text-bg-primary d-none" data-dem="su-co"></span></a>
+        <a class="menu-item" href="xac-nhan-thanh-toan.html"><i class="ic ic-patch-check"></i>Xác nhận CK<span class="so-dem huy-hieu bo-goc-tron huy-hieu-vang an" data-dem="xac-nhan"></span></a>
+        <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="su-co"></span></a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -77,32 +77,32 @@
               <h2>Hóa đơn</h2>
               <p>Mỗi phòng một hóa đơn mỗi kỳ, chỉ lập được khi kỳ đó đã ghi chỉ số điện nước.</p>
             </div>
-            <div class="actions"><a class="btn btn-primary nut-lap-hd" href="hoa-don-lap.html"><i class="ic ic-receipt me-1"></i>Lập hóa đơn</a></div>
+            <div class="actions"><a class="nut nut-chinh nut-lap-hd" href="hoa-don-lap.html"><i class="ic ic-receipt cach-phai-nho"></i>Lập hóa đơn</a></div>
           </div>
         </div>
 
         <!--bốn thẻ số liệu. [JS] .luoi-so-lieu-hd: script vẽ tổng phải thu, đã thu, còn thu, số quá hạn-->
         <div class="khu-so-lieu-hd">
-          <div class="row g-3 mb-3 luoi-so-lieu-hd"></div>
+          <div class="hang hang-cach-trung cach-duoi-trung luoi-so-lieu-hd"></div>
         </div>
 
         <!--khu bảng: tab trạng thái, ô tìm, chọn kỳ và dãy, bảng, phân trang-->
         <div class="o-khung khu-danh-sach-hd">
-          <div class="card table-card">
+          <div class="the the-bang">
             <!--[JS] .thanh-tab-hd: tab trạng thái, kèm số đếm-->
-            <ul class="nav tabs-line thanh-tab-hd"></ul>
-            <div class="card-body py-2 border-bottom">
+            <ul class="tab-thanh tab-gach-chan thanh-tab-hd"></ul>
+            <div class="the-than dem-doc-vua vien-duoi">
               <div class="filter-bar">
                 <!--[JS] .o-tim-hd: gõ là lọc theo mã HĐN, phòng, người đại diện-->
-                <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-hd" placeholder="Mã hóa đơn, phòng, người đại diện…"></div>
-                <div class="input-group nhom-nhap-ngan"><span class="input-group-text">Kỳ</span><input type="month" class="form-control chon-ky-hd"><button class="btn btn-light border nut-moi-ky-hd" type="button" title="Xem mọi kỳ">Mọi kỳ</button></div>
-                <select class="form-select chon-day-hd" aria-label="Dãy trọ"></select>
+                <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-hd" placeholder="Mã hóa đơn, phòng, người đại diện…"></div>
+                <div class="nhom-nhap nhom-nhap-ngan"><span class="nhan-nhom-nhap">Kỳ</span><input type="month" class="o-nhap chon-ky-hd"><button class="nut nut-nhat vien nut-moi-ky-hd" type="button" title="Xem mọi kỳ">Mọi kỳ</button></div>
+                <select class="o-chon chon-day-hd" aria-label="Dãy trọ"></select>
               </div>
             </div>
-            <div class="table-responsive">
-              <table class="table table-hover">
+            <div class="bang-cuon">
+              <table class="bang bang-di-chuot">
                 <thead>
-                  <tr><th>Mã</th><th>Phòng</th><th>Kỳ</th><th class="text-end">Tổng tiền</th><th class="text-end">Đã trả</th><th class="text-end">Còn lại</th><th>Hạn TT</th><th>Trạng thái</th><th class="actions-col"></th></tr>
+                  <tr><th>Mã</th><th>Phòng</th><th>Kỳ</th><th class="chu-phai">Tổng tiền</th><th class="chu-phai">Đã trả</th><th class="chu-phai">Còn lại</th><th>Hạn TT</th><th>Trạng thái</th><th class="actions-col"></th></tr>
                 </thead>
                 <!--[JS] .than-bang-hd: mỗi hóa đơn một dòng; nút Thu tiền (data-thu), Xóa / Lập lại (data-xoa, data-laplai)-->
                 <tbody class="than-bang-hd"></tbody>
@@ -118,21 +118,21 @@
   </div>
 
   <!--Hộp thoại ghi nhận thanh toán tiền mặt (tạo ThanhToan: HinhThuc "Tiền mặt", TrangThai "Đã xác nhận").
-      [JS] .form-tien-mat: UI.form() lưu; .tm-*: tên, phòng, số còn phải trả, cảnh báo nếu đang chờ xác nhận-->
-  <div class="modal fade md-tien-mat" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-tien-mat" novalidate>
-        <div class="modal-header"><h5 class="modal-title tm-tieu-de">Thu tiền mặt</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <div class="alert alert-warning fs-sm py-2 d-none tm-canh-bao-cho"></div>
-          <div class="p-3 rounded-3 bg-light d-flex justify-content-between mb-3"><span class="tm-nguoi"></span><b class="text-danger tm-con-lai"></b></div>
-          <div class="row g-3">
-            <div class="col-sm-7"><label class="form-label">Số tiền thực nhận <span class="req">*</span></label><div class="input-group"><input type="number" class="form-control" name="SoTien" min="1000" step="any" required><span class="input-group-text">đ</span></div><div class="form-text">Có thể thu một phần, phần còn lại thu sau.</div></div>
-            <div class="col-sm-5"><label class="form-label">Ngày thu</label><input type="date" class="form-control" name="NgayThanhToan"></div>
-            <div class="col-12"><label class="form-label">Ghi chú</label><input class="form-control" name="GhiChu" maxlength="255" placeholder="VD: khách trả tại phòng quản lý"></div>
+      [JS] .bieu-mau-tien-mat: UI.form() lưu; .tm-*: tên, phòng, số còn phải trả, cảnh báo nếu đang chờ xác nhận-->
+  <div class="hop-thoai mo-dan md-tien-mat" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-tien-mat" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de tm-tieu-de">Thu tiền mặt</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
+          <div class="canh-bao canh-bao-vang co-nho dem-doc-vua an tm-canh-bao-cho"></div>
+          <div class="dem-trung bo-goc-vua nen-sang xep-hang dan-hai-dau cach-duoi-trung"><span class="tm-nguoi"></span><b class="chu-do tm-con-lai"></b></div>
+          <div class="hang hang-cach-trung">
+            <div class="cot-7-12-sm"><label class="nhan-o">Số tiền thực nhận <span class="req">*</span></label><div class="nhom-nhap"><input type="number" class="o-nhap" name="SoTien" min="1000" step="any" required><span class="nhan-nhom-nhap">đ</span></div><div class="chu-goi-y">Có thể thu một phần, phần còn lại thu sau.</div></div>
+            <div class="cot-5-12-sm"><label class="nhan-o">Ngày thu</label><input type="date" class="o-nhap" name="NgayThanhToan"></div>
+            <div class="cot-het"><label class="nhan-o">Ghi chú</label><input class="o-nhap" name="GhiChu" maxlength="255" placeholder="VD: khách trả tại phòng quản lý"></div>
           </div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Ghi nhận</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-chinh">Ghi nhận</button></div>
       </form>
     </div>
   </div>
@@ -176,7 +176,7 @@ UI.page(() => {
   $('.chon-ky-hd').value = UI.param('ky') ?? (UI.param('tab') ? '' : `${nP}-${DB.pad(tP)}`);
   $('.chon-day-hd').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => DB.tenDay(d.MaDayTro), null, 'Tất cả dãy');
   if (UI.param('q')) $('.o-tim-hd').value = UI.param('q');
-  const stat = (icon, tone, val, lbl) => `<div class="col-6 col-xl-3"><div class="o-khung"><div class="stat"><div class="stat-icon ${tone}"><i class="ic ic-${icon}"></i></div><div><div class="stat-value fs-5">${val}</div><div class="stat-label">${lbl}</div></div></div></div></div>`;
+  const stat = (icon, tone, val, lbl) => `<div class="cot-1-2 cot-1-4-xl"><div class="o-khung"><div class="so-lieu-the"><div class="so-lieu-bieu-tuong ${tone}"><i class="ic ic-${icon}"></i></div><div><div class="so-lieu-gia-tri co-to">${val}</div><div class="so-lieu-nhan">${lbl}</div></div></div></div></div>`;
 
   function render() {
     const q = $('.o-tim-hd').value.trim().toLowerCase(), day = $('.chon-day-hd').value;
@@ -206,21 +206,21 @@ UI.page(() => {
       const quaHan = s === 'Quá hạn' ? DB.diffDays(DB.today(), h.HanThanhToan) : 0;
       return `<tr class="${s === 'Quá hạn' ? 'row-urgent' : ''}">
         <td><a class="cell-main" href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}">${DB.ma.hdn(h.MaHoaDon)}</a></td>
-        <td><div class="cell-main text-body">${e(DB.tenPhong(hd.MaPhong))}</div><div class="cell-sub">${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)}</div></td>
+        <td><div class="cell-main chu-thuong">${e(DB.tenPhong(hd.MaPhong))}</div><div class="cell-sub">${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)}</div></td>
         <td>${UI.ky(h.Thang, h.Nam)}</td>
-        <td class="text-end money">${UI.num(h.TongTien)}</td><td class="text-end money">${UI.num(tra)}</td><td class="text-end money ${cl ? 'fw-600 text-danger' : ''}">${UI.num(cl)}</td>
-        <td>${UI.date(h.HanThanhToan)}${quaHan ? `<div class="cell-sub text-danger">quá ${quaHan} ngày</div>` : ''}</td>
-        <td>${UI.st(s)}${ck ? `<div class="mt-1"><span class="tag"><i class="ic ic-hourglass-split"></i>${ck} CK chờ xác nhận</span></div>` : ''}</td>
+        <td class="chu-phai money">${UI.num(h.TongTien)}</td><td class="chu-phai money">${UI.num(tra)}</td><td class="chu-phai money ${cl ? 'dam-vua chu-do' : ''}">${UI.num(cl)}</td>
+        <td>${UI.date(h.HanThanhToan)}${quaHan ? `<div class="cell-sub chu-do">quá ${quaHan} ngày</div>` : ''}</td>
+        <td>${UI.st(s)}${ck ? `<div class="cach-tren-nho"><span class="tag"><i class="ic ic-hourglass-split"></i>${ck} CK chờ xác nhận</span></div>` : ''}</td>
         <td class="actions-col">
-          ${ck ? `<a class="btn btn-sm btn-soft" href="xac-nhan-thanh-toan.html">Xác nhận CK</a>` : cl ? `<button class="btn btn-sm btn-soft" data-thu="${h.MaHoaDon}">Thu tiền</button>` : lanCuoi ? `<a class="btn btn-sm btn-light" href="../in/phieu-thu.html?id=${lanCuoi.MaThanhToan}" target="_blank" title="In phiếu thu"><i class="ic ic-printer"></i></a>` : ''}
-          <div class="btn-group">
-            <a class="btn btn-sm btn-light" href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}" title="Xem"><i class="ic ic-eye"></i></a>
-            <button class="btn btn-sm btn-light dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-label="Thêm"></button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="../in/hoa-don.html?id=${h.MaHoaDon}" target="_blank"><i class="ic ic-printer me-2"></i>In hóa đơn</a></li>
-              ${cl && ck ? `<li><a class="dropdown-item" href="#" data-thu="${h.MaHoaDon}"><i class="ic ic-cash-coin me-2"></i>Thu tiền mặt</a></li>` : ''}
-              ${coXN ? '<li><span class="dropdown-item disabled"><i class="ic ic-trash me-2"></i>Xóa (đã có giao dịch xác nhận)</span></li>'
-                : `<li><a class="dropdown-item" href="#" data-laplai="${h.MaHoaDon}"><i class="ic ic-arrow-repeat me-2"></i>Lập lại (lập nhầm)</a></li><li><a class="dropdown-item text-danger" href="#" data-xoa="${h.MaHoaDon}"><i class="ic ic-trash me-2"></i>Xóa</a></li>`}
+          ${ck ? `<a class="nut nut-nho nut-nhe" href="xac-nhan-thanh-toan.html">Xác nhận CK</a>` : cl ? `<button class="nut nut-nho nut-nhe" data-thu="${h.MaHoaDon}">Thu tiền</button>` : lanCuoi ? `<a class="nut nut-nho nut-nhat" href="../in/phieu-thu.html?id=${lanCuoi.MaThanhToan}" target="_blank" title="In phiếu thu"><i class="ic ic-printer"></i></a>` : ''}
+          <div class="nhom-nut">
+            <a class="nut nut-nho nut-nhat" href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}" title="Xem"><i class="ic ic-eye"></i></a>
+            <button class="nut nut-nho nut-nhat menu-tha-nut menu-tha-nut-tach" data-mo="menu-tha" aria-label="Thêm"></button>
+            <ul class="menu-tha-noi-dung menu-tha-phai">
+              <li><a class="menu-tha-muc" href="../in/hoa-don.html?id=${h.MaHoaDon}" target="_blank"><i class="ic ic-printer cach-phai-vua"></i>In hóa đơn</a></li>
+              ${cl && ck ? `<li><a class="menu-tha-muc" href="#" data-thu="${h.MaHoaDon}"><i class="ic ic-cash-coin cach-phai-vua"></i>Thu tiền mặt</a></li>` : ''}
+              ${coXN ? '<li><span class="menu-tha-muc disabled"><i class="ic ic-trash cach-phai-vua"></i>Xóa (đã có giao dịch xác nhận)</span></li>'
+                : `<li><a class="menu-tha-muc" href="#" data-laplai="${h.MaHoaDon}"><i class="ic ic-arrow-repeat cach-phai-vua"></i>Lập lại (lập nhầm)</a></li><li><a class="menu-tha-muc chu-do" href="#" data-xoa="${h.MaHoaDon}"><i class="ic ic-trash cach-phai-vua"></i>Xóa</a></li>`}
             </ul>
           </div>
         </td></tr>`;
@@ -230,19 +230,19 @@ UI.page(() => {
   function moThu(id) {
     const h = DB.get('HoaDon', id), hd = DB.get('HopDong', h.MaHopDong);
     thuId = h.MaHoaDon;
-    const f = $('.form-tien-mat');
+    const f = $('.bieu-mau-tien-mat');
     UI.resetForm(f);
     const con = DB.hdnConLai(h), cho = DB.hdnChoXN(h.MaHoaDon);
     $('.tm-tieu-de').textContent = `Thu tiền mặt · ${DB.ma.hdn(h.MaHoaDon)}`;
     $('.tm-nguoi').innerHTML = `${e(DB.tenPhong(hd.MaPhong))} · ${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)} · còn phải trả`;
     $('.tm-con-lai').textContent = UI.money(con);
-    $('.tm-canh-bao-cho').classList.toggle('d-none', !cho);
-    $('.tm-canh-bao-cho').innerHTML = `<i class="ic ic-exclamation-triangle me-1"></i>Đang có giao dịch chuyển khoản ${UI.money(cho)} chờ xác nhận. Kiểm tra trước để tránh thu trùng.`;
+    $('.tm-canh-bao-cho').classList.toggle('an', !cho);
+    $('.tm-canh-bao-cho').innerHTML = `<i class="ic ic-exclamation-triangle cach-phai-nho"></i>Đang có giao dịch chuyển khoản ${UI.money(cho)} chờ xác nhận. Kiểm tra trước để tránh thu trùng.`;
     f.elements.SoTien.value = con; f.elements.SoTien.max = con;
     f.elements.NgayThanhToan.value = DB.today(); f.elements.NgayThanhToan.max = DB.today();
     UI.modal('.md-tien-mat').show();
   }
-  UI.form($('.form-tien-mat'), d => {
+  UI.form($('.bieu-mau-tien-mat'), d => {
     const tt = DB.thuTienMat(thuId, d, (UI.me.nv || {}).MaNhanVien);
     if (confirm(`Đã ghi nhận ${UI.money(tt.SoTien)}. In phiếu thu cho khách?`)) window.open('../in/phieu-thu.html?id=' + tt.MaThanhToan, '_blank');
     return 'Đã ghi nhận thanh toán tiền mặt';
