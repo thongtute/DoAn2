@@ -1,7 +1,7 @@
 /* =========================================================
    GIAO DIỆN – ui/khoi-dong.js (nạp cuối cùng, ngay trước <script> riêng của trang)
    - Modal "Đổi mật khẩu" dùng chung (khi đã đăng nhập) – lớp .md-doi-mat-khau;
-     nút mở modal trong khung có data-target=".md-doi-mat-khau"  [JS] .btn-hoso
+     nút mở modal trong khung có data-dich=".md-doi-mat-khau"  [JS] .nut-ho-so
    - Xử lý sự kiện dùng chung cho mọi trang:
        data-logout     : nút đăng xuất
        data-reset      : nút khôi phục dữ liệu mẫu
@@ -21,16 +21,16 @@
   function injectPasswordModal() {
     const wrap = document.createElement('div');
     wrap.innerHTML = `
-      <div class="modal fade md-doi-mat-khau" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-          <form class="modal-content" novalidate>
-            <div class="modal-header"><h5 class="modal-title">Đổi mật khẩu</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-            <div class="modal-body">
-              <div class="mb-3"><label class="form-label">Mật khẩu hiện tại <span class="req">*</span></label><input type="password" class="form-control" name="MatKhauCu" required autocomplete="current-password"></div>
-              <div class="mb-3"><label class="form-label">Mật khẩu mới <span class="req">*</span></label><input type="password" class="form-control" name="MatKhauMoi" minlength="6" required autocomplete="new-password"><div class="form-text">Tối thiểu 6 ký tự (BR-01).</div></div>
-              <div><label class="form-label">Nhập lại mật khẩu mới <span class="req">*</span></label><input type="password" class="form-control" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password"></div>
+      <div class="hop-thoai mo-dan md-doi-mat-khau" tabindex="-1" aria-hidden="true">
+        <div class="hop-thoai-khung">
+          <form class="hop-thoai-noi-dung" novalidate>
+            <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Đổi mật khẩu</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+            <div class="hop-thoai-than">
+              <div class="cach-duoi-trung"><label class="nhan-o">Mật khẩu hiện tại <span class="req">*</span></label><input type="password" class="o-nhap" name="MatKhauCu" required autocomplete="current-password"></div>
+              <div class="cach-duoi-trung"><label class="nhan-o">Mật khẩu mới <span class="req">*</span></label><input type="password" class="o-nhap" name="MatKhauMoi" minlength="6" required autocomplete="new-password"><div class="chu-goi-y">Tối thiểu 6 ký tự (BR-01).</div></div>
+              <div><label class="nhan-o">Nhập lại mật khẩu mới <span class="req">*</span></label><input type="password" class="o-nhap" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password"></div>
             </div>
-            <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu mật khẩu</button></div>
+            <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-chinh">Lưu mật khẩu</button></div>
           </form>
         </div>
       </div>`;
@@ -44,7 +44,7 @@
   }
   if (!trang.redirecting && me && (area === 'admin' || area === 'user' || area === 'public')) injectPasswordModal();
 
-  if (DB.memoryOnly()) setTimeout(() => toast('Trình duyệt đang chặn lưu trữ – dữ liệu sẽ mất khi tải lại trang.', 'warning'), 400);
+  if (DB.memoryOnly()) setTimeout(() => toast('Trình duyệt đang chặn lưu trữ – dữ liệu sẽ mất khi tải lại trang.', 'vang'), 400);
 
   /* ---------------- Sự kiện dùng chung ---------------- */
   document.addEventListener('click', e => {
@@ -80,14 +80,14 @@
     const dz = inp.closest('.dropzone');
     if (!dz) return;
     let lbl = dz.querySelector('.dz-files');
-    if (!lbl) { lbl = document.createElement('div'); lbl.className = 'dz-files fs-xs mt-1 text-body fw-600'; dz.appendChild(lbl); }
+    if (!lbl) { lbl = document.createElement('div'); lbl.className = 'dz-files co-rat-nho cach-tren-nho chu-thuong dam-vua'; dz.appendChild(lbl); }
     lbl.textContent = inp.files.length ? [...inp.files].map(f => f.name).join(', ') : '';
   });
 
   // Modal dùng chung cho Thêm/Sửa: nút mở có data-title thì đổi tiêu đề modal
-  document.addEventListener('show.modal', e => {
+  document.addEventListener('hop-thoai-mo', e => {
     const btn = e.relatedTarget;
-    const h = e.target.querySelector('.modal-title');
+    const h = e.target.querySelector('.hop-thoai-tieu-de');
     if (btn && btn.dataset.title && h) h.textContent = btn.dataset.title;
   });
 
@@ -96,7 +96,7 @@
   /* ---------------- Chạy mã của trang ---------------- */
   Object.assign(UI, {
     // chạy mã của trang khi được phép xem (không bị chặn quyền / chuyển hướng)
-    page(fn) { if (blocked()) return; try { fn(); } catch (err) { console.error(err); toast('Lỗi hiển thị: ' + err.message, 'danger'); } },
+    page(fn) { if (blocked()) return; try { fn(); } catch (err) { console.error(err); toast('Lỗi hiển thị: ' + err.message, 'do'); } },
     onChange(fn) { window.addEventListener('db:change', () => { if (!blocked()) fn(); }); },
     session: () => DB.session()
   });
