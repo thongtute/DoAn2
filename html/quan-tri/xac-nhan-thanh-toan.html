@@ -205,7 +205,7 @@ UI.page(() => {
       const { h, hd, kt } = thongTin(x), nv = x.MaNhanVien ? DB.get('NhanVien', x.MaNhanVien) : null;
       return `<tr><td>${UI.dt(x.NgayThanhToan)}</td><td><a href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}">${DB.ma.hdn(h.MaHoaDon)}</a> · T${UI.ky(h.Thang, h.Nam)}</td>
         <td>${e(kt.HoTen)}<div class="cell-sub">${e(DB.tenPhong(hd.MaPhong))}</div></td><td class="chu-phai money">${UI.num(x.SoTien)}</td>
-        <td><a href="#" data-anh="${x.MaThanhToan}">${UI.ph(x.AnhMinhChung, x.MaThanhToan, '', 'receipt', 'ph-sm rounded-2 anh-minh-chung-nho')}</a></td>
+        <td><a href="#" data-anh="${x.MaThanhToan}">${UI.ph(x.AnhMinhChung, x.MaThanhToan, '', 'receipt', 'ph-sm bo-goc-nho anh-minh-chung-nho')}</a></td>
         <td class="co-nho">${tab === 'Từ chối' ? e(x.LyDoTuChoi) : nv ? e(nv.HoTen) : '–'}</td></tr>`;
     }).join('') || UI.emptyRow(6, 'Chưa có giao dịch.');
   }
