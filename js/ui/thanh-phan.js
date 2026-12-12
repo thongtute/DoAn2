@@ -12,17 +12,17 @@
     let box = document.querySelector('.khung-thong-bao');
     if (!box) {
       box = document.createElement('div');
-      box.className = 'khung-thong-bao toast-container position-fixed bottom-0 end-0 p-3';
+      box.className = 'khung-thong-bao thong-bao-nhom vi-tri-co-dinh sat-duoi sat-phai dem-trung';
       document.body.appendChild(box);
     }
     const el = document.createElement('div');
-    el.className = `toast align-items-center border-0 text-bg-${tone || 'success'}`;
-    el.setAttribute('role', tone === 'danger' ? 'alert' : 'status');
-    el.innerHTML = '<div class="d-flex"><div class="toast-body"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-dismiss="toast"></button></div>';
-    el.querySelector('.toast-body').textContent = msg;
+    el.className = `thong-bao-nhanh can-giua-doc vien-khong huy-hieu-${tone || 'xanh-la'}`;
+    el.setAttribute('role', tone === 'do' ? 'alert' : 'status');
+    el.innerHTML = '<div class="xep-hang"><div class="thong-bao-noi-dung"></div><button type="button" class="nut-dong nut-dong-trang cach-phai-vua cach-tu-dong" data-dong="thong-bao"></button></div>';
+    el.querySelector('.thong-bao-noi-dung').textContent = msg;
     box.appendChild(el);
-    TuongTac.toast(el, tone === 'danger' ? 5000 : 3000).show();
-    el.addEventListener('hidden.toast', () => el.remove());
+    TuongTac.toast(el, tone === 'do' ? 5000 : 3000).show();
+    el.addEventListener('thong-bao-an', () => el.remove());
   }
 
   // Hộp thoại / ngăn kéo theo selector (vd ".md-them") hoặc phần tử → { show(), hide(), toggle() }
@@ -57,7 +57,7 @@
   }
   function resetForm(f) {
     f.reset();
-    f.classList.remove('was-validated');
+    f.classList.remove('da-kiem-tra');
     f.querySelectorAll('.dz-files').forEach(x => { x.textContent = ''; });
   }
   // Gắn xử lý submit: kiểm tra HTML5 → gọi handler(data) → lỗi thì báo, thành công thì đóng modal + báo
@@ -66,16 +66,16 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (!f.checkValidity()) {
-        f.classList.add('was-validated');
+        f.classList.add('da-kiem-tra');
         const bad = f.querySelector('input:invalid, select:invalid, textarea:invalid');
         let ten = '';
         if (bad) {
           bad.focus();
-          const box = bad.closest('[class*="col-"], .mb-3, .mb-4, td');
-          const lbl = box && box.querySelector('.form-label');
+          const box = bad.closest('[class*="cot-"], [class*="cach-duoi"], td');
+          const lbl = box && box.querySelector('.nhan-o');
           ten = (lbl ? lbl.textContent : bad.getAttribute('aria-label') || bad.placeholder || '').replace('*', '').trim();
         }
-        toast(ten ? `Vui lòng kiểm tra ô “${ten}”.` : 'Vui lòng kiểm tra các ô được đánh dấu.', 'warning');
+        toast(ten ? `Vui lòng kiểm tra ô “${ten}”.` : 'Vui lòng kiểm tra các ô được đánh dấu.', 'vang');
         return;
       }
       const btn = e.submitter;
@@ -83,18 +83,18 @@
       try {
         const msg = await handler(formData(f), f);
         if (msg === false) return;
-        f.classList.remove('was-validated');
-        const md = f.closest('.modal');
+        f.classList.remove('da-kiem-tra');
+        const md = f.closest('.hop-thoai');
         if (md) modal(md).hide();
         if (typeof msg === 'string') toast(msg);
       } catch (err) {
-        toast(err.message || String(err), 'danger');
+        toast(err.message || String(err), 'do');
       } finally { if (btn) btn.disabled = false; }
     });
   }
   // Chạy thao tác có thể lỗi (nút bấm) → báo kết quả
   function run(fn, okMsg) {
-    try { const r = fn(); if (okMsg) toast(typeof okMsg === 'function' ? okMsg(r) : okMsg); return r; } catch (err) { toast(err.message || String(err), "danger"); return undefined; }
+    try { const r = fn(); if (okMsg) toast(typeof okMsg === 'function' ? okMsg(r) : okMsg); return r; } catch (err) { toast(err.message || String(err), "do"); return undefined; }
   }
 
   /* ---------------- Phân trang, tab, menu ---------------- */
@@ -105,18 +105,18 @@
     const from = total ? (page - 1) * size + 1 : 0, to = Math.min(total, page * size);
     let nums = '';
     for (let i = 1; i <= pages; i++) {
-      if (pages > 7 && i > 1 && i < pages && Math.abs(i - page) > 1) { if (!nums.endsWith('…</span></li>')) nums += '<li class="page-item disabled"><span class="page-link">…</span></li>'; continue; }
-      nums += i === page ? `<li class="page-item active"><span class="page-link">${i}</span></li>` : `<li class="page-item"><a class="page-link" href="#" data-page="${i}">${i}</a></li>`;
+      if (pages > 7 && i > 1 && i < pages && Math.abs(i - page) > 1) { if (!nums.endsWith('…</span></li>')) nums += '<li class="trang-muc disabled"><span class="trang-lien">…</span></li>'; continue; }
+      nums += i === page ? `<li class="trang-muc active"><span class="trang-lien">${i}</span></li>` : `<li class="trang-muc"><a class="trang-lien" href="#" data-page="${i}">${i}</a></li>`;
     }
-    el.innerHTML = `<span>Hiển thị ${from}–${to} trong ${total} ${label}</span>` + (pages > 1 ? `<ul class="pagination pagination-sm">
-      <li class="page-item ${page === 1 ? 'disabled' : ''}"><a class="page-link" href="#" data-page="${page - 1}">‹</a></li>${nums}
-      <li class="page-item ${page === pages ? 'disabled' : ''}"><a class="page-link" href="#" data-page="${page + 1}">›</a></li></ul>` : '');
+    el.innerHTML = `<span>Hiển thị ${from}–${to} trong ${total} ${label}</span>` + (pages > 1 ? `<ul class="phan-trang phan-trang-nho">
+      <li class="trang-muc ${page === 1 ? 'disabled' : ''}"><a class="trang-lien" href="#" data-page="${page - 1}">‹</a></li>${nums}
+      <li class="trang-muc ${page === pages ? 'disabled' : ''}"><a class="trang-lien" href="#" data-page="${page + 1}">›</a></li></ul>` : '');
     el.querySelectorAll('[data-page]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); onGo(+a.dataset.page); }));
     return list.slice((page - 1) * size, page * size);
   }
   // Tab có số đếm: items = [[khóa, nhãn, số]]
   function tabs(ul, items, active, onChange) {
-    ul.innerHTML = items.map(([k, label, n]) => `<li class="nav-item"><a class="nav-link${k === active ? ' active' : ''}" href="#" data-tab="${k}">${label}${n != null ? `<span class="count">${n}</span>` : ''}</a></li>`).join('');
+    ul.innerHTML = items.map(([k, label, n]) => `<li class="tab-muc"><a class="tab-nut${k === active ? ' active' : ''}" href="#" data-tab="${k}">${label}${n != null ? `<span class="count">${n}</span>` : ''}</a></li>`).join('');
     ul.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); onChange(a.dataset.tab); }));
   }
 
