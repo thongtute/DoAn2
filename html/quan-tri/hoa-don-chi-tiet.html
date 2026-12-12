@@ -212,7 +212,7 @@ UI.page(() => {
     const coXN = tts.some(x => x.TrangThai === 'Đã xác nhận');
     document.title = DB.ma.hdn(id) + ' - Nhà Trọ An Cư';
     $('.bc-hdn').textContent = DB.ma.hdn(id);
-    $('.tieu-de-hdn').innerHTML = `${DB.ma.hdn(id)} · tháng ${UI.ky(h.Thang, h.Nam)} ${UI.st(tt, 'fs-6')}`;
+    $('.tieu-de-hdn').innerHTML = `${DB.ma.hdn(id)} · tháng ${UI.ky(h.Thang, h.Nam)} ${UI.st(tt, 'co-thuong')}`;
     $('.phu-de-hdn').innerHTML = `Phòng ${e(p.TenPhong)} · ${e(DB.get('DayTro', p.MaDayTro).TenDayTro)} · ${e(kt.HoTen)} · <a href="hop-dong-chi-tiet.html?id=${hd.MaHopDong}">${DB.ma.hd(hd.MaHopDong)}</a>${h.GhiChu ? ' · ' + e(h.GhiChu) : ''}`;
     $('.hanh-dong-hdn').innerHTML = `<a class="nut nut-nhat" href="../in/hoa-don.html?id=${id}" target="_blank"><i class="ic ic-printer cach-phai-nho"></i>In hóa đơn</a>` +
       (coXN ? '<span title="Không xóa được: đã có giao dịch được xác nhận"><button class="nut nut-nhat" disabled><i class="ic ic-trash cach-phai-nho"></i>Xóa</button></span>' : '<button class="nut nut-nhat chu-do nut-xoa-hdn"><i class="ic ic-trash cach-phai-nho"></i>Xóa</button>') +
@@ -224,7 +224,7 @@ UI.page(() => {
 
     $('.than-bang-thanh-toan').innerHTML = tts.map(x => {
       const nv = x.MaNhanVien ? DB.get('NhanVien', x.MaNhanVien) : null;
-      const anh = x.AnhMinhChung ? `<a href="#" data-anh="${x.MaThanhToan}">${UI.ph(x.AnhMinhChung, x.MaThanhToan, '', 'receipt', 'ph-sm rounded-2 anh-thanh-toan-nho')}</a>` : '<span class="chu-mo">–</span>';
+      const anh = x.AnhMinhChung ? `<a href="#" data-anh="${x.MaThanhToan}">${UI.ph(x.AnhMinhChung, x.MaThanhToan, '', 'receipt', 'ph-sm bo-goc-nho anh-thanh-toan-nho')}</a>` : '<span class="chu-mo">–</span>';
       return `<tr><td>${UI.dt(x.NgayThanhToan)}</td><td class="chu-phai money dam-vua">${UI.num(x.SoTien)}</td><td>${e(x.HinhThuc)}${x.GhiChu ? `<div class="cell-sub">${e(x.GhiChu)}</div>` : ''}</td>
         <td class="co-nho">${x.HinhThuc === 'Chuyển khoản QR' ? 'Khách tự gửi' + (nv ? ` · ${x.TrangThai === 'Từ chối' ? 'từ chối' : 'xác nhận'} bởi ${e(nv.HoTen)}` : '') : nv ? e(nv.HoTen) : '–'}</td>
         <td>${anh}</td><td>${UI.st(x.TrangThai)}${x.TrangThai === 'Từ chối' ? `<div class="cell-sub">${e(x.LyDoTuChoi)}</div>` : ''}</td>
