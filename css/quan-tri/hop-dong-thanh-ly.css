@@ -1,10 +1,10 @@
 /* =========================================================
    css/quan-tri/hop-dong-thanh-ly.css – riêng cho html/quan-tri/hop-dong-thanh-ly.html
    Lớp của trang: .khu-tieu-de, .khu-thanh-ly (ô bao biểu mẫu), .khu-khuyen-mai-thu-hoi, .khu-no-cu, .khu-su-co-khach
-   Lớp JS: .bc-hop-dong, .tieu-de-thanh-ly, .phu-de-thanh-ly, .canh-bao-thanh-ly, .form-thanh-ly,
+   Lớp JS: .bc-hop-dong, .tieu-de-thanh-ly, .phu-de-thanh-ly, .canh-bao-thanh-ly, .bieu-mau-thanh-ly,
      .goi-y-dien, .goi-y-nuoc, .danh-sach-su-co-khach, .ky-cuoi, .than-bang-dong-cuoi, .tong-cuoi,
      .than-bang-km, .tong-km, .danh-sach-no-cu, .bang-quyet-toan, .canh-bao-thieu-coc, .canh-bao-loi-tl,
      .mo-ta-sau-khi-tl, .nut-huy-thanh-ly
    ========================================================= */
 .khu-thanh-ly { padding: 0; }
-.khu-thanh-ly .form-section:first-child { border-top: 0; }
+.khu-thanh-ly .muc-bieu-mau:first-child { border-top: 0; }
