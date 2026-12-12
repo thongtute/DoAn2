@@ -11,11 +11,11 @@
 
    Lớp JS BẬT / TẮT / ĐỔI NỘI DUNG (chú thích thêm trong index.html):
      .o-tu-khoa-nhap, .chon-day, .chon-loai, .thong-ke-nhanh   (vẽ / đọc)
-     .btn-gia                  (thêm .btn-soft khi đang chọn khoảng giá)
+     .nut-gia                  (thêm .nut-nhe khi đang chọn khoảng giá)
      .danh-sach-tien-nghi      (đổ ô chọn tiện nghi)
      .tieu-de-ket-qua, .chon-sap-xep, .luoi-phong, .the-phong (vẽ lại khi lọc)
      .khong-co-ket-qua         (JS bỏ/thêm lớp .an)
-     .btn-xoa-loc-tat-ca, .ten-chu-tro, .nut-goi-chu-tro, .nut-dang-ky-khach
+     .nut-xoa-loc-tat-ca, .ten-chu-tro, .nut-goi-chu-tro, .nut-dang-ky-khach
    ========================================================= */
 
 /* ---------- Banner: tiêu đề + ô tìm phòng ---------- */
@@ -30,8 +30,8 @@
 .o-tu-khoa { position: relative; display: flex; align-items: center; }
 .o-tu-khoa > .ic { position: absolute; left: .9rem; color: var(--muted); pointer-events: none; }
 .o-tu-khoa-nhap { padding-left: 2.5rem; }
-.o-tim-phong .form-control, .o-tim-phong .form-select { border: 0; background-color: var(--surface-2); height: 46px; }
-.o-tim-phong .btn { height: 46px; padding: 0 1.4rem; }
+.o-tim-phong .o-nhap, .o-tim-phong .o-chon { border: 0; background-color: var(--surface-2); height: 46px; }
+.o-tim-phong .nut { height: 46px; padding: 0 1.4rem; }
 @media (max-width: 767.98px) { .o-tim-phong { grid-template-columns: 1fr; } }
 
 .thong-ke-nhanh { display: flex; gap: 1.25rem; flex-wrap: wrap; color: #dbe4ff; font-size: .85rem; margin-top: 1rem; }
