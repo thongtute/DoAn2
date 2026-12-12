@@ -14,7 +14,7 @@
      .mo-ta-phong, .than-bang-dich-vu, .khu-khuyen-mai (bật/tắt .an), .luoi-khuyen-mai,
      .gia-chi-tiet, .coc-phong, .thoi-han-thue, .vao-o, .khu-gui-yeu-cau, .nut-goi-chu-tro-phong,
      .chu-tro-avatar/-ten/-email, .khu-phong-khac (.an), .danh-sach-phong-khac, .md-yeu-cau,
-     .yc-ten, .yc-sdt, .yc-toi-da, .form-yeu-cau
+     .yc-ten, .yc-sdt, .yc-toi-da, .bieu-mau-yeu-cau
    ========================================================= */
 .bo-cuc-chi-tiet { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 @media (max-width: 991.98px) { .bo-cuc-chi-tiet { grid-template-columns: minmax(0, 1fr); } }
