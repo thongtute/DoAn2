@@ -32,13 +32,13 @@
     const urgent = DB.where('SuCo', x => x.TrangThai === 'Chờ tiếp nhận' && x.MucDo === 'Khẩn cấp').length;
     const dem = {
       'yeu-cau-thue': [DB.where('YeuCauThue', y => y.TrangThai === 'Chờ duyệt').length, ''],
-      'xac-nhan': [DB.where('ThanhToan', x => x.TrangThai === 'Chờ xác nhận').length, 'warning'],
-      'su-co': [DB.where('SuCo', x => x.TrangThai === 'Chờ tiếp nhận').length, urgent ? 'danger' : 'primary']
+      'xac-nhan': [DB.where('ThanhToan', x => x.TrangThai === 'Chờ xác nhận').length, 'vang'],
+      'su-co': [DB.where('SuCo', x => x.TrangThai === 'Chờ tiếp nhận').length, urgent ? 'do' : 'xanh']
     };
     document.querySelectorAll('.so-dem[data-dem]').forEach(el => {
       const [n, tone] = dem[el.dataset.dem] || [0, ''];
       el.textContent = n;
-      el.className = `so-dem badge rounded-pill text-bg-${tone || 'primary'}${n ? '' : ' d-none'}`;
+      el.className = `so-dem huy-hieu bo-goc-tron huy-hieu-${tone || 'xanh'}${n ? '' : ' an'}`;
     });
   }
 
@@ -46,7 +46,7 @@
   function notifItems() {
     const list = [];
     DB.where('SuCo', s => s.TrangThai === 'Chờ tiếp nhận').forEach(s => list.push({
-      at: s.ThoiGianBao, href: 'su-co.html', icon: s.MucDo === 'Khẩn cấp' ? 'exclamation-octagon text-danger' : 'tools',
+      at: s.ThoiGianBao, href: 'su-co.html', icon: s.MucDo === 'Khẩn cấp' ? 'exclamation-octagon chu-do' : 'tools',
       html: `Sự cố${s.MucDo === 'Khẩn cấp' ? ' <b>khẩn cấp</b>' : ''}: ${esc(s.TieuDe)} – ${esc(s.MaPhong ? DB.tenPhong(s.MaPhong) : 'khu vực chung ' + DB.tenDay(s.MaDayTro))}`
     }));
     DB.where('ThanhToan', x => x.TrangThai === 'Chờ xác nhận').forEach(x => {
@@ -62,10 +62,10 @@
     const nut = $('.chuong-thong-bao');
     if (!nut) return;
     const items = notifItems();
-    nut.querySelector('.dot').classList.toggle('d-none', !items.length);
+    nut.querySelector('.dot').classList.toggle('an', !items.length);
     $('.danh-sach-thong-bao').innerHTML = items.length
-      ? items.map(n => `<a class="dropdown-item muc-thong-bao py-2" href="${n.href}"><i class="ic ic-${n.icon} me-1"></i>${n.html}<small>${relTime(n.at)}</small></a>`).join('')
-      : '<div class="px-3 py-3 fs-sm text-muted">Không có việc mới.</div>';
+      ? items.map(n => `<a class="menu-tha-muc muc-thong-bao dem-doc-vua" href="${n.href}"><i class="ic ic-${n.icon} cach-phai-nho"></i>${n.html}<small>${relTime(n.at)}</small></a>`).join('')
+      : '<div class="dem-ngang-trung dem-doc-trung co-nho chu-mo">Không có việc mới.</div>';
   }
 
   /* ---------------- Nhân viên: bỏ mục của Chủ trọ; mở trang Chủ trọ thì chặn ---------------- */
@@ -77,9 +77,9 @@
       $('.cot-doc').innerHTML = `
         <div class="o-khung bi-chan">
           <div class="icon-tron"><i class="ic ic-shield-lock"></i></div>
-          <h5 class="fw-bold">Chức năng dành cho Chủ trọ</h5>
-          <p class="text-muted mb-3">Tài khoản Nhân viên không có quyền dùng trang “${esc(title)}”. Trên thanh menu, nhóm <b>Chủ trọ</b> cũng được ẩn đi.</p>
-          <a class="btn btn-primary" href="index.html">Về bảng điều khiển</a>
+          <h5 class="dam">Chức năng dành cho Chủ trọ</h5>
+          <p class="chu-mo cach-duoi-trung">Tài khoản Nhân viên không có quyền dùng trang “${esc(title)}”. Trên thanh menu, nhóm <b>Chủ trọ</b> cũng được ẩn đi.</p>
+          <a class="nut nut-chinh" href="index.html">Về bảng điều khiển</a>
         </div>`;
     }
   }
