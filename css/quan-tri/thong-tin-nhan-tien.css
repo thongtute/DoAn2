@@ -2,11 +2,11 @@
    css/quan-tri/thong-tin-nhan-tien.css – riêng cho html/quan-tri/thong-tin-nhan-tien.html (chỉ Chủ trọ)
    Lớp của trang: .khu-tieu-de, .khu-tai-khoan-nhan, .khu-xem-truoc, .khu-lich-su-tt,
      .qr-nho (mã QR nhỏ trong form), .qr-lon (mã QR lớn khi xem trước)
-   Lớp JS: .form-nhan-tien (UI.form), .o-anh-qr (chọn ảnh QR), .cap-nhat-tt, .qr-nho / .qr-lon (vẽ lại),
+   Lớp JS: .bieu-mau-nhan-tien (UI.form), .o-anh-qr (chọn ảnh QR), .cap-nhat-tt, .qr-nho / .qr-lon (vẽ lại),
      .xt-chu, .xt-tk, .xt-nd, .than-bang-lich-su-tt
    ========================================================= */
 .qr-nho { width: 130px; }
 .qr-nho img, .qr-nho .qr-fake { width: 110px; height: 110px; display: block; }
 .khu-tai-khoan-nhan, .khu-xem-truoc, .khu-lich-su-tt { padding: 0; }
-.khu-tai-khoan-nhan .card, .khu-xem-truoc .card, .khu-lich-su-tt .card { border: 0; }
+.khu-tai-khoan-nhan .the, .khu-xem-truoc .the, .khu-lich-su-tt .the { border: 0; }
 .khu-xem-truoc { margin-bottom: 1rem; }
