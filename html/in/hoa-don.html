@@ -24,8 +24,8 @@
       <span class="menu-item active"><i class="ic ic-printer"></i>Bản in</span>
     </div>
     <div class="hosokhach">
-      <button class="btn-dangky nut-in-trang" type="button"><i class="ic ic-printer me-1"></i>In / lưu PDF</button>
-      <button class="btn-dangnhap nut-quay-lai" type="button">Quay lại</button>
+      <button class="nut-dang-ky nut-in-trang" type="button"><i class="ic ic-printer cach-phai-nho"></i>In / lưu PDF</button>
+      <button class="nut-dang-nhap nut-quay-lai" type="button">Quay lại</button>
     </div>
   </header>
 
@@ -89,26 +89,26 @@ UI.page(() => {
   const nv = DB.get('NhanVien', hd.MaNhanVien);
   document.title = `In hóa đơn ${DB.ma.hdn(h.MaHoaDon)} - Nhà Trọ An Cư`;
   $('.giay-in').innerHTML = `
-  <div class="d-flex justify-content-between">
+  <div class="xep-hang dan-hai-dau">
     <div><b>${e(d.TenDayTro.toUpperCase())}</b><br>${e(DB.diaChi(d))}<br>ĐT: ${e(UI.fmtPhone(chu.SoDienThoai))}</div>
-    <div class="text-end">Số: <b>${DB.ma.hdn(h.MaHoaDon)}</b><br>Ngày lập: ${UI.date(h.NgayLap)}<br>Hạn thanh toán: <b>${UI.date(h.HanThanhToan)}</b></div>
+    <div class="chu-phai">Số: <b>${DB.ma.hdn(h.MaHoaDon)}</b><br>Ngày lập: ${UI.date(h.NgayLap)}<br>Hạn thanh toán: <b>${UI.date(h.HanThanhToan)}</b></div>
   </div>
-  <h1 class="can-giua my-4 tieu-de-in">HÓA ĐƠN TIỀN PHÒNG THÁNG ${UI.ky(h.Thang, h.Nam)}</h1>
+  <h1 class="can-giua cach-doc-lon tieu-de-in">HÓA ĐƠN TIỀN PHÒNG THÁNG ${UI.ky(h.Thang, h.Nam)}</h1>
   <p>Phòng: <b>${e(p.TenPhong)}</b> · Người thuê: <b>${e(kt.HoTen)}</b> · Hợp đồng: ${DB.ma.hd(hd.MaHopDong)}${h.GhiChu ? '<br>' + e(h.GhiChu) : ''}</p>
-  <table class="bang-luoi mb-3">
-    <thead><tr><th>STT</th><th>Khoản</th><th>Nội dung</th><th class="text-end">SL</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th></tr></thead>
+  <table class="bang-luoi cach-duoi-trung">
+    <thead><tr><th>STT</th><th>Khoản</th><th>Nội dung</th><th class="chu-phai">SL</th><th class="chu-phai">Đơn giá</th><th class="chu-phai">Thành tiền</th></tr></thead>
     <tbody>
-      ${ct.map((c, i) => `<tr><td class="can-giua">${i + 1}</td><td>${e(c.LoaiKhoan)}</td><td>${e(c.NoiDung)}</td><td class="text-end">${UI.num(c.SoLuong)}</td><td class="text-end">${UI.sign(c.DonGia)}</td><td class="text-end">${UI.sign(c.ThanhTien)}</td></tr>`).join('')}
-      <tr><td colspan="5"><b>TỔNG CỘNG</b></td><td class="text-end"><b>${UI.num(h.TongTien)}</b></td></tr>
-      ${tra ? `<tr><td colspan="5">Đã thanh toán</td><td class="text-end">${UI.num(tra)}</td></tr><tr><td colspan="5"><b>CÒN PHẢI TRẢ</b></td><td class="text-end"><b>${UI.num(con)}</b></td></tr>` : ''}
+      ${ct.map((c, i) => `<tr><td class="can-giua">${i + 1}</td><td>${e(c.LoaiKhoan)}</td><td>${e(c.NoiDung)}</td><td class="chu-phai">${UI.num(c.SoLuong)}</td><td class="chu-phai">${UI.sign(c.DonGia)}</td><td class="chu-phai">${UI.sign(c.ThanhTien)}</td></tr>`).join('')}
+      <tr><td colspan="5"><b>TỔNG CỘNG</b></td><td class="chu-phai"><b>${UI.num(h.TongTien)}</b></td></tr>
+      ${tra ? `<tr><td colspan="5">Đã thanh toán</td><td class="chu-phai">${UI.num(tra)}</td></tr><tr><td colspan="5"><b>CÒN PHẢI TRẢ</b></td><td class="chu-phai"><b>${UI.num(con)}</b></td></tr>` : ''}
     </tbody>
   </table>
   <p><i>Bằng chữ: ${UI.docSo(h.TongTien)}.</i></p>
-  ${con > 0 && ttnt ? `<div class="d-flex gap-4 align-items-center mt-4 p-3 khung-chuyen-khoan">
+  ${con > 0 && ttnt ? `<div class="xep-hang khoang-lon can-giua-doc cach-tren-lon dem-trung khung-chuyen-khoan">
     <div class="khung-qr-nho">${UI.qrHtml(ttnt, nd)}</div>
     <div><b>Chuyển khoản:</b> ${e(ttnt.NganHang)} · STK ${e(ttnt.SoTaiKhoan.replace(/(\d{4})(?=\d)/g, '$1 '))} · ${e(ttnt.ChuTaiKhoan)}<br>
       Nội dung: <b>${e(nd)}</b><br><small>Hoặc thanh toán QR tại mục Hóa đơn trên trang web và tải ảnh minh chứng.</small></div>
-  </div>` : '<p class="mt-3"><b>Hóa đơn đã được thanh toán đủ.</b></p>'}
+  </div>` : '<p class="cach-tren-trung"><b>Hóa đơn đã được thanh toán đủ.</b></p>'}
   <div class="khoi-ky">
     <div><b>NGƯỜI LẬP</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(nv ? nv.HoTen : '')}</div>
     <div><b>NGƯỜI THUÊ</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(kt.HoTen)}</div>
