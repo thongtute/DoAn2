@@ -2,7 +2,7 @@
    css/quan-tri/phong.css – riêng cho html/quan-tri/phong.html
    Lớp của trang: .khu-tieu-de, .khu-danh-sach, .anh-phong-nho (ảnh nhỏ trong bảng)
    Lớp JS: .nut-them-phong, .thanh-tab-phong, .o-tim-phong-ql, .chon-day-phong, .chon-loai-phong,
-     .chon-gia-phong, .than-bang-phong, .phan-trang-phong, .md-phong (.form-phong, .ghi-chu-thue,
+     .chon-gia-phong, .than-bang-phong, .phan-trang-phong, .md-phong (.bieu-mau-phong, .ghi-chu-thue,
      .goi-y-gia, .danh-sach-tien-nghi-phong, .khu-anh-phong, .o-anh-phong)
    ========================================================= */
 .anh-phong-nho { width: 40px; height: 32px; }
