@@ -3,11 +3,11 @@
    Lớp của trang: .khu-tieu-de, .khu-ghi-chi-so (khung tab), .nhom-nhap-ngan (ô nhập kỳ / ngày, rộng vừa nội dung),
      .cot-dien-moi, .cot-nuoc-moi (độ rộng cột nhập), .thanh-ghi-khung (thanh tiến độ ghi chỉ số)
    Lớp JS: .chon-ky-chi-so, .chon-day-chi-so, .ngay-ghi-chi-so, .da-ghi, .tong-phong, .thanh-ghi (bậc do-dai-N),
-     .than-bang-chi-so (vẽ lại; ô .in-dien / .in-nuoc / .out-*), .nut-sang-lap-hd, .form-chi-so,
+     .than-bang-chi-so (vẽ lại; ô .in-dien / .in-nuoc / .out-*), .nut-sang-lap-hd, .bieu-mau-chi-so,
      .chon-hop-dong-cs, .chon-nam-cs, .than-bang-lich-su-cs, .ghi-chu-lich-su-cs
    ========================================================= */
 .khu-ghi-chi-so { padding: 0; }
-.khu-ghi-chi-so .card { border: 0; }
+.khu-ghi-chi-so .the { border: 0; }
 .nhom-nhap-ngan { width: auto; }
 .cot-dien-moi { width: 130px; }
 .cot-nuoc-moi { width: 120px; }
