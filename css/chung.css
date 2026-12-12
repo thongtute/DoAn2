@@ -448,7 +448,7 @@ progress { vertical-align: baseline; }
 
 /* =========================================================
    thanh-phan/nut.css
-   Nút (.nut + màu + cỡ), nút đóng ✕ (.nut-dong), nhóm nút (.nhom-nut),
+   Nút (.nut + màu + cỡ), nút đóng ✕ (.nut-dong), nhóm nút (.cum-nut),
    mũi tên ▾ của nút mở menu (.menu-tha-nut).
    Mỗi màu nút chỉ khai báo bộ biến --btn-*; quy tắc .nut dùng chung các biến đó
    cho trạng thái thường / rê chuột / đang bấm / bị khóa.
@@ -559,11 +559,11 @@ progress { vertical-align: baseline; }
 .nut-dong-trang { filter: invert(1) grayscale(100%) brightness(200%); }
 
 /* ---------- Nhóm nút dính liền ---------- */
-.nhom-nut { position: relative; display: inline-flex; vertical-align: middle; }
-.nhom-nut > .nut { position: relative; flex: 1 1 auto; }
-.nhom-nut > .nut:hover, .nhom-nut > .nut:focus, .nhom-nut > .nut:active, .nhom-nut > .nut.active { z-index: 1; }
-.nhom-nut > .nut + .nut { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.nhom-nut > .nut:not(:last-child):not(.menu-tha-nut) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.cum-nut { position: relative; display: inline-flex; vertical-align: middle; }
+.cum-nut > .nut { position: relative; flex: 1 1 auto; }
+.cum-nut > .nut:hover, .cum-nut > .nut:focus, .cum-nut > .nut:active, .cum-nut > .nut.active { z-index: 1; }
+.cum-nut > .nut + .nut { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.cum-nut > .nut:not(:last-child):not(.menu-tha-nut) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 
 /* ---------- Mũi tên ▾ của nút mở menu ---------- */
 .menu-tha-nut { white-space: nowrap; }
@@ -1227,7 +1227,7 @@ body.khoa-cuon { overflow: hidden; }
   background: var(--gray-soft); color: var(--gray);
 }
 .trang-thai::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
-.trang-thai-xanh { background: var(--green-soft); color: var(--green); }
+.trang-thai-xanh-la { background: var(--green-soft); color: var(--green); }
 .trang-thai-xanh-duong  { background: var(--blue-soft);  color: var(--blue); }
 .trang-thai-vang { background: var(--amber-soft); color: var(--amber); }
 .trang-thai-do   { background: var(--red-soft);   color: var(--red); }
