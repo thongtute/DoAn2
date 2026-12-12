@@ -31,8 +31,8 @@
     <div class="hosokhach">
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Khách</span>
-      <a class="btn-hoso" href="thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so" href="thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -50,14 +50,14 @@
           <div class="nhom-menu">Phòng đang thuê</div>
           <a class="menu-item" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng của tôi</a>
           <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem badge rounded-pill text-bg-danger d-none" data-dem="hoa-don"></span></a>
+          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
           <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố</a>
         </div>
         <!--[JS] .chi-khach-chua-thue: dòng gợi ý; bị xóa khi khách đã đứng tên hợp đồng-->
-        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle me-1"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
+        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle cach-phai-nho"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
         <div class="chan-menu-trai">
-          <a href="../../index.html"><i class="ic ic-search me-1"></i>Tìm phòng trống</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng trống</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -71,7 +71,7 @@
               <h2>Yêu cầu thuê của tôi</h2>
               <p>Nhân viên sẽ gọi điện hẹn xem phòng. Khi được duyệt, hai bên tiến hành ký hợp đồng.</p>
             </div>
-            <div class="actions"><a class="btn btn-primary" href="../../index.html"><i class="ic ic-search me-1"></i>Tìm phòng khác</a></div>
+            <div class="actions"><a class="nut nut-chinh" href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng khác</a></div>
           </div>
         </div>
 
@@ -124,8 +124,8 @@ UI.page(() => {
   function render() {
     const list = DB.where('YeuCauThue', y => y.MaTaiKhoan === maTK).sort((a, b) => b.NgayGui.localeCompare(a.NgayGui) || b.MaYeuCau - a.MaYeuCau);
     if (!list.length) {
-      $('.danh-sach-yeu-cau').innerHTML = `<div class="o-khung khu-trong-yeu-cau"><div class="empty"><i class="ic ic-send"></i><div class="fw-semibold text-body">Bạn chưa gửi yêu cầu thuê nào</div>
-        <div>Chọn một phòng còn trống và bấm “Gửi yêu cầu thuê”.</div><a class="btn btn-primary btn-sm mt-3" href="../../index.html">Xem phòng trống</a></div></div>`;
+      $('.danh-sach-yeu-cau').innerHTML = `<div class="o-khung khu-trong-yeu-cau"><div class="empty"><i class="ic ic-send"></i><div class="dam-vua chu-thuong">Bạn chưa gửi yêu cầu thuê nào</div>
+        <div>Chọn một phòng còn trống và bấm “Gửi yêu cầu thuê”.</div><a class="nut nut-chinh nut-nho cach-tren-trung" href="../../index.html">Xem phòng trống</a></div></div>`;
       return;
     }
     $('.danh-sach-yeu-cau').innerHTML = list.map(y => {
@@ -134,25 +134,25 @@ UI.page(() => {
       const hd = DB.find('HopDong', h => h.MaYeuCau === y.MaYeuCau);
       let ketQua = '';
       if (y.TrangThai === 'Đã duyệt') ketQua = hd
-        ? `<div class="alert alert-success py-2 px-3 fs-sm mt-2 mb-0"><i class="ic ic-check2-circle me-1"></i>Đã lập hợp đồng <b>${DB.ma.hd(hd.MaHopDong)}</b> ngày ${UI.date(hd.NgayLap)}.${DB.hdDangThue(hd) && UI.session().hd && UI.session().hd.MaHopDong === hd.MaHopDong ? ' <a href="hop-dong.html">Xem hợp đồng</a>' : ''}</div>`
-        : `<div class="alert alert-success py-2 px-3 fs-sm mt-2 mb-0"><i class="ic ic-check2-circle me-1"></i>Yêu cầu đã được duyệt. Nhân viên sẽ liên hệ để ký hợp đồng và nhận cọc.</div>`;
-      if (y.TrangThai === 'Từ chối') ketQua = `<div class="alert alert-danger py-2 px-3 fs-sm mt-2 mb-0"><b>Lý do từ chối:</b> ${e(y.LyDoTuChoi)}</div>`;
-      if (y.TrangThai === 'Chờ duyệt' && p.TrangThai !== 'Trống') ketQua = `<div class="alert alert-warning py-2 px-3 fs-sm mt-2 mb-0">Phòng hiện không còn trống – yêu cầu có thể bị từ chối.</div>`;
-      return `<div class="o-khung the-yeu-cau"><div class="d-flex flex-wrap gap-3">
-        <a href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}" class="flex-shrink-0">${UI.ph(anh && anh.DuongDan, p.MaPhong, '', 'image', 'anh-yeu-cau rounded-3')}</a>
-        <div class="flex-grow-1">
-          <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
-            <a class="fw-bold text-body" href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}">Phòng ${e(p.TenPhong)} · ${e(d.TenDayTro)}</a>
+        ? `<div class="canh-bao canh-bao-xanh-la dem-doc-vua dem-ngang-trung co-nho cach-tren-vua cach-duoi-khong"><i class="ic ic-check2-circle cach-phai-nho"></i>Đã lập hợp đồng <b>${DB.ma.hd(hd.MaHopDong)}</b> ngày ${UI.date(hd.NgayLap)}.${DB.hdDangThue(hd) && UI.session().hd && UI.session().hd.MaHopDong === hd.MaHopDong ? ' <a href="hop-dong.html">Xem hợp đồng</a>' : ''}</div>`
+        : `<div class="canh-bao canh-bao-xanh-la dem-doc-vua dem-ngang-trung co-nho cach-tren-vua cach-duoi-khong"><i class="ic ic-check2-circle cach-phai-nho"></i>Yêu cầu đã được duyệt. Nhân viên sẽ liên hệ để ký hợp đồng và nhận cọc.</div>`;
+      if (y.TrangThai === 'Từ chối') ketQua = `<div class="canh-bao canh-bao-do dem-doc-vua dem-ngang-trung co-nho cach-tren-vua cach-duoi-khong"><b>Lý do từ chối:</b> ${e(y.LyDoTuChoi)}</div>`;
+      if (y.TrangThai === 'Chờ duyệt' && p.TrangThai !== 'Trống') ketQua = `<div class="canh-bao canh-bao-vang dem-doc-vua dem-ngang-trung co-nho cach-tren-vua cach-duoi-khong">Phòng hiện không còn trống – yêu cầu có thể bị từ chối.</div>`;
+      return `<div class="o-khung the-yeu-cau"><div class="xep-hang xuong-dong khoang-trung">
+        <a href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}" class="khong-co">${UI.ph(anh && anh.DuongDan, p.MaPhong, '', 'image', 'anh-yeu-cau rounded-3')}</a>
+        <div class="gian-het">
+          <div class="xep-hang xuong-dong khoang-vua can-giua-doc cach-duoi-nho">
+            <a class="dam chu-thuong" href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}">Phòng ${e(p.TenPhong)} · ${e(d.TenDayTro)}</a>
             ${UI.st(y.TrangThai)}
-            ${y.TrangThai === 'Chờ duyệt' ? `<button class="btn btn-sm btn-light text-danger ms-auto nut-rut-yeu-cau" data-rut="${y.MaYeuCau}"><i class="ic ic-x-circle me-1"></i>Rút yêu cầu</button>` : ''}
+            ${y.TrangThai === 'Chờ duyệt' ? `<button class="nut nut-nho nut-nhat chu-do cach-trai-tu-dong nut-rut-yeu-cau" data-rut="${y.MaYeuCau}"><i class="ic ic-x-circle cach-phai-nho"></i>Rút yêu cầu</button>` : ''}
           </div>
-          <div class="text-muted fs-sm mb-2">Mã ${DB.ma.yc(y.MaYeuCau)} · gửi ngày ${UI.date(y.NgayGui)} · giá ${UI.money(p.GiaThue)}/tháng</div>
-          <div class="d-flex flex-wrap gap-3 fs-sm">
-            <span><i class="ic ic-calendar-event me-1 text-muted"></i>Dự kiến vào: <b>${UI.date(y.NgayDuKienVao)}</b></span>
-            <span><i class="ic ic-people me-1 text-muted"></i>${y.SoNguoiO} người</span>
-            ${y.ThoiGianXemPhong ? `<span><i class="ic ic-clock me-1 text-muted"></i>Hẹn xem: <b>${UI.dt(y.ThoiGianXemPhong)}</b></span>` : ''}
+          <div class="chu-mo co-nho cach-duoi-vua">Mã ${DB.ma.yc(y.MaYeuCau)} · gửi ngày ${UI.date(y.NgayGui)} · giá ${UI.money(p.GiaThue)}/tháng</div>
+          <div class="xep-hang xuong-dong khoang-trung co-nho">
+            <span><i class="ic ic-calendar-event cach-phai-nho chu-mo"></i>Dự kiến vào: <b>${UI.date(y.NgayDuKienVao)}</b></span>
+            <span><i class="ic ic-people cach-phai-nho chu-mo"></i>${y.SoNguoiO} người</span>
+            ${y.ThoiGianXemPhong ? `<span><i class="ic ic-clock cach-phai-nho chu-mo"></i>Hẹn xem: <b>${UI.dt(y.ThoiGianXemPhong)}</b></span>` : ''}
           </div>
-          ${y.GhiChu ? `<div class="fs-sm text-muted mt-1">Ghi chú: ${e(y.GhiChu)}</div>` : ''}
+          ${y.GhiChu ? `<div class="co-nho chu-mo cach-tren-nho">Ghi chú: ${e(y.GhiChu)}</div>` : ''}
           ${ketQua}
         </div>
       </div></div>`;
