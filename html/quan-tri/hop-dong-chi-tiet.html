@@ -273,7 +273,7 @@ UI.page(() => {
     const hdns = DB.hoaDonCuaHD(hd.MaHopDong);
     document.title = DB.ma.hd(hd.MaHopDong) + ' - Nhà Trọ An Cư';
     $('.bc-hd').textContent = DB.ma.hd(hd.MaHopDong);
-    $('.tieu-de-hd').innerHTML = `${DB.ma.hd(hd.MaHopDong)} · Phòng ${e(p.TenPhong)} ${UI.st(tt, 'fs-6')}`;
+    $('.tieu-de-hd').innerHTML = `${DB.ma.hd(hd.MaHopDong)} · Phòng ${e(p.TenPhong)} ${UI.st(tt, 'co-thuong')}`;
     $('.phu-de-hd').textContent = `${d.TenDayTro} · lập ngày ${UI.date(hd.NgayLap)} bởi ${nv ? nv.HoTen : '–'}` + (dangThue ? ' · ' + UI.daysText(DB.hdConLai(hd)) : ` · thanh lý ${UI.date(hd.NgayThanhLy)}`);
     const xoaDuoc = dangThue && !hdns.length && !DB.find('ChiSoDienNuoc', c => c.MaHopDong === hd.MaHopDong) && !DB.find('PhuLucHopDong', x => x.MaHopDong === hd.MaHopDong);
     $('.hanh-dong-hd').innerHTML = `<a class="nut nut-nhat" href="../in/hop-dong.html?id=${hd.MaHopDong}" target="_blank"><i class="ic ic-printer cach-phai-nho"></i>In</a>` +
