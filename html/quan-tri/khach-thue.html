@@ -255,7 +255,7 @@ UI.page(() => {
         <td>${t.hd ? `<div class="cell-main chu-thuong">${e(DB.tenPhong(t.hd.MaPhong))}</div><div class="cell-sub"><a href="hop-dong-chi-tiet.html?id=${t.hd.MaHopDong}">${DB.ma.hd(t.hd.MaHopDong)}</a>${DB.hdDangThue(t.hd) ? '' : ' · đã thanh lý'}</div>` : '<span class="chu-mo">–</span>'}</td>
         <td>${t.hd ? `<span class="tag">${laDD ? 'Đại diện' : 'Người ở'}</span>${laDD && !t.no ? '<div class="cell-sub">không ở trong phòng</div>' : ''}` : '<span class="chu-mo co-nho">Chưa thuê</span>'}</td>
         <td>${t.no ? UI.date(t.no.NgayVao) + (t.no.NgayRa ? `<div class="cell-sub">Rời ${UI.date(t.no.NgayRa)}</div>` : '') : '–'}</td>
-        <td>${tk ? `<span class="trang-thai trang-thai-xanh" title="${e(tk.SoDienThoai + ' · ' + tk.Email)}">Đã liên kết</span>` : '<span class="trang-thai trang-thai-xam">Chưa có</span>'}</td>
+        <td>${tk ? `<span class="trang-thai trang-thai-xanh-la" title="${e(tk.SoDienThoai + ' · ' + tk.Email)}">Đã liên kết</span>` : '<span class="trang-thai trang-thai-xam">Chưa có</span>'}</td>
         <td class="actions-col">
           <button class="nut nut-nho nut-nhat" data-ls="${k.MaKhachThue}" title="Lịch sử thuê"><i class="ic ic-clock-history"></i></button>
           <button class="nut nut-nho nut-nhat" data-sua="${k.MaKhachThue}" title="Sửa"><i class="ic ic-pencil"></i></button>
@@ -303,7 +303,7 @@ UI.page(() => {
     DB.where('NguoiO', n => n.MaKhachThue === k.MaKhachThue).forEach(n => {
       const hd = DB.get('HopDong', n.MaHopDong), p = DB.get('PhongTro', hd.MaPhong);
       const dang = (!n.NgayRa || n.NgayRa > DB.today()) && DB.hdDangThue(hd);
-      ev.push({ at: n.NgayVao, html: `<time>${UI.date(n.NgayVao)} – ${n.NgayRa ? UI.date(n.NgayRa) : 'nay'}</time><b>${e(p.TenPhong)} · ${e(DB.tenDay(p.MaDayTro))}</b> – ${hd.MaDaiDien === k.MaKhachThue ? 'người đại diện' : 'người ở'} <a href="hop-dong-chi-tiet.html?id=${hd.MaHopDong}">${DB.ma.hd(hd.MaHopDong)}</a> ${dang ? '<span class="trang-thai trang-thai-xanh cach-trai-nho">Đang ở</span>' : ''}` });
+      ev.push({ at: n.NgayVao, html: `<time>${UI.date(n.NgayVao)} – ${n.NgayRa ? UI.date(n.NgayRa) : 'nay'}</time><b>${e(p.TenPhong)} · ${e(DB.tenDay(p.MaDayTro))}</b> – ${hd.MaDaiDien === k.MaKhachThue ? 'người đại diện' : 'người ở'} <a href="hop-dong-chi-tiet.html?id=${hd.MaHopDong}">${DB.ma.hd(hd.MaHopDong)}</a> ${dang ? '<span class="trang-thai trang-thai-xanh-la cach-trai-nho">Đang ở</span>' : ''}` });
     });
     DB.where('HopDong', h => h.MaDaiDien === k.MaKhachThue && !DB.find('NguoiO', n => n.MaHopDong === h.MaHopDong && n.MaKhachThue === k.MaKhachThue))
       .forEach(h => ev.push({ at: h.NgayBatDau, html: `<time>${UI.date(h.NgayBatDau)}</time>Đứng tên <a href="hop-dong-chi-tiet.html?id=${h.MaHopDong}">${DB.ma.hd(h.MaHopDong)}</a> (phòng ${e(DB.tenPhong(h.MaPhong))}) nhưng không ở` }));
