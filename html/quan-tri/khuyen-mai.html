@@ -33,10 +33,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -44,9 +44,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -64,8 +64,8 @@
         <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
         <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -81,18 +81,18 @@
               <p>Chỉ giảm tiền phòng; điện, nước, dịch vụ vẫn tính đủ. Mỗi hợp đồng áp dụng tối đa một khuyến mãi.</p>
             </div>
             <div class="actions">
-              <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-km" placeholder="Tìm theo tên…"></div>
-              <button class="btn btn-primary nut-them-km"><i class="ic ic-plus-lg me-1"></i>Thêm khuyến mãi</button>
+              <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-km" placeholder="Tìm theo tên…"></div>
+              <button class="nut nut-chinh nut-them-km"><i class="ic ic-plus-lg cach-phai-nho"></i>Thêm khuyến mãi</button>
             </div>
           </div>
         </div>
 
         <!--khu bảng khuyến mãi. [JS] .than-bang-km: mỗi khuyến mãi một dòng; nút Sửa (data-sua), Ngừng/Áp dụng lại (data-tt), Xóa (data-xoa, khi chưa dùng)-->
         <div class="o-khung khu-bang-km">
-          <div class="card table-card">
-            <div class="table-responsive">
-              <table class="table table-hover">
-                <thead><tr><th>Tên khuyến mãi</th><th class="text-end">Thuê tối thiểu</th><th class="text-end">Giảm</th><th>Áp dụng từ</th><th>Đến</th><th class="text-end">HĐ đang dùng</th><th>Trạng thái</th><th class="actions-col"></th></tr></thead>
+          <div class="the the-bang">
+            <div class="bang-cuon">
+              <table class="bang bang-di-chuot">
+                <thead><tr><th>Tên khuyến mãi</th><th class="chu-phai">Thuê tối thiểu</th><th class="chu-phai">Giảm</th><th>Áp dụng từ</th><th>Đến</th><th class="chu-phai">HĐ đang dùng</th><th>Trạng thái</th><th class="actions-col"></th></tr></thead>
                 <tbody class="than-bang-km"></tbody>
               </table>
             </div>
@@ -101,9 +101,9 @@
 
         <!--khu quy tắc áp dụng (nội dung tĩnh)-->
         <div class="o-khung khu-quy-tac">
-          <div class="fs-sm">
-            <div class="fw-semibold mb-2"><i class="ic ic-lightbulb text-warning me-1"></i>Quy tắc áp dụng</div>
-            <ul class="mb-0 text-muted">
+          <div class="co-nho">
+            <div class="dam-vua cach-duoi-vua"><i class="ic ic-lightbulb chu-vang cach-phai-nho"></i>Quy tắc áp dụng</div>
+            <ul class="cach-duoi-khong chu-mo">
               <li>Khi lập hợp đồng / gia hạn: chỉ hiện các khuyến mãi đang áp dụng (trong khoảng ngày) có thời hạn tối thiểu ≤ thời hạn thuê.</li>
               <li>Gia hạn đạt mức khuyến mãi cao hơn → đổi sang mức mới từ ngày phụ lục có hiệu lực.</li>
               <li>Trả phòng trước hạn → thu hồi toàn bộ tiền đã giảm, trừ vào tiền cọc.</li>
@@ -115,23 +115,23 @@
     </div>
   </div>
 
-  <!--Hộp thoại thêm / sửa khuyến mãi. [JS] .form-km: UI.form() lưu; .ghi-chu-dung-km: cảnh báo khi KM đã được dùng-->
-  <div class="modal fade md-km" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-km" novalidate>
-        <div class="modal-header"><h5 class="modal-title">Thêm khuyến mãi</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <div class="mb-3"><label class="form-label">Tên khuyến mãi <span class="req">*</span></label><input class="form-control" name="TenKM" maxlength="100" required></div>
-          <div class="row g-3">
-            <div class="col-6"><label class="form-label">Thuê tối thiểu <span class="req">*</span></label><div class="input-group"><input type="number" class="form-control" name="ThoiHanToiThieu" min="1" required><span class="input-group-text">tháng</span></div></div>
-            <div class="col-6"><label class="form-label">Giảm <span class="req">*</span></label><div class="input-group"><input type="number" class="form-control" name="PhanTramGiam" min="0.01" max="100" step="0.5" required><span class="input-group-text">%</span></div></div>
-            <div class="col-6"><label class="form-label">Ngày bắt đầu <span class="req">*</span></label><input type="date" class="form-control" name="NgayBatDau" required></div>
-            <div class="col-6"><label class="form-label">Ngày kết thúc</label><input type="date" class="form-control" name="NgayKetThuc"><div class="form-text">Bỏ trống = không thời hạn</div></div>
-            <div class="col-12"><label class="form-label">Trạng thái</label><select class="form-select" name="TrangThai"><option>Đang áp dụng</option><option>Ngừng áp dụng</option></select></div>
+  <!--Hộp thoại thêm / sửa khuyến mãi. [JS] .bieu-mau-km: UI.form() lưu; .ghi-chu-dung-km: cảnh báo khi KM đã được dùng-->
+  <div class="hop-thoai mo-dan md-km" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-km" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Thêm khuyến mãi</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
+          <div class="cach-duoi-trung"><label class="nhan-o">Tên khuyến mãi <span class="req">*</span></label><input class="o-nhap" name="TenKM" maxlength="100" required></div>
+          <div class="hang hang-cach-trung">
+            <div class="cot-1-2"><label class="nhan-o">Thuê tối thiểu <span class="req">*</span></label><div class="nhom-nhap"><input type="number" class="o-nhap" name="ThoiHanToiThieu" min="1" required><span class="nhan-nhom-nhap">tháng</span></div></div>
+            <div class="cot-1-2"><label class="nhan-o">Giảm <span class="req">*</span></label><div class="nhom-nhap"><input type="number" class="o-nhap" name="PhanTramGiam" min="0.01" max="100" step="0.5" required><span class="nhan-nhom-nhap">%</span></div></div>
+            <div class="cot-1-2"><label class="nhan-o">Ngày bắt đầu <span class="req">*</span></label><input type="date" class="o-nhap" name="NgayBatDau" required></div>
+            <div class="cot-1-2"><label class="nhan-o">Ngày kết thúc</label><input type="date" class="o-nhap" name="NgayKetThuc"><div class="chu-goi-y">Bỏ trống = không thời hạn</div></div>
+            <div class="cot-het"><label class="nhan-o">Trạng thái</label><select class="o-chon" name="TrangThai"><option>Đang áp dụng</option><option>Ngừng áp dụng</option></select></div>
           </div>
-          <div class="alert alert-info py-2 fs-sm mt-3 mb-0 d-none ghi-chu-dung-km"></div>
+          <div class="canh-bao canh-bao-xanh dem-doc-vua co-nho cach-tren-trung cach-duoi-khong an ghi-chu-dung-km"></div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-chinh">Lưu</button></div>
       </form>
     </div>
   </div>
@@ -170,7 +170,7 @@
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
   const e = UI.esc;
-  const f = $('.form-km');
+  const f = $('.bieu-mau-km');
   let suaId = null;
   const dangDung = maKM => DB.where('HopDong', h => h.MaKM === maKM && DB.hdDangThue(h)).length;
   const daDung = maKM => DB.where('HopDong', h => h.MaKM === maKM).length;
@@ -180,23 +180,23 @@ UI.page(() => {
     $('.than-bang-km').innerHTML = DB.all('KhuyenMai').filter(k => !q || k.TenKM.toLowerCase().includes(q))
       .sort((a, b) => (a.TrangThai === 'Đang áp dụng' ? 0 : 1) - (b.TrangThai === 'Đang áp dụng' ? 0 : 1) || a.ThoiHanToiThieu - b.ThoiHanToiThieu).map(k => {
         const ngung = k.TrangThai !== 'Đang áp dụng', het = k.NgayKetThuc && k.NgayKetThuc < DB.today();
-        return `<tr class="${ngung || het ? 'row-muted' : ''}"><td class="cell-main ${ngung ? '' : 'text-body'}">${e(k.TenKM)}${het && !ngung ? '<div class="cell-sub text-danger">đã quá ngày kết thúc</div>' : ''}</td><td class="text-end">${k.ThoiHanToiThieu} tháng</td>
-          <td class="text-end fw-bold ${ngung ? '' : 'text-brand'}">${k.PhanTramGiam}%</td><td>${UI.date(k.NgayBatDau)}</td><td class="${k.NgayKetThuc ? '' : 'text-muted'}">${k.NgayKetThuc ? UI.date(k.NgayKetThuc) : 'Không thời hạn'}</td>
-          <td class="text-end">${dangDung(k.MaKM)}${daDung(k.MaKM) > dangDung(k.MaKM) ? `<div class="cell-sub">tổng ${daDung(k.MaKM)} HĐ</div>` : ''}</td><td>${UI.st(k.TrangThai)}</td>
-          <td class="actions-col"><button class="btn btn-sm btn-light" data-sua="${k.MaKM}" title="Sửa"><i class="ic ic-pencil"></i></button>
-            <button class="btn btn-sm btn-light" data-tt="${k.MaKM}" title="${ngung ? 'Áp dụng lại' : 'Ngừng áp dụng'}"><i class="ic ic-${ngung ? 'play' : 'pause'}-circle"></i></button>
-            ${daDung(k.MaKM) ? '' : `<button class="btn btn-sm btn-light text-danger" data-xoa="${k.MaKM}" title="Xóa"><i class="ic ic-trash"></i></button>`}</td></tr>`;
+        return `<tr class="${ngung || het ? 'row-muted' : ''}"><td class="cell-main ${ngung ? '' : 'chu-thuong'}">${e(k.TenKM)}${het && !ngung ? '<div class="cell-sub chu-do">đã quá ngày kết thúc</div>' : ''}</td><td class="chu-phai">${k.ThoiHanToiThieu} tháng</td>
+          <td class="chu-phai dam ${ngung ? '' : 'chu-thuong-hieu'}">${k.PhanTramGiam}%</td><td>${UI.date(k.NgayBatDau)}</td><td class="${k.NgayKetThuc ? '' : 'chu-mo'}">${k.NgayKetThuc ? UI.date(k.NgayKetThuc) : 'Không thời hạn'}</td>
+          <td class="chu-phai">${dangDung(k.MaKM)}${daDung(k.MaKM) > dangDung(k.MaKM) ? `<div class="cell-sub">tổng ${daDung(k.MaKM)} HĐ</div>` : ''}</td><td>${UI.st(k.TrangThai)}</td>
+          <td class="actions-col"><button class="nut nut-nho nut-nhat" data-sua="${k.MaKM}" title="Sửa"><i class="ic ic-pencil"></i></button>
+            <button class="nut nut-nho nut-nhat" data-tt="${k.MaKM}" title="${ngung ? 'Áp dụng lại' : 'Ngừng áp dụng'}"><i class="ic ic-${ngung ? 'play' : 'pause'}-circle"></i></button>
+            ${daDung(k.MaKM) ? '' : `<button class="nut nut-nho nut-nhat chu-do" data-xoa="${k.MaKM}" title="Xóa"><i class="ic ic-trash"></i></button>`}</td></tr>`;
       }).join('') || UI.emptyRow(8, 'Không có khuyến mãi phù hợp.');
   }
   function moForm(id) {
     suaId = id || null;
     UI.resetForm(f);
     const k = id ? DB.get('KhuyenMai', id) : null;
-    f.querySelector('.modal-title').textContent = k ? 'Sửa khuyến mãi' : 'Thêm khuyến mãi';
+    f.querySelector('.hop-thoai-tieu-de').textContent = k ? 'Sửa khuyến mãi' : 'Thêm khuyến mãi';
     if (k) UI.fill(f, k); else f.elements.NgayBatDau.value = DB.today();
     const n = k ? daDung(k.MaKM) : 0;
-    $('.ghi-chu-dung-km').classList.toggle('d-none', !n);
-    $('.ghi-chu-dung-km').innerHTML = `<i class="ic ic-shield-check me-1"></i>Đã có ${n} hợp đồng dùng khuyến mãi này; các hợp đồng đó giữ nguyên % giảm đã chép, chỉ hợp đồng lập sau mới theo mức mới.`;
+    $('.ghi-chu-dung-km').classList.toggle('an', !n);
+    $('.ghi-chu-dung-km').innerHTML = `<i class="ic ic-shield-check cach-phai-nho"></i>Đã có ${n} hợp đồng dùng khuyến mãi này; các hợp đồng đó giữ nguyên % giảm đã chép, chỉ hợp đồng lập sau mới theo mức mới.`;
     UI.modal('.md-km').show();
   }
   UI.form(f, d => { const k = DB.luuKhuyenMai(d, suaId); return (suaId ? 'Đã cập nhật ' : 'Đã thêm ') + '“' + k.TenKM + '”'; });
