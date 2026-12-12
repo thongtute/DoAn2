@@ -230,7 +230,7 @@ UI.page(() => {
     $('.than-bang-phong-lap').innerHTML = duDK.map(x => `<tr class="hang-phong ${x.hd.MaHopDong === xem ? 'bang-dang-chon' : ''}" data-xem="${x.hd.MaHopDong}">
         <td><input class="o-tick-nut chk" type="checkbox" value="${x.hd.MaHopDong}" ${chon.has(x.hd.MaHopDong) ? 'checked' : ''} aria-label="Chọn ${e(x.phong.TenPhong)}"></td>
         <td><div class="cell-main">${e(x.phong.TenPhong)}</div><div class="cell-sub">${e(DB.get('KhachThue', x.hd.MaDaiDien).HoTen)}</div></td>
-        <td><span class="trang-thai trang-thai-xanh">Đã ghi</span>${DB.suCoChuaThu(x.hd).length ? '<div class="cell-sub chu-vang-dam">có phụ thu sự cố</div>' : ''}${(them[x.hd.MaHopDong] || []).length ? '<div class="cell-sub chu-thuong-hieu">có khoản thêm</div>' : ''}</td>
+        <td><span class="trang-thai trang-thai-xanh-la">Đã ghi</span>${DB.suCoChuaThu(x.hd).length ? '<div class="cell-sub chu-vang-dam">có phụ thu sự cố</div>' : ''}${(them[x.hd.MaHopDong] || []).length ? '<div class="cell-sub chu-thuong-hieu">có khoản thêm</div>' : ''}</td>
         <td class="chu-phai money ${x.hd.MaHopDong === xem ? 'dam-vua' : ''}">${UI.num(tongCua(x.hd.MaHopDong))}</td>
         <td>${x.hd.MaHopDong === xem ? '<i class="ic ic-eye chu-thuong-hieu"></i>' : ''}</td></tr>`).join('') +
       chuaGhi.map(x => `<tr class="row-muted"><td><input class="o-tick-nut" type="checkbox" disabled aria-label="Chưa ghi chỉ số"></td>
