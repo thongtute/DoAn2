@@ -7,9 +7,9 @@
      .xt-tieu-de, .than-bang-dong-hd (vẽ lại), .loai-khoan-moi, .noi-dung-moi, .tien-moi, .nut-them-khoan,
      .tong-hd, .han-thanh-toan, .goi-y-han, .tai-khoan-nhan, .ghi-chu-gia-hd, .so-hd-lap
    ========================================================= */
-.khu-danh-sach-phong .card { border: 0; }
+.khu-danh-sach-phong .the { border: 0; }
 .khu-xem-truoc-hd { padding: 0; }
-.khu-xem-truoc-hd .card { border: 0; }
+.khu-xem-truoc-hd .the { border: 0; }
 .cot-chon { width: 36px; }
 .nhom-ngan { width: auto; }
 .o-noi-dung-moi { flex: 1; min-width: 140px; }
