@@ -31,7 +31,7 @@
 .do-rong-40 { width: 40px; }
 .khu-so-lieu-bc { min-width: 0; }
 .khu-doanh-thu-bc, .khu-tinh-trang-bc, .khu-tab-bc { padding: 0; }
-.khu-tab-bc .card { border: 0; }
+.khu-tab-bc .the { border: 0; }
 .nhom-ngan { width: auto; }
 
 /* ---------- Biểu đồ cột (SVG, js/ui/bieu-do.js) ---------- */
