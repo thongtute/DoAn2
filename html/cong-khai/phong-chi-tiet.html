@@ -26,12 +26,12 @@
     </div>
     <!--[JS] khung-khach.js: khách vãng lai thấy hai nút đầu; đã đăng nhập thì thấy phần tài khoản-->
     <div class="hosokhach">
-      <a class="btn-dangnhap" href="dang-nhap.html">Đăng nhập</a>
-      <a class="btn-dangky" href="dang-ky.html">Đăng ký</a>
+      <a class="nut-dang-nhap" href="dang-nhap.html">Đăng nhập</a>
+      <a class="nut-dang-ky" href="dang-ky.html">Đăng ký</a>
       <span class="avatar-khach an">?</span>
       <span class="ten-khach an">Khách</span>
-      <a class="btn-hoso an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat an" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -61,12 +61,12 @@
         <!--khu tiêu đề và thông tin cơ bản-->
         <div class="o-khung khu-thong-tin">
           <!--[JS] .thong-bao-khong-trong: hiện khi phòng đã thuê / đang sửa (không nhận yêu cầu)-->
-          <div class="alert alert-warning d-none thong-bao-khong-trong"><i class="ic ic-exclamation-triangle me-1"></i>Phòng này hiện <b>không còn trống</b> nên không nhận yêu cầu thuê. Mời bạn xem các phòng khác.</div>
+          <div class="canh-bao canh-bao-vang an thong-bao-khong-trong"><i class="ic ic-exclamation-triangle cach-phai-nho"></i>Phòng này hiện <b>không còn trống</b> nên không nhận yêu cầu thuê. Mời bạn xem các phòng khác.</div>
           <!--[JS] .nhan-phong: trạng thái phòng và loại phòng (vẽ bằng UI.st)-->
-          <div class="d-flex flex-wrap gap-2 align-items-center mb-1 nhan-phong"></div>
+          <div class="xep-hang xuong-dong khoang-vua can-giua-doc cach-duoi-nho nhan-phong"></div>
           <!--[JS] .ten-phong-chi-tiet: ghi "Phòng … – tên dãy"-->
-          <h1 class="h3 fw-bold mb-1 ten-phong-chi-tiet"></h1>
-          <p class="text-muted mb-3"><i class="ic ic-geo-alt me-1"></i><span class="dia-chi-phong-chi-tiet"></span></p>
+          <h1 class="h3 dam cach-duoi-nho ten-phong-chi-tiet"></h1>
+          <p class="chu-mo cach-duoi-trung"><i class="ic ic-geo-alt cach-phai-nho"></i><span class="dia-chi-phong-chi-tiet"></span></p>
           <!--[JS] .bang-thong-tin: diện tích, tầng, số người tối đa, giá thuê-->
           <dl class="kv bang-thong-tin"></dl>
         </div>
@@ -74,21 +74,21 @@
         <!--khu tiện nghi. [JS] .tien-nghi-phong: script vẽ từng tiện nghi (lớp .tien-nghi)-->
         <div class="o-khung khu-tien-nghi">
           <div class="tieu-de-khu">Tiện nghi</div>
-          <div class="d-flex flex-wrap gap-2 tien-nghi-phong"></div>
+          <div class="xep-hang xuong-dong khoang-vua tien-nghi-phong"></div>
         </div>
 
         <!--khu mô tả. [JS] .mo-ta-phong: mô tả của phòng và của dãy trọ-->
         <div class="o-khung khu-mo-ta">
           <div class="tieu-de-khu">Mô tả</div>
-          <p class="mb-0 mo-ta-phong"></p>
+          <p class="cach-duoi-khong mo-ta-phong"></p>
         </div>
 
         <!--khu chi phí dịch vụ. [JS] .than-bang-dich-vu: script đổ các dòng dịch vụ đang áp dụng-->
         <div class="o-khung khu-dich-vu">
           <div class="tieu-de-khu">Chi phí hằng tháng ngoài tiền phòng</div>
-          <div class="table-responsive">
-            <table class="table bang-dich-vu">
-              <thead><tr><th>Dịch vụ</th><th>Cách tính</th><th class="text-end">Đơn giá</th></tr></thead>
+          <div class="bang-cuon">
+            <table class="bang bang-dich-vu">
+              <thead><tr><th>Dịch vụ</th><th>Cách tính</th><th class="chu-phai">Đơn giá</th></tr></thead>
               <tbody class="than-bang-dich-vu"></tbody>
             </table>
           </div>
@@ -96,9 +96,9 @@
 
         <!--khu ưu đãi thuê dài hạn. [JS] .khu-khuyen-mai: ẩn (.an) khi không có khuyến mãi nào; .luoi-khuyen-mai được script vẽ-->
         <div class="o-khung khu-khuyen-mai">
-          <div class="tieu-de-khu"><i class="ic ic-percent text-brand"></i>Ưu đãi thuê dài hạn <small class="text-muted fw-normal">– giảm trên tiền phòng mỗi tháng</small></div>
-          <div class="row g-2 text-center luoi-khuyen-mai"></div>
-          <p class="fs-xs text-muted mt-2 mb-0">Trả phòng trước hạn sẽ phải hoàn lại toàn bộ số tiền đã được giảm.</p>
+          <div class="tieu-de-khu"><i class="ic ic-percent chu-thuong-hieu"></i>Ưu đãi thuê dài hạn <small class="chu-mo khong-dam">– giảm trên tiền phòng mỗi tháng</small></div>
+          <div class="hang hang-cach-vua chu-giua luoi-khuyen-mai"></div>
+          <p class="co-rat-nho chu-mo cach-tren-vua cach-duoi-khong">Trả phòng trước hạn sẽ phải hoàn lại toàn bộ số tiền đã được giảm.</p>
         </div>
       </div>
 
@@ -108,70 +108,70 @@
         <div class="o-khung khu-gia-dinh">
           <!--[JS] .gia-chi-tiet: giá thuê mỗi tháng-->
           <div class="bill-amount gia-chi-tiet"></div>
-          <ul class="sum-list my-3">
+          <ul class="sum-list cach-doc-trung">
             <!--[JS] .coc-phong, .thoi-han-thue, .vao-o: tiền cọc, thời hạn thuê, ngày có thể vào ở-->
-            <li><span class="text-muted">Tiền cọc</span><span class="fw-600 coc-phong"></span></li>
-            <li><span class="text-muted">Thời hạn thuê</span><span class="thoi-han-thue"></span></li>
-            <li><span class="text-muted">Có thể vào ở</span><span class="vao-o"></span></li>
+            <li><span class="chu-mo">Tiền cọc</span><span class="dam-vua coc-phong"></span></li>
+            <li><span class="chu-mo">Thời hạn thuê</span><span class="thoi-han-thue"></span></li>
+            <li><span class="chu-mo">Có thể vào ở</span><span class="vao-o"></span></li>
           </ul>
           <div class="khu-gui-yeu-cau"></div>
           <!--[JS] .nut-goi-chu-tro-phong: đặt số điện thoại chủ trọ vào href và nhãn-->
-          <a class="btn btn-light w-100 nut-goi-chu-tro-phong" href="#"><i class="ic ic-telephone me-1"></i><span></span></a>
+          <a class="nut nut-nhat rong-het nut-goi-chu-tro-phong" href="#"><i class="ic ic-telephone cach-phai-nho"></i><span></span></a>
           <hr>
           <!--[JS] .chu-tro-avatar, .chu-tro-ten, .chu-tro-email: thông tin chủ trọ-->
-          <div class="d-flex align-items-center gap-2">
+          <div class="xep-hang can-giua-doc khoang-vua">
             <span class="anh-dai-dien chu-tro-avatar"></span>
-            <div class="lh-sm"><div class="fw-semibold chu-tro-ten"></div><small class="text-muted">Chủ trọ · <span class="chu-tro-email"></span></small></div>
+            <div class="dong-gian"><div class="dam-vua chu-tro-ten"></div><small class="chu-mo">Chủ trọ · <span class="chu-tro-email"></span></small></div>
           </div>
         </div>
 
         <!--phòng trống khác cùng dãy. [JS] .khu-phong-khac: ẩn (.an) khi không còn phòng nào khác; .danh-sach-phong-khac do script vẽ-->
         <div class="o-khung khu-phong-khac an">
           <div class="tieu-de-khu">Phòng trống khác cùng dãy</div>
-          <div class="list-group list-group-flush danh-sach-phong-khac"></div>
+          <div class="ds-muc ds-muc-phang danh-sach-phong-khac"></div>
         </div>
       </div>
 
     </div>
   </div>
 
-  <!--Hộp thoại gửi yêu cầu thuê. [JS] .md-yeu-cau: mở bằng nút data-target=".md-yeu-cau"; script điền tên và số người tối đa-->
-  <div class="modal fade md-yeu-cau" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-yeu-cau" novalidate>
-        <div class="modal-header">
-          <h5 class="modal-title">Gửi yêu cầu thuê phòng</h5>
-          <button type="button" class="btn-close" data-dismiss="modal"></button>
+  <!--Hộp thoại gửi yêu cầu thuê. [JS] .md-yeu-cau: mở bằng nút data-dich=".md-yeu-cau"; script điền tên và số người tối đa-->
+  <div class="hop-thoai mo-dan md-yeu-cau" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-yeu-cau" novalidate>
+        <div class="hop-thoai-dau">
+          <h5 class="hop-thoai-tieu-de">Gửi yêu cầu thuê phòng</h5>
+          <button type="button" class="nut-dong" data-dong="hop-thoai"></button>
         </div>
-        <div class="modal-body">
+        <div class="hop-thoai-than">
           <!--[JS] .yc-ten, .yc-sdt: họ tên và số điện thoại của người đang đăng nhập-->
-          <div class="alert alert-info py-2 fs-sm"><i class="ic ic-person-check me-1"></i>Bạn đang đăng nhập với tài khoản <b class="yc-ten"></b>. Nhân viên sẽ gọi lại số <b class="yc-sdt"></b> để hẹn xem phòng.</div>
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <label class="form-label" for="ngay-du-kien-vao">Ngày dự kiến vào ở <span class="req">*</span></label>
-              <input type="date" class="form-control" id="ngay-du-kien-vao" name="NgayDuKienVao" required>
-              <div class="invalid-feedback">Chọn ngày từ hôm nay trở đi.</div>
+          <div class="canh-bao canh-bao-xanh dem-doc-vua co-nho"><i class="ic ic-person-check cach-phai-nho"></i>Bạn đang đăng nhập với tài khoản <b class="yc-ten"></b>. Nhân viên sẽ gọi lại số <b class="yc-sdt"></b> để hẹn xem phòng.</div>
+          <div class="hang hang-cach-trung">
+            <div class="cot-1-2-sm">
+              <label class="nhan-o" for="ngay-du-kien-vao">Ngày dự kiến vào ở <span class="req">*</span></label>
+              <input type="date" class="o-nhap" id="ngay-du-kien-vao" name="NgayDuKienVao" required>
+              <div class="loi-nhap">Chọn ngày từ hôm nay trở đi.</div>
             </div>
-            <div class="col-sm-6">
-              <label class="form-label" for="so-nguoi-o">Số người ở <span class="req">*</span></label>
-              <input type="number" class="form-control" id="so-nguoi-o" name="SoNguoiO" min="1" value="1" required>
+            <div class="cot-1-2-sm">
+              <label class="nhan-o" for="so-nguoi-o">Số người ở <span class="req">*</span></label>
+              <input type="number" class="o-nhap" id="so-nguoi-o" name="SoNguoiO" min="1" value="1" required>
               <!--[JS] .yc-toi-da: ghi số người tối đa của phòng-->
-              <div class="form-text yc-toi-da"></div>
-              <div class="invalid-feedback">Số người vượt quá giới hạn của phòng.</div>
+              <div class="chu-goi-y yc-toi-da"></div>
+              <div class="loi-nhap">Số người vượt quá giới hạn của phòng.</div>
             </div>
-            <div class="col-12">
-              <label class="form-label" for="thoi-gian-xem">Thời gian muốn đến xem phòng</label>
-              <input type="datetime-local" class="form-control" id="thoi-gian-xem" name="ThoiGianXemPhong">
+            <div class="cot-het">
+              <label class="nhan-o" for="thoi-gian-xem">Thời gian muốn đến xem phòng</label>
+              <input type="datetime-local" class="o-nhap" id="thoi-gian-xem" name="ThoiGianXemPhong">
             </div>
-            <div class="col-12">
-              <label class="form-label" for="ghi-chu-yc">Ghi chú</label>
-              <textarea class="form-control" id="ghi-chu-yc" name="GhiChu" rows="2" maxlength="255" placeholder="VD: cần chỗ để 2 xe máy, có nuôi mèo…"></textarea>
+            <div class="cot-het">
+              <label class="nhan-o" for="ghi-chu-yc">Ghi chú</label>
+              <textarea class="o-nhap" id="ghi-chu-yc" name="GhiChu" rows="2" maxlength="255" placeholder="VD: cần chỗ để 2 xe máy, có nuôi mèo…"></textarea>
             </div>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
-          <button class="btn btn-primary">Gửi yêu cầu</button>
+        <div class="hop-thoai-chan">
+          <button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button>
+          <button class="nut nut-chinh">Gửi yêu cầu</button>
         </div>
       </form>
     </div>
@@ -218,8 +218,8 @@ UI.page(() => {
 
   if (!DB.get('PhongTro', id)) {
     $('.khung-trang').innerHTML = `<div class="o-khung bi-chan"><div class="icon-tron"><i class="ic ic-house-x"></i></div>
-      <h5 class="fw-bold">Không tìm thấy phòng</h5><p class="text-muted">Phòng có thể đã bị xóa hoặc đường dẫn không đúng.</p>
-      <a class="btn btn-primary" href="../../index.html">Xem phòng đang trống</a></div>`;
+      <h5 class="dam">Không tìm thấy phòng</h5><p class="chu-mo">Phòng có thể đã bị xóa hoặc đường dẫn không đúng.</p>
+      <a class="nut nut-chinh" href="../../index.html">Xem phòng đang trống</a></div>`;
     return;
   }
 
@@ -237,7 +237,7 @@ UI.page(() => {
     const anh = DB.where('AnhPhong', a => a.MaPhong === p.MaPhong);
     $('.bo-anh').innerHTML = [0, 1, 2, 3, 4].map(i => UI.ph(anh[i] && anh[i].DuongDan, p.MaPhong + i * 3, '', i === 4 && anh.length > 5 ? 'images' : 'image')).join('');
 
-    $('.thong-bao-khong-trong').classList.toggle('d-none', trong);
+    $('.thong-bao-khong-trong').classList.toggle('an', trong);
     $('.nhan-phong').innerHTML = UI.st(p.TrangThai) + `<span class="tag">${e(loai.TenLoaiPhong)}</span>`;
     $('.ten-phong-chi-tiet').textContent = `Phòng ${p.TenPhong} – ${d.TenDayTro}`;
     $('.dia-chi-phong-chi-tiet').textContent = DB.diaChi(d);
@@ -252,36 +252,36 @@ UI.page(() => {
     if (dvCo.some(x => /wifi/i.test(x.TenDV))) them.push('Wifi');
     if (dvCo.some(x => /xe/i.test(x.TenDV))) them.push('Chỗ để xe');
     const tn = DB.tienNghi(p).concat(them);
-    $('.tien-nghi-phong').innerHTML = tn.length ? tn.map(t => `<span class="tien-nghi"><i class="ic ic-${ICON[t] || 'check2'}"></i>${e(t === 'Giường tủ' ? 'Giường, tủ quần áo' : t)}</span>`).join('') : '<span class="text-muted fs-sm">Chưa cập nhật.</span>';
+    $('.tien-nghi-phong').innerHTML = tn.length ? tn.map(t => `<span class="tien-nghi"><i class="ic ic-${ICON[t] || 'check2'}"></i>${e(t === 'Giường tủ' ? 'Giường, tủ quần áo' : t)}</span>`).join('') : '<span class="chu-mo co-nho">Chưa cập nhật.</span>';
     $('.mo-ta-phong').textContent = [p.MoTa, d.MoTa].filter(Boolean).join('\n') || 'Chưa có mô tả.';
 
     $('.than-bang-dich-vu').innerHTML = DB.where('DichVu', x => x.TrangThai === 'Đang áp dụng').map(x => {
       const cach = x.LoaiDichVu === 'Theo chỉ số' ? (x.DonViTinh === 'kWh' ? 'Theo chỉ số công tơ' : 'Theo chỉ số đồng hồ') : 'Theo ' + x.DonViTinh.replace('/tháng', '') + '/tháng';
-      const icon = x.DonViTinh === 'kWh' ? '<i class="ic ic-lightning-charge text-warning me-1"></i>' : x.DonViTinh === 'm³' ? '<i class="ic ic-droplet text-info me-1"></i>' : '';
-      return `<tr><td>${icon}${e(x.TenDV)}</td><td>${e(cach)}</td><td class="text-end money">${UI.num(x.DonGia)} đ${x.LoaiDichVu === 'Theo chỉ số' ? '/' + e(x.DonViTinh) : ''}</td></tr>`;
+      const icon = x.DonViTinh === 'kWh' ? '<i class="ic ic-lightning-charge chu-vang cach-phai-nho"></i>' : x.DonViTinh === 'm³' ? '<i class="ic ic-droplet chu-xanh-nhat cach-phai-nho"></i>' : '';
+      return `<tr><td>${icon}${e(x.TenDV)}</td><td>${e(cach)}</td><td class="chu-phai money">${UI.num(x.DonGia)} đ${x.LoaiDichVu === 'Theo chỉ số' ? '/' + e(x.DonViTinh) : ''}</td></tr>`;
     }).join('');
 
     const kms = DB.kmHopLe(999).sort((a, b) => a.ThoiHanToiThieu - b.ThoiHanToiThieu);
     $('.khu-khuyen-mai').classList.toggle('an', !kms.length);
-    $('.luoi-khuyen-mai').innerHTML = kms.map(k => `<div class="col"><div class="p-3 rounded-3 bg-brand-soft h-100"><div class="fw-bold fs-5 text-brand">−${k.PhanTramGiam}%</div><small>Thuê từ ${k.ThoiHanToiThieu} tháng</small><div class="fs-xs text-muted">≈ ${UI.money(Math.round(p.GiaThue * (100 - k.PhanTramGiam) / 100))}/tháng</div></div></div>`).join('');
+    $('.luoi-khuyen-mai').innerHTML = kms.map(k => `<div class="cot-gian"><div class="dem-trung bo-goc-vua nen-thuong-hieu-nhat cao-het"><div class="dam co-to chu-thuong-hieu">−${k.PhanTramGiam}%</div><small>Thuê từ ${k.ThoiHanToiThieu} tháng</small><div class="co-rat-nho chu-mo">≈ ${UI.money(Math.round(p.GiaThue * (100 - k.PhanTramGiam) / 100))}/tháng</div></div></div>`).join('');
 
-    $('.gia-chi-tiet').innerHTML = `${UI.money(p.GiaThue)} <small class="fs-6 text-muted fw-normal">/tháng</small>`;
+    $('.gia-chi-tiet').innerHTML = `${UI.money(p.GiaThue)} <small class="co-thuong chu-mo khong-dam">/tháng</small>`;
     $('.coc-phong').textContent = UI.money(p.GiaThue) + ' (1 tháng)';
     $('.thoi-han-thue').textContent = [...new Set([3, 6, 12].concat(kms.map(k => k.ThoiHanToiThieu)))].sort((a, b) => a - b).join(' / ') + ' tháng';
     $('.vao-o').textContent = trong ? 'Ngay' : '–';
 
     // Nút gửi yêu cầu tùy người đang xem
     let html;
-    if (!trong) html = `<button class="btn btn-secondary w-100 mb-2" disabled>Phòng không còn trống</button>`;
-    else if (!me) html = `<a class="btn btn-primary w-100 mb-2" href="dang-nhap.html?next=${encodeURIComponent('html/cong-khai/phong-chi-tiet.html?id=' + id)}"><i class="ic ic-send me-1"></i>Đăng nhập để gửi yêu cầu</a>
-      <div class="fs-xs text-muted text-center mb-2">Chưa có tài khoản? <a href="dang-ky.html">Đăng ký</a> trong 1 phút.</div>`;
-    else if (me.isStaff) html = `<a class="btn btn-primary w-100 mb-2" href="${UI.root}html/quan-tri/hop-dong-lap.html?phong=${id}"><i class="ic ic-file-earmark-plus me-1"></i>Lập hợp đồng cho phòng này</a>
-      <div class="fs-xs text-muted text-center mb-2">Bạn đang đăng nhập bằng tài khoản quản trị.</div>`;
+    if (!trong) html = `<button class="nut nut-xam rong-het cach-duoi-vua" disabled>Phòng không còn trống</button>`;
+    else if (!me) html = `<a class="nut nut-chinh rong-het cach-duoi-vua" href="dang-nhap.html?next=${encodeURIComponent('html/cong-khai/phong-chi-tiet.html?id=' + id)}"><i class="ic ic-send cach-phai-nho"></i>Đăng nhập để gửi yêu cầu</a>
+      <div class="co-rat-nho chu-mo chu-giua cach-duoi-vua">Chưa có tài khoản? <a href="dang-ky.html">Đăng ký</a> trong 1 phút.</div>`;
+    else if (me.isStaff) html = `<a class="nut nut-chinh rong-het cach-duoi-vua" href="${UI.root}html/quan-tri/hop-dong-lap.html?phong=${id}"><i class="ic ic-file-earmark-plus cach-phai-nho"></i>Lập hợp đồng cho phòng này</a>
+      <div class="co-rat-nho chu-mo chu-giua cach-duoi-vua">Bạn đang đăng nhập bằng tài khoản quản trị.</div>`;
     else {
       const dangCho = DB.find('YeuCauThue', y => y.MaTaiKhoan === me.tk.MaTaiKhoan && y.MaPhong === id && y.TrangThai === 'Chờ duyệt');
       html = dangCho
-        ? `<a class="btn btn-soft w-100 mb-2" href="${UI.root}html/khach/yeu-cau-thue.html"><i class="ic ic-hourglass-split me-1"></i>Đã gửi yêu cầu – xem trạng thái</a>`
-        : `<button class="btn btn-primary w-100 mb-2" data-toggle="modal" data-target=".md-yeu-cau"><i class="ic ic-send me-1"></i>Gửi yêu cầu thuê</button>`;
+        ? `<a class="nut nut-nhe rong-het cach-duoi-vua" href="${UI.root}html/khach/yeu-cau-thue.html"><i class="ic ic-hourglass-split cach-phai-nho"></i>Đã gửi yêu cầu – xem trạng thái</a>`
+        : `<button class="nut nut-chinh rong-het cach-duoi-vua" data-mo="hop-thoai" data-dich=".md-yeu-cau"><i class="ic ic-send cach-phai-nho"></i>Gửi yêu cầu thuê</button>`;
     }
     $('.khu-gui-yeu-cau').innerHTML = html;
 
@@ -292,13 +292,13 @@ UI.page(() => {
 
     const khac = DB.where('PhongTro', x => x.MaDayTro === p.MaDayTro && x.TrangThai === 'Trống' && x.MaPhong !== p.MaPhong).sort(DB.byTen);
     $('.khu-phong-khac').classList.toggle('an', !khac.length);
-    $('.danh-sach-phong-khac').innerHTML = khac.map(x => `<a class="list-group-item list-group-item-action d-flex justify-content-between" href="phong-chi-tiet.html?id=${x.MaPhong}"><span><b>${e(x.TenPhong)}</b> · ${x.DienTich} m²</span><span class="money">${UI.num(x.GiaThue)} đ</span></a>`).join('');
+    $('.danh-sach-phong-khac').innerHTML = khac.map(x => `<a class="ds-muc-dong ds-muc-bam xep-hang dan-hai-dau" href="phong-chi-tiet.html?id=${x.MaPhong}"><span><b>${e(x.TenPhong)}</b> · ${x.DienTich} m²</span><span class="money">${UI.num(x.GiaThue)} đ</span></a>`).join('');
 
     // Thông tin trong hộp thoại gửi yêu cầu
     if (me && me.isKhach) {
       $('.yc-ten').textContent = me.tk.HoTen; $('.yc-sdt').textContent = UI.fmtPhone(me.tk.SoDienThoai);
-      const f = $('.form-yeu-cau');
-      f.querySelector('.modal-title').textContent = `Gửi yêu cầu thuê phòng ${p.TenPhong}`;
+      const f = $('.bieu-mau-yeu-cau');
+      f.querySelector('.hop-thoai-tieu-de').textContent = `Gửi yêu cầu thuê phòng ${p.TenPhong}`;
       f.elements.NgayDuKienVao.min = DB.today();
       f.elements.SoNguoiO.max = p.SoNguoiToiDa;
       f.elements.ThoiGianXemPhong.min = DB.now();
@@ -306,13 +306,13 @@ UI.page(() => {
     }
   }
 
-  UI.form($('.form-yeu-cau'), d => {
+  UI.form($('.bieu-mau-yeu-cau'), d => {
     DB.guiYeuCau(UI.me.tk.MaTaiKhoan, Object.assign(d, { MaPhong: id }));
     UI.go(UI.root + 'html/khach/yeu-cau-thue.html', 900);
     return 'Đã gửi yêu cầu thuê – trạng thái: Chờ duyệt';
   });
-  $('.md-yeu-cau').addEventListener('show.modal', () => {
-    const f = $('.form-yeu-cau');
+  $('.md-yeu-cau').addEventListener('hop-thoai-mo', () => {
+    const f = $('.bieu-mau-yeu-cau');
     UI.resetForm(f);
     f.elements.NgayDuKienVao.value = DB.addDays(DB.today(), 7);
   });
