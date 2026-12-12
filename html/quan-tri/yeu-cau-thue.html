@@ -32,10 +32,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -56,12 +56,12 @@
       <!--menu trái: các trang trong nhóm Cho thuê-->
       <div class="menu-trai">
         <div class="nhom-menu">Cho thuê</div>
-        <a class="menu-item active" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem badge rounded-pill text-bg-primary d-none" data-dem="yeu-cau-thue"></span></a>
+        <a class="menu-item active" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
         <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
         <a class="menu-item" href="khach-thue.html"><i class="ic ic-people"></i>Khách thuê</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -84,21 +84,21 @@
 
         <!--khu danh sách: tab trạng thái, ô tìm và lọc dãy, bảng, phân trang-->
         <div class="o-khung khu-danh-sach">
-          <div class="card table-card">
+          <div class="the the-bang">
             <!--[JS] .thanh-tab-yeu-cau: tab Chờ duyệt / Đã duyệt / Từ chối / Tất cả, kèm số đếm-->
-            <ul class="nav tabs-line thanh-tab-yeu-cau"></ul>
-            <div class="card-body py-2 border-bottom">
+            <ul class="tab-thanh tab-gach-chan thanh-tab-yeu-cau"></ul>
+            <div class="the-than dem-doc-vua vien-duoi">
               <div class="filter-bar">
                 <!--[JS] .o-tim-yeu-cau: gõ là lọc (tên, SĐT, phòng, mã yêu cầu)-->
-                <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-yeu-cau" placeholder="Tên, số điện thoại người gửi, phòng…"></div>
+                <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-yeu-cau" placeholder="Tên, số điện thoại người gửi, phòng…"></div>
                 <!--[JS] .chon-day-yeu-cau: JS đổ danh sách dãy trọ; đổi là lọc lại-->
-                <select class="form-select chon-day-yeu-cau" aria-label="Dãy trọ"></select>
+                <select class="o-chon chon-day-yeu-cau" aria-label="Dãy trọ"></select>
               </div>
             </div>
-            <div class="table-responsive">
-              <table class="table table-hover">
+            <div class="bang-cuon">
+              <table class="bang bang-di-chuot">
                 <thead>
-                  <tr><th>Người gửi</th><th>Phòng</th><th>Ngày gửi</th><th>Dự kiến vào</th><th class="text-end">Số người</th><th>Hẹn xem phòng</th><th>Ghi chú</th><th>Trạng thái</th><th class="actions-col"></th></tr>
+                  <tr><th>Người gửi</th><th>Phòng</th><th>Ngày gửi</th><th>Dự kiến vào</th><th class="chu-phai">Số người</th><th>Hẹn xem phòng</th><th>Ghi chú</th><th>Trạng thái</th><th class="actions-col"></th></tr>
                 </thead>
                 <!--[JS] .than-bang-yeu-cau: mỗi yêu cầu một dòng; nút Duyệt (data-duyet), Từ chối (data-tuchoi), Lập hợp đồng-->
                 <tbody class="than-bang-yeu-cau"></tbody>
@@ -113,26 +113,26 @@
     </div>
   </div>
 
-  <!--Hộp thoại từ chối yêu cầu. [JS] .md-tu-choi-yeu-cau: script đặt tiêu đề và thông tin; .chon-ly-do-tu-choi: chọn lý do thường gặp thì điền vào ô; .form-tu-choi: UI.form() gửi-->
-  <div class="modal fade md-tu-choi-yeu-cau" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-tu-choi" novalidate>
-        <div class="modal-header"><h5 class="modal-title">Từ chối yêu cầu</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
+  <!--Hộp thoại từ chối yêu cầu. [JS] .md-tu-choi-yeu-cau: script đặt tiêu đề và thông tin; .chon-ly-do-tu-choi: chọn lý do thường gặp thì điền vào ô; .bieu-mau-tu-choi: UI.form() gửi-->
+  <div class="hop-thoai mo-dan md-tu-choi-yeu-cau" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-tu-choi" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Từ chối yêu cầu</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
           <!--[JS] .tu-choi-thong-tin: người gửi, phòng, ngày gửi-->
-          <div class="fs-sm mb-3 tu-choi-thong-tin"></div>
-          <label class="form-label" for="ly-do-tu-choi">Lý do từ chối <span class="req">*</span></label>
-          <select class="form-select mb-2 chon-ly-do-tu-choi" aria-label="Lý do thường gặp">
+          <div class="co-nho cach-duoi-trung tu-choi-thong-tin"></div>
+          <label class="nhan-o" for="ly-do-tu-choi">Lý do từ chối <span class="req">*</span></label>
+          <select class="o-chon cach-duoi-vua chon-ly-do-tu-choi" aria-label="Lý do thường gặp">
             <option value="">– Chọn lý do thường gặp –</option>
             <option>Phòng đã được lập hợp đồng cho khách khác.</option>
             <option>Khách không đến xem phòng theo lịch hẹn.</option>
             <option>Không liên lạc được với khách.</option>
             <option>Khách đổi ý, không thuê nữa.</option>
           </select>
-          <textarea class="form-control" id="ly-do-tu-choi" name="LyDoTuChoi" rows="3" maxlength="255" placeholder="Hoặc nhập lý do khác…" required></textarea>
-          <div class="form-text">Khách xem được lý do này trong mục “Yêu cầu thuê của tôi”.</div>
+          <textarea class="o-nhap" id="ly-do-tu-choi" name="LyDoTuChoi" rows="3" maxlength="255" placeholder="Hoặc nhập lý do khác…" required></textarea>
+          <div class="chu-goi-y">Khách xem được lý do này trong mục “Yêu cầu thuê của tôi”.</div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-danger">Từ chối</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-do">Từ chối</button></div>
       </form>
     </div>
   </div>
@@ -188,7 +188,7 @@ UI.page(() => {
     const nhieu = {};
     DB.where('YeuCauThue', y => y.TrangThai === 'Chờ duyệt').forEach(y => { nhieu[y.MaPhong] = (nhieu[y.MaPhong] || 0) + 1; });
     const ds2 = Object.entries(nhieu).filter(([, n]) => n > 1);
-    $('.canh-bao-phong-trung').innerHTML = ds2.length ? `<div class="alert alert-info fs-sm d-flex gap-2"><i class="ic ic-info-circle"></i><div>${ds2.map(([id, n]) => `Phòng <b>${e(DB.tenPhong(id))}</b> đang có ${n} yêu cầu chờ duyệt`).join('; ')}. Khi lập hợp đồng cho một người, các yêu cầu còn lại sẽ tự chuyển sang <b>Từ chối</b> (lý do: phòng đã cho thuê).</div></div>` : '';
+    $('.canh-bao-phong-trung').innerHTML = ds2.length ? `<div class="canh-bao canh-bao-xanh co-nho xep-hang khoang-vua"><i class="ic ic-info-circle"></i><div>${ds2.map(([id, n]) => `Phòng <b>${e(DB.tenPhong(id))}</b> đang có ${n} yêu cầu chờ duyệt`).join('; ')}. Khi lập hợp đồng cho một người, các yêu cầu còn lại sẽ tự chuyển sang <b>Từ chối</b> (lý do: phòng đã cho thuê).</div></div>` : '';
 
     const list = base.filter(y => tab === 'all' || y.TrangThai === tab)
       .sort((a, b) => (a.TrangThai === 'Chờ duyệt' ? 0 : 1) - (b.TrangThai === 'Chờ duyệt' ? 0 : 1) || b.NgayGui.localeCompare(a.NgayGui) || b.MaYeuCau - a.MaYeuCau);
@@ -199,20 +199,20 @@ UI.page(() => {
       const dangThue = kt && DB.hdDaiDien(kt.MaKhachThue);
       const hd = DB.find('HopDong', h => h.MaYeuCau === y.MaYeuCau);
       let act = '';
-      if (y.TrangThai === 'Chờ duyệt') act = `<button class="btn btn-sm btn-light text-success" data-duyet="${y.MaYeuCau}"><i class="ic ic-check-lg"></i> Duyệt</button>
-        <button class="btn btn-sm btn-light text-danger" data-tuchoi="${y.MaYeuCau}" title="Từ chối"><i class="ic ic-x-lg"></i></button>`;
+      if (y.TrangThai === 'Chờ duyệt') act = `<button class="nut nut-nho nut-nhat chu-xanh-la" data-duyet="${y.MaYeuCau}"><i class="ic ic-check-lg"></i> Duyệt</button>
+        <button class="nut nut-nho nut-nhat chu-do" data-tuchoi="${y.MaYeuCau}" title="Từ chối"><i class="ic ic-x-lg"></i></button>`;
       else if (y.TrangThai === 'Đã duyệt' && !hd) act = p.TrangThai === 'Trống'
-        ? `<a class="btn btn-sm btn-primary" href="hop-dong-lap.html?yc=${y.MaYeuCau}"><i class="ic ic-file-earmark-plus me-1"></i>Lập hợp đồng</a>
-           <button class="btn btn-sm btn-light text-danger" data-tuchoi="${y.MaYeuCau}" title="Khách không thuê nữa"><i class="ic ic-x-lg"></i></button>`
-        : `<button class="btn btn-sm btn-light text-danger" data-tuchoi="${y.MaYeuCau}">Từ chối</button>`;
-      else if (hd) act = `<a class="btn btn-sm btn-light" href="hop-dong-chi-tiet.html?id=${hd.MaHopDong}">${DB.ma.hd(hd.MaHopDong)}</a>`;
+        ? `<a class="nut nut-nho nut-chinh" href="hop-dong-lap.html?yc=${y.MaYeuCau}"><i class="ic ic-file-earmark-plus cach-phai-nho"></i>Lập hợp đồng</a>
+           <button class="nut nut-nho nut-nhat chu-do" data-tuchoi="${y.MaYeuCau}" title="Khách không thuê nữa"><i class="ic ic-x-lg"></i></button>`
+        : `<button class="nut nut-nho nut-nhat chu-do" data-tuchoi="${y.MaYeuCau}">Từ chối</button>`;
+      else if (hd) act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${hd.MaHopDong}">${DB.ma.hd(hd.MaHopDong)}</a>`;
       return `<tr class="${y.TrangThai !== 'Chờ duyệt' ? 'row-muted' : ''}">
-        <td><div class="cell-main text-body">${e(tk.HoTen)} ${dangThue ? `<span class="tag">đang thuê ${e(DB.tenPhong(dangThue.MaPhong))}</span>` : ''}</div><div class="cell-sub"><a href="tel:${e(tk.SoDienThoai)}"><i class="ic ic-telephone me-1"></i>${e(UI.fmtPhone(tk.SoDienThoai))}</a> · ${DB.ma.yc(y.MaYeuCau)}</div></td>
-        <td><div class="cell-main text-body">${e(p.TenPhong)}</div><div class="cell-sub">${e(DB.tenDay(p.MaDayTro))}${p.TrangThai !== 'Trống' && y.TrangThai !== 'Từ chối' && !hd ? ` · <span class="text-danger">${e(p.TrangThai.toLowerCase())}</span>` : ''}</div></td>
+        <td><div class="cell-main chu-thuong">${e(tk.HoTen)} ${dangThue ? `<span class="tag">đang thuê ${e(DB.tenPhong(dangThue.MaPhong))}</span>` : ''}</div><div class="cell-sub"><a href="tel:${e(tk.SoDienThoai)}"><i class="ic ic-telephone cach-phai-nho"></i>${e(UI.fmtPhone(tk.SoDienThoai))}</a> · ${DB.ma.yc(y.MaYeuCau)}</div></td>
+        <td><div class="cell-main chu-thuong">${e(p.TenPhong)}</div><div class="cell-sub">${e(DB.tenDay(p.MaDayTro))}${p.TrangThai !== 'Trống' && y.TrangThai !== 'Từ chối' && !hd ? ` · <span class="chu-do">${e(p.TrangThai.toLowerCase())}</span>` : ''}</div></td>
         <td>${UI.date(y.NgayGui)}</td><td>${UI.date(y.NgayDuKienVao)}</td>
-        <td class="text-end">${y.SoNguoiO} <span class="text-muted">/ ${p.SoNguoiToiDa}</span></td>
-        <td>${y.ThoiGianXemPhong ? UI.dt(y.ThoiGianXemPhong) : '<span class="text-muted">–</span>'}</td>
-        <td class="fs-sm text-muted cot-ghi-chu">${e(y.GhiChu || '–')}${y.TrangThai === 'Từ chối' ? `<div class="text-danger">Lý do từ chối: ${e(y.LyDoTuChoi)}</div>` : ''}</td>
+        <td class="chu-phai">${y.SoNguoiO} <span class="chu-mo">/ ${p.SoNguoiToiDa}</span></td>
+        <td>${y.ThoiGianXemPhong ? UI.dt(y.ThoiGianXemPhong) : '<span class="chu-mo">–</span>'}</td>
+        <td class="co-nho chu-mo cot-ghi-chu">${e(y.GhiChu || '–')}${y.TrangThai === 'Từ chối' ? `<div class="chu-do">Lý do từ chối: ${e(y.LyDoTuChoi)}</div>` : ''}</td>
         <td>${UI.st(y.TrangThai)}</td>
         <td class="actions-col">${act}</td></tr>`;
     }).join('') || UI.emptyRow(9, tab === 'Chờ duyệt' ? 'Không có yêu cầu nào chờ duyệt.' : 'Không có yêu cầu phù hợp.');
@@ -230,15 +230,15 @@ UI.page(() => {
     if (t) {
       tuChoiId = +t.dataset.tuchoi;
       const y = DB.get('YeuCauThue', tuChoiId), tk = DB.get('TaiKhoan', y.MaTaiKhoan);
-      UI.resetForm($('.form-tu-choi'));
-      $('.form-tu-choi .modal-title').textContent = 'Từ chối yêu cầu ' + DB.ma.yc(y.MaYeuCau);
+      UI.resetForm($('.bieu-mau-tu-choi'));
+      $('.bieu-mau-tu-choi .hop-thoai-tieu-de').textContent = 'Từ chối yêu cầu ' + DB.ma.yc(y.MaYeuCau);
       $('.tu-choi-thong-tin').innerHTML = `<b>${e(tk.HoTen)}</b> · phòng <b>${e(DB.tenPhong(y.MaPhong))}</b> · gửi ngày ${UI.date(y.NgayGui)}`;
       UI.modal('.md-tu-choi-yeu-cau').show();
     }
   });
   // Chọn lý do thường gặp thì điền vào ô lý do
-  $('.chon-ly-do-tu-choi').addEventListener('change', ev => { if (ev.target.value) $('.form-tu-choi').elements.LyDoTuChoi.value = ev.target.value; });
-  UI.form($('.form-tu-choi'), d => { DB.tuChoiYeuCau(tuChoiId, d.LyDoTuChoi); return 'Đã từ chối yêu cầu – khách sẽ thấy lý do'; });
+  $('.chon-ly-do-tu-choi').addEventListener('change', ev => { if (ev.target.value) $('.bieu-mau-tu-choi').elements.LyDoTuChoi.value = ev.target.value; });
+  UI.form($('.bieu-mau-tu-choi'), d => { DB.tuChoiYeuCau(tuChoiId, d.LyDoTuChoi); return 'Đã từ chối yêu cầu – khách sẽ thấy lý do'; });
   $('.o-tim-yeu-cau').addEventListener('input', () => { page = 1; render(); });
   $('.chon-day-yeu-cau').addEventListener('change', () => { page = 1; render(); });
   render();
