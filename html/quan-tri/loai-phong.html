@@ -32,10 +32,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -61,8 +61,8 @@
         <a class="menu-item" href="phong.html"><i class="ic ic-door-open"></i>Phòng trọ</a>
         <a class="menu-item" href="dich-vu.html"><i class="ic ic-plug"></i>Dịch vụ &amp; đơn giá</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -79,20 +79,20 @@
             </div>
             <div class="actions">
               <!--[JS] .o-tim-loai: gõ là lọc theo mã hoặc tên loại-->
-              <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-loai" placeholder="Tìm theo mã hoặc tên loại…"></div>
+              <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-loai" placeholder="Tìm theo mã hoặc tên loại…"></div>
               <!--[JS] .nut-them-loai: mở hộp thoại thêm loại (.md-loai-phong)-->
-              <button class="btn btn-primary nut-them-loai"><i class="ic ic-plus-lg me-1"></i>Thêm loại phòng</button>
+              <button class="nut nut-chinh nut-them-loai"><i class="ic ic-plus-lg cach-phai-nho"></i>Thêm loại phòng</button>
             </div>
           </div>
         </div>
 
         <!--khu bảng loại phòng. [JS] .than-bang-loai-phong: mỗi loại một dòng; nút Sửa (data-sua), Xóa (data-xoa) bị khóa khi còn phòng-->
         <div class="o-khung khu-bang">
-          <div class="card table-card">
-            <div class="table-responsive">
-              <table class="table table-hover">
+          <div class="the the-bang">
+            <div class="bang-cuon">
+              <table class="bang bang-di-chuot">
                 <thead>
-                  <tr><th>Mã</th><th>Tên loại phòng</th><th>Mô tả</th><th class="text-end">Giá tham khảo</th><th class="text-end">Số người mặc định</th><th class="text-end">Số phòng</th><th class="actions-col"></th></tr>
+                  <tr><th>Mã</th><th>Tên loại phòng</th><th>Mô tả</th><th class="chu-phai">Giá tham khảo</th><th class="chu-phai">Số người mặc định</th><th class="chu-phai">Số phòng</th><th class="actions-col"></th></tr>
                 </thead>
                 <tbody class="than-bang-loai-phong"></tbody>
               </table>
@@ -104,33 +104,33 @@
     </div>
   </div>
 
-  <!--Hộp thoại thêm / sửa loại phòng. [JS] .form-loai-phong: UI.form() lưu; tiêu đề đổi theo thêm hay sửa-->
-  <div class="modal fade md-loai-phong" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-loai-phong" novalidate>
-        <div class="modal-header"><h5 class="modal-title">Thêm loại phòng</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <div class="mb-3">
-            <label class="form-label" for="ten-loai">Tên loại phòng <span class="req">*</span></label>
-            <input class="form-control" id="ten-loai" name="TenLoaiPhong" maxlength="100" required>
-            <div class="form-text">Không trùng với loại đã có.</div>
+  <!--Hộp thoại thêm / sửa loại phòng. [JS] .bieu-mau-loai-phong: UI.form() lưu; tiêu đề đổi theo thêm hay sửa-->
+  <div class="hop-thoai mo-dan md-loai-phong" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-loai-phong" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Thêm loại phòng</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
+          <div class="cach-duoi-trung">
+            <label class="nhan-o" for="ten-loai">Tên loại phòng <span class="req">*</span></label>
+            <input class="o-nhap" id="ten-loai" name="TenLoaiPhong" maxlength="100" required>
+            <div class="chu-goi-y">Không trùng với loại đã có.</div>
           </div>
-          <div class="mb-3">
-            <label class="form-label" for="mo-ta-loai">Mô tả</label>
-            <textarea class="form-control" id="mo-ta-loai" name="MoTa" rows="2" maxlength="500"></textarea>
+          <div class="cach-duoi-trung">
+            <label class="nhan-o" for="mo-ta-loai">Mô tả</label>
+            <textarea class="o-nhap" id="mo-ta-loai" name="MoTa" rows="2" maxlength="500"></textarea>
           </div>
-          <div class="row g-3">
-            <div class="col-sm-7">
-              <label class="form-label" for="gia-tham-khao">Giá thuê tham khảo</label>
-              <div class="input-group"><input type="number" class="form-control" id="gia-tham-khao" name="GiaThamKhao" min="0" step="any"><span class="input-group-text">đ/tháng</span></div>
+          <div class="hang hang-cach-trung">
+            <div class="cot-7-12-sm">
+              <label class="nhan-o" for="gia-tham-khao">Giá thuê tham khảo</label>
+              <div class="nhom-nhap"><input type="number" class="o-nhap" id="gia-tham-khao" name="GiaThamKhao" min="0" step="any"><span class="nhan-nhom-nhap">đ/tháng</span></div>
             </div>
-            <div class="col-sm-5">
-              <label class="form-label" for="so-nguoi-mac-dinh">Số người mặc định</label>
-              <input type="number" class="form-control" id="so-nguoi-mac-dinh" name="SoNguoiToiDaMacDinh" min="1">
+            <div class="cot-5-12-sm">
+              <label class="nhan-o" for="so-nguoi-mac-dinh">Số người mặc định</label>
+              <input type="number" class="o-nhap" id="so-nguoi-mac-dinh" name="SoNguoiToiDaMacDinh" min="1">
             </div>
           </div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-chinh">Lưu</button></div>
       </form>
     </div>
   </div>
@@ -169,7 +169,7 @@
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
   const e = UI.esc;
-  const f = $('.form-loai-phong');
+  const f = $('.bieu-mau-loai-phong');
   let suaId = null;
 
   function render() {
@@ -177,14 +177,14 @@ UI.page(() => {
     $('.than-bang-loai-phong').innerHTML = DB.all('LoaiPhong').filter(l => !q || (DB.ma.lp(l.MaLoaiPhong) + ' ' + l.TenLoaiPhong).toLowerCase().includes(q)).map(l => {
       const n = DB.where('PhongTro', p => p.MaLoaiPhong === l.MaLoaiPhong).length;
       return `<tr>
-        <td class="text-muted">${DB.ma.lp(l.MaLoaiPhong)}</td><td class="cell-main">${e(l.TenLoaiPhong)}</td>
-        <td class="fs-sm text-muted">${e(l.MoTa || '–')}</td>
-        <td class="text-end money">${l.GiaThamKhao != null ? UI.money(l.GiaThamKhao) : '–'}</td><td class="text-end">${l.SoNguoiToiDaMacDinh ?? '–'}</td>
-        <td class="text-end">${n ? `<a href="phong.html?loai=${l.MaLoaiPhong}">${n}</a>` : 0}</td>
+        <td class="chu-mo">${DB.ma.lp(l.MaLoaiPhong)}</td><td class="cell-main">${e(l.TenLoaiPhong)}</td>
+        <td class="co-nho chu-mo">${e(l.MoTa || '–')}</td>
+        <td class="chu-phai money">${l.GiaThamKhao != null ? UI.money(l.GiaThamKhao) : '–'}</td><td class="chu-phai">${l.SoNguoiToiDaMacDinh ?? '–'}</td>
+        <td class="chu-phai">${n ? `<a href="phong.html?loai=${l.MaLoaiPhong}">${n}</a>` : 0}</td>
         <td class="actions-col">
-          <button class="btn btn-sm btn-light" data-sua="${l.MaLoaiPhong}" title="Sửa"><i class="ic ic-pencil"></i></button>
-          ${n ? `<span title="Không xóa được: còn ${n} phòng thuộc loại này"><button class="btn btn-sm btn-light" disabled><i class="ic ic-trash"></i></button></span>`
-              : `<button class="btn btn-sm btn-light text-danger" data-xoa="${l.MaLoaiPhong}" title="Xóa"><i class="ic ic-trash"></i></button>`}
+          <button class="nut nut-nho nut-nhat" data-sua="${l.MaLoaiPhong}" title="Sửa"><i class="ic ic-pencil"></i></button>
+          ${n ? `<span title="Không xóa được: còn ${n} phòng thuộc loại này"><button class="nut nut-nho nut-nhat" disabled><i class="ic ic-trash"></i></button></span>`
+              : `<button class="nut nut-nho nut-nhat chu-do" data-xoa="${l.MaLoaiPhong}" title="Xóa"><i class="ic ic-trash"></i></button>`}
         </td></tr>`;
     }).join('') || UI.emptyRow(7, 'Không tìm thấy loại phòng.');
   }
@@ -193,7 +193,7 @@ UI.page(() => {
     suaId = id || null;
     UI.resetForm(f);
     const l = id ? DB.get('LoaiPhong', id) : null;
-    f.querySelector('.modal-title').textContent = l ? 'Sửa loại phòng ' + DB.ma.lp(l.MaLoaiPhong) : 'Thêm loại phòng';
+    f.querySelector('.hop-thoai-tieu-de').textContent = l ? 'Sửa loại phòng ' + DB.ma.lp(l.MaLoaiPhong) : 'Thêm loại phòng';
     if (l) UI.fill(f, l);
     UI.modal('.md-loai-phong').show();
   }
