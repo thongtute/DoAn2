@@ -32,8 +32,8 @@
     <div class="hosokhach">
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Khách</span>
-      <a class="btn-hoso" href="thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so" href="thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -51,14 +51,14 @@
           <div class="nhom-menu">Phòng đang thuê</div>
           <a class="menu-item" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng của tôi</a>
           <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem badge rounded-pill text-bg-danger d-none" data-dem="hoa-don"></span></a>
+          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
           <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố</a>
         </div>
         <!--[JS] .chi-khach-chua-thue: dòng gợi ý; bị xóa khi khách đã đứng tên hợp đồng-->
-        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle me-1"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
+        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle cach-phai-nho"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
         <div class="chan-menu-trai">
-          <a href="../../index.html"><i class="ic ic-search me-1"></i>Tìm phòng trống</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng trống</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -75,81 +75,81 @@
           </div>
         </div>
 
-        <div class="row g-3">
+        <div class="hang hang-cach-trung">
           <!--cột trái: form thông tin (tài khoản + hồ sơ CCCD)-->
-          <div class="col-xl-8">
-            <!--[JS] .form-ca-nhan: napForm() điền dữ liệu, UI.form() lưu qua DB.capNhatCaNhan-->
+          <div class="cot-2-3-xl">
+            <!--[JS] .bieu-mau-ca-nhan: napForm() điền dữ liệu, UI.form() lưu qua DB.capNhatCaNhan-->
             <div class="o-khung khu-form-ca-nhan">
-              <form class="form-ca-nhan" novalidate>
+              <form class="bieu-mau-ca-nhan" novalidate>
                 <!--phần Tài khoản: họ tên, SĐT, email-->
-                <div class="form-section khu-tai-khoan">
-                  <div class="form-section-title"><i class="ic ic-person-circle text-brand"></i>Tài khoản</div>
-                  <div class="row g-3">
-                    <div class="col-12">
-                      <label class="form-label" for="ca-nhan-ho-ten">Họ và tên <span class="req">*</span></label>
-                      <input class="form-control" id="ca-nhan-ho-ten" name="HoTen" maxlength="100" required>
+                <div class="muc-bieu-mau khu-tai-khoan">
+                  <div class="tieu-de-muc-bieu-mau"><i class="ic ic-person-circle chu-thuong-hieu"></i>Tài khoản</div>
+                  <div class="hang hang-cach-trung">
+                    <div class="cot-het">
+                      <label class="nhan-o" for="ca-nhan-ho-ten">Họ và tên <span class="req">*</span></label>
+                      <input class="o-nhap" id="ca-nhan-ho-ten" name="HoTen" maxlength="100" required>
                     </div>
-                    <div class="col-sm-6">
-                      <label class="form-label" for="ca-nhan-sdt">Số điện thoại <span class="req">*</span></label>
-                      <input type="tel" class="form-control" id="ca-nhan-sdt" name="SoDienThoai" pattern="0[0-9]{9}" required>
-                      <div class="invalid-feedback">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.</div>
+                    <div class="cot-1-2-sm">
+                      <label class="nhan-o" for="ca-nhan-sdt">Số điện thoại <span class="req">*</span></label>
+                      <input type="tel" class="o-nhap" id="ca-nhan-sdt" name="SoDienThoai" pattern="0[0-9]{9}" required>
+                      <div class="loi-nhap">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.</div>
                     </div>
-                    <div class="col-sm-6">
-                      <label class="form-label" for="ca-nhan-email">Email <span class="req">*</span></label>
-                      <input type="email" class="form-control" id="ca-nhan-email" name="Email" required>
+                    <div class="cot-1-2-sm">
+                      <label class="nhan-o" for="ca-nhan-email">Email <span class="req">*</span></label>
+                      <input type="email" class="o-nhap" id="ca-nhan-email" name="Email" required>
                     </div>
                   </div>
                 </div>
 
                 <!--phần Hồ sơ cá nhân: ngày sinh, giới tính, CCCD, quê quán-->
-                <div class="form-section khu-ho-so">
+                <div class="muc-bieu-mau khu-ho-so">
                   <!--[JS] .ma-khach-thue: ghi mã khách thuê nếu đã có hồ sơ-->
-                  <div class="form-section-title"><i class="ic ic-person-vcard text-brand"></i>Hồ sơ cá nhân <small class="ma-khach-thue"></small></div>
+                  <div class="tieu-de-muc-bieu-mau"><i class="ic ic-person-vcard chu-thuong-hieu"></i>Hồ sơ cá nhân <small class="ma-khach-thue"></small></div>
                   <!--[JS] .thong-bao-chua-ho-so: hiện khi chưa có hồ sơ CCCD-->
-                  <div class="alert alert-info py-2 fs-sm d-none thong-bao-chua-ho-so"><i class="ic ic-info-circle me-1"></i>Bạn chưa có hồ sơ CCCD. Nhập CCCD để nhân viên tìm thấy bạn khi lập hợp đồng hoặc thêm bạn làm người ở cùng phòng (không bắt buộc).</div>
-                  <div class="row g-3">
-                    <div class="col-sm-6">
-                      <label class="form-label" for="ca-nhan-ngay-sinh">Ngày sinh</label>
-                      <input type="date" class="form-control" id="ca-nhan-ngay-sinh" name="NgaySinh">
+                  <div class="canh-bao canh-bao-xanh dem-doc-vua co-nho an thong-bao-chua-ho-so"><i class="ic ic-info-circle cach-phai-nho"></i>Bạn chưa có hồ sơ CCCD. Nhập CCCD để nhân viên tìm thấy bạn khi lập hợp đồng hoặc thêm bạn làm người ở cùng phòng (không bắt buộc).</div>
+                  <div class="hang hang-cach-trung">
+                    <div class="cot-1-2-sm">
+                      <label class="nhan-o" for="ca-nhan-ngay-sinh">Ngày sinh</label>
+                      <input type="date" class="o-nhap" id="ca-nhan-ngay-sinh" name="NgaySinh">
                     </div>
-                    <div class="col-sm-6">
-                      <label class="form-label" for="ca-nhan-gioi-tinh">Giới tính</label>
-                      <select class="form-select" id="ca-nhan-gioi-tinh" name="GioiTinh"><option value="">–</option><option>Nam</option><option>Nữ</option><option>Khác</option></select>
+                    <div class="cot-1-2-sm">
+                      <label class="nhan-o" for="ca-nhan-gioi-tinh">Giới tính</label>
+                      <select class="o-chon" id="ca-nhan-gioi-tinh" name="GioiTinh"><option value="">–</option><option>Nam</option><option>Nữ</option><option>Khác</option></select>
                     </div>
-                    <div class="col-sm-6">
-                      <label class="form-label" for="ca-nhan-cccd">Số CCCD</label>
-                      <input class="form-control mono" id="ca-nhan-cccd" name="CCCD" pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="12 chữ số">
-                      <div class="invalid-feedback">CCCD gồm 12 chữ số.</div>
+                    <div class="cot-1-2-sm">
+                      <label class="nhan-o" for="ca-nhan-cccd">Số CCCD</label>
+                      <input class="o-nhap mono" id="ca-nhan-cccd" name="CCCD" pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="12 chữ số">
+                      <div class="loi-nhap">CCCD gồm 12 chữ số.</div>
                       <!--[JS] .ghi-chu-cccd: ghi chú khóa / sửa CCCD tùy trạng thái hồ sơ-->
-                      <div class="form-text ghi-chu-cccd"></div>
+                      <div class="chu-goi-y ghi-chu-cccd"></div>
                     </div>
-                    <div class="col-sm-6">
-                      <label class="form-label" for="ca-nhan-que-quan">Quê quán</label>
-                      <input class="form-control" id="ca-nhan-que-quan" name="QueQuan" maxlength="200">
+                    <div class="cot-1-2-sm">
+                      <label class="nhan-o" for="ca-nhan-que-quan">Quê quán</label>
+                      <input class="o-nhap" id="ca-nhan-que-quan" name="QueQuan" maxlength="200">
                     </div>
                   </div>
                 </div>
 
                 <!--nhóm nút: hoàn tác và lưu thay đổi. [JS] .nut-hoan-tac: đổ lại dữ liệu gốc-->
-                <div class="nhom-nut d-flex justify-content-end gap-2 py-3">
-                  <button type="button" class="btn btn-light nut-hoan-tac">Hoàn tác</button>
-                  <button class="btn btn-primary">Lưu thay đổi</button>
+                <div class="nhom-nut xep-hang can-cuoi khoang-vua dem-doc-trung">
+                  <button type="button" class="nut nut-nhat nut-hoan-tac">Hoàn tác</button>
+                  <button class="nut nut-chinh">Lưu thay đổi</button>
                 </div>
               </form>
             </div>
           </div>
 
           <!--cột phải: bảo mật và tóm tắt tài khoản-->
-          <div class="col-xl-4">
+          <div class="cot-1-3-xl">
             <div class="o-khung khu-bao-mat">
               <div class="tieu-de-khu"><i class="ic ic-shield-lock"></i>Bảo mật</div>
-              <p class="fs-sm text-muted">Nên đổi mật khẩu định kỳ. Mật khẩu tối thiểu 6 ký tự.</p>
+              <p class="co-nho chu-mo">Nên đổi mật khẩu định kỳ. Mật khẩu tối thiểu 6 ký tự.</p>
               <!--[JS] .md-doi-mat-khau: hộp thoại đổi mật khẩu dùng chung (khoi-dong.js)-->
-              <button class="btn btn-light w-100" data-toggle="modal" data-target=".md-doi-mat-khau"><i class="ic ic-key me-1"></i>Đổi mật khẩu</button>
+              <button class="nut nut-nhat rong-het" data-mo="hop-thoai" data-dich=".md-doi-mat-khau"><i class="ic ic-key cach-phai-nho"></i>Đổi mật khẩu</button>
             </div>
             <!--[JS] .thong-tin-tai-khoan: vai trò, ngày tạo tài khoản, trạng thái-->
-            <div class="o-khung khu-tom-tat mt-3">
-              <div class="fs-sm thong-tin-tai-khoan"></div>
+            <div class="o-khung khu-tom-tat cach-tren-trung">
+              <div class="co-nho thong-tin-tai-khoan"></div>
             </div>
           </div>
         </div>
@@ -193,7 +193,7 @@
 // Mã riêng của trang thông tin cá nhân
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
-  const f = $('.form-ca-nhan');
+  const f = $('.bieu-mau-ca-nhan');
   const maTK = UI.me.tk.MaTaiKhoan;
 
   function napForm() {
@@ -202,16 +202,16 @@ UI.page(() => {
     UI.resetForm(f);
     UI.fill(f, { HoTen: tk.HoTen, SoDienThoai: tk.SoDienThoai, Email: tk.Email });
     // Chưa có hồ sơ: khách tự nhập CCCD; đã có: CCCD khóa, muốn sửa phải gặp nhân viên đối chiếu giấy tờ
-    $('.thong-bao-chua-ho-so').classList.toggle('d-none', !!kt);
+    $('.thong-bao-chua-ho-so').classList.toggle('an', !!kt);
     f.elements.CCCD.disabled = !!kt; f.elements.CCCD.readOnly = !!kt;
     $('.ghi-chu-cccd').textContent = kt ? 'Muốn sửa CCCD, vui lòng liên hệ nhân viên để đối chiếu giấy tờ.' : 'Sau khi lưu, CCCD chỉ sửa được qua nhân viên.';
     $('.ma-khach-thue').textContent = kt ? '· mã ' + DB.ma.kt(kt.MaKhachThue) : '';
     if (kt) UI.fill(f, { NgaySinh: kt.NgaySinh, GioiTinh: kt.GioiTinh, CCCD: kt.CCCD, QueQuan: kt.QueQuan });
     const s = UI.session();
     $('.thong-tin-tai-khoan').innerHTML = `
-      <div class="d-flex justify-content-between py-1"><span class="text-muted">Vai trò</span><span class="fw-600">Khách${s.hd ? ' · đang thuê ' + UI.esc(DB.tenPhong(s.hd.MaPhong)) : ''}</span></div>
-      <div class="d-flex justify-content-between py-1"><span class="text-muted">Ngày tạo tài khoản</span><span>${UI.date(tk.NgayTao)}</span></div>
-      <div class="d-flex justify-content-between py-1"><span class="text-muted">Trạng thái</span>${UI.st(tk.TrangThai)}</div>`;
+      <div class="xep-hang dan-hai-dau dem-doc-nho"><span class="chu-mo">Vai trò</span><span class="dam-vua">Khách${s.hd ? ' · đang thuê ' + UI.esc(DB.tenPhong(s.hd.MaPhong)) : ''}</span></div>
+      <div class="xep-hang dan-hai-dau dem-doc-nho"><span class="chu-mo">Ngày tạo tài khoản</span><span>${UI.date(tk.NgayTao)}</span></div>
+      <div class="xep-hang dan-hai-dau dem-doc-nho"><span class="chu-mo">Trạng thái</span>${UI.st(tk.TrangThai)}</div>`;
   }
 
   UI.form(f, d => {
@@ -219,7 +219,7 @@ UI.page(() => {
     const boQua = !coHoSo && !d.CCCD && (d.NgaySinh || d.GioiTinh || d.QueQuan);
     DB.capNhatCaNhan(maTK, d);
     napForm();
-    if (boQua) UI.toast('Ngày sinh, giới tính, quê quán lưu cùng hồ sơ CCCD – nhập CCCD để lưu các thông tin này.', 'warning');
+    if (boQua) UI.toast('Ngày sinh, giới tính, quê quán lưu cùng hồ sơ CCCD – nhập CCCD để lưu các thông tin này.', 'vang');
     return !coHoSo && d.CCCD ? 'Đã lưu – đã tạo hồ sơ CCCD cho bạn' : 'Đã cập nhật thông tin cá nhân';
   });
   $('.nut-hoan-tac').addEventListener('click', napForm);
