@@ -39,22 +39,22 @@
   /* ---------------- Nhãn trạng thái ---------------- */
   // Nhãn trạng thái dùng chung: xanh lá = tốt, xanh dương = đang diễn ra, cam = chờ, đỏ = quá hạn/từ chối, xám = kết thúc
   const TONE = {
-    'Trống': 'green', 'Đã thuê': 'blue', 'Đang sửa chữa': 'amber',
-    'Chờ duyệt': 'amber', 'Đã duyệt': 'green', 'Từ chối': 'red',
-    'Còn hiệu lực': 'green', 'Sắp hết hạn': 'amber', 'Hết hạn': 'red', 'Đã thanh lý': 'gray',
-    'Chưa thanh toán': 'gray', 'Thanh toán một phần': 'blue', 'Đã thanh toán': 'green', 'Quá hạn': 'red',
-    'Chờ xác nhận': 'amber', 'Đã xác nhận': 'green',
-    'Chờ tiếp nhận': 'amber', 'Đang xử lý': 'blue', 'Đã xử lý': 'green', 'Đã hủy': 'gray',
-    'Hoạt động': 'green', 'Bị khóa': 'red', 'Đang làm': 'green', 'Đã nghỉ': 'gray',
-    'Đang áp dụng': 'green', 'Ngừng áp dụng': 'gray', 'Đang sử dụng': 'green', 'Ngừng sử dụng': 'gray'
+    'Trống': 'xanh-la', 'Đã thuê': 'xanh-duong', 'Đang sửa chữa': 'vang',
+    'Chờ duyệt': 'vang', 'Đã duyệt': 'xanh-la', 'Từ chối': 'do',
+    'Còn hiệu lực': 'xanh-la', 'Sắp hết hạn': 'vang', 'Hết hạn': 'do', 'Đã thanh lý': 'xam',
+    'Chưa thanh toán': 'xam', 'Thanh toán một phần': 'xanh-duong', 'Đã thanh toán': 'xanh-la', 'Quá hạn': 'do',
+    'Chờ xác nhận': 'vang', 'Đã xác nhận': 'xanh-la',
+    'Chờ tiếp nhận': 'vang', 'Đang xử lý': 'xanh-duong', 'Đã xử lý': 'xanh-la', 'Đã hủy': 'xam',
+    'Hoạt động': 'xanh-la', 'Bị khóa': 'do', 'Đang làm': 'xanh-la', 'Đã nghỉ': 'xam',
+    'Đang áp dụng': 'xanh-la', 'Ngừng áp dụng': 'xam', 'Đang sử dụng': 'xanh-la', 'Ngừng sử dụng': 'xam'
   };
-  const st = (s, cls = '') => `<span class="st st-${TONE[s] || 'gray'} ${cls}">${esc(s)}</span>`;
+  const st = (s, cls = '') => `<span class="trang-thai trang-thai-${TONE[s] || 'xam'} ${cls}">${esc(s)}</span>`;
 
   /* ---------------- Đoạn HTML nhỏ ---------------- */
   const options = (list, val, text, selected, first) =>
     (first != null ? `<option value="">${esc(first)}</option>` : '') +
     list.map(x => `<option value="${esc(val(x))}"${String(val(x)) === String(selected ?? '') ? ' selected' : ''}>${esc(text(x))}</option>`).join('');
-  const emptyRow = (cols, text) => `<tr><td colspan="${cols}"><div class="empty py-4"><i class="ic ic-inbox"></i><div>${esc(text || 'Không có dữ liệu phù hợp.')}</div></div></td></tr>`;
+  const emptyRow = (cols, text) => `<tr><td colspan="${cols}"><div class="empty dem-doc-lon"><i class="ic ic-inbox"></i><div>${esc(text || 'Không có dữ liệu phù hợp.')}</div></div></td></tr>`;
 
   /* ---------------- Đọc số tiền bằng chữ (in hóa đơn, phiếu thu) ---------------- */
   function docSo(n) {
@@ -81,7 +81,7 @@
 
   Object.assign(UI, {
     store, esc, num, money, sign, fmtPhone, daysText, param, initials, relTime,
-    st, tone: s => TONE[s] || 'gray',
+    st, tone: s => TONE[s] || 'xam',
     date: DB.fmtDate, dt: DB.fmtDT, ky: DB.fmtKy,
     options, emptyRow, docSo
   });
