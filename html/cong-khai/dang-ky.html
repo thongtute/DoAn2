@@ -25,12 +25,12 @@
     </div>
     <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
     <div class="hosokhach">
-      <a class="btn-dangnhap" href="dang-nhap.html">Đăng nhập</a>
-      <a class="btn-dangky active" href="dang-ky.html">Đăng ký</a>
+      <a class="nut-dang-nhap" href="dang-nhap.html">Đăng nhập</a>
+      <a class="nut-dang-ky active" href="dang-ky.html">Đăng ký</a>
       <span class="avatar-khach an">?</span>
       <span class="ten-khach an">Khách</span>
-      <a class="btn-hoso an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat an" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -57,58 +57,58 @@
       <div class="cot-doc">
         <div class="o-khung khung-form">
           <div class="hop-form">
-            <h1 class="mb-1">Đăng ký tài khoản</h1>
-            <p class="text-muted mb-4">Miễn phí, chỉ mất một phút.</p>
+            <h1 class="cach-duoi-nho">Đăng ký tài khoản</h1>
+            <p class="chu-mo cach-duoi-lon">Miễn phí, chỉ mất một phút.</p>
 
             <!--[JS] .thong-bao-loi: hiện khi đăng ký bị từ chối (SĐT / email trùng, dữ liệu sai)-->
-            <div class="alert alert-danger py-2 fs-sm d-none thong-bao-loi"><i class="ic ic-exclamation-circle me-1"></i><span></span></div>
+            <div class="canh-bao canh-bao-do dem-doc-vua co-nho an thong-bao-loi"><i class="ic ic-exclamation-circle cach-phai-nho"></i><span></span></div>
 
-            <!--[JS] .form-dang-ky: UI.form() kiểm tra; mã trong script cuối trang gọi DB.dangKy() và đăng nhập luôn-->
-            <form class="form-dang-ky" novalidate>
-              <div class="mb-3">
-                <label class="form-label" for="ho-ten">Họ và tên <span class="req">*</span></label>
-                <input class="form-control" id="ho-ten" name="HoTen" maxlength="100" required autocomplete="name">
-                <div class="invalid-feedback">Vui lòng nhập họ tên.</div>
+            <!--[JS] .bieu-mau-dang-ky: UI.form() kiểm tra; mã trong script cuối trang gọi DB.dangKy() và đăng nhập luôn-->
+            <form class="bieu-mau-dang-ky" novalidate>
+              <div class="cach-duoi-trung">
+                <label class="nhan-o" for="ho-ten">Họ và tên <span class="req">*</span></label>
+                <input class="o-nhap" id="ho-ten" name="HoTen" maxlength="100" required autocomplete="name">
+                <div class="loi-nhap">Vui lòng nhập họ tên.</div>
               </div>
-              <div class="row g-3 mb-3">
-                <div class="col-sm-6">
-                  <label class="form-label" for="so-dien-thoai">Số điện thoại <span class="req">*</span></label>
-                  <input type="tel" class="form-control" id="so-dien-thoai" name="SoDienThoai" pattern="0[0-9]{9}" placeholder="0xxxxxxxxx" required autocomplete="tel">
-                  <div class="invalid-feedback">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.</div>
+              <div class="hang hang-cach-trung cach-duoi-trung">
+                <div class="cot-1-2-sm">
+                  <label class="nhan-o" for="so-dien-thoai">Số điện thoại <span class="req">*</span></label>
+                  <input type="tel" class="o-nhap" id="so-dien-thoai" name="SoDienThoai" pattern="0[0-9]{9}" placeholder="0xxxxxxxxx" required autocomplete="tel">
+                  <div class="loi-nhap">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.</div>
                 </div>
-                <div class="col-sm-6">
-                  <label class="form-label" for="email">Email <span class="req">*</span></label>
-                  <input type="email" class="form-control" id="email" name="Email" required autocomplete="email">
-                  <div class="invalid-feedback">Email không hợp lệ.</div>
+                <div class="cot-1-2-sm">
+                  <label class="nhan-o" for="email">Email <span class="req">*</span></label>
+                  <input type="email" class="o-nhap" id="email" name="Email" required autocomplete="email">
+                  <div class="loi-nhap">Email không hợp lệ.</div>
                 </div>
               </div>
-              <div class="mb-3">
-                <label class="form-label" for="cccd">Số CCCD <small class="text-muted fw-normal">(không bắt buộc)</small></label>
-                <input class="form-control mono" id="cccd" name="CCCD" pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="12 chữ số">
-                <div class="invalid-feedback">CCCD gồm 12 chữ số.</div>
-                <div class="form-text">Nhập sẵn để nhân viên tìm thấy bạn khi lập hợp đồng hoặc thêm bạn làm người ở cùng. Có thể bổ sung sau ở mục Thông tin cá nhân.</div>
+              <div class="cach-duoi-trung">
+                <label class="nhan-o" for="cccd">Số CCCD <small class="chu-mo khong-dam">(không bắt buộc)</small></label>
+                <input class="o-nhap mono" id="cccd" name="CCCD" pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="12 chữ số">
+                <div class="loi-nhap">CCCD gồm 12 chữ số.</div>
+                <div class="chu-goi-y">Nhập sẵn để nhân viên tìm thấy bạn khi lập hợp đồng hoặc thêm bạn làm người ở cùng. Có thể bổ sung sau ở mục Thông tin cá nhân.</div>
               </div>
-              <div class="row g-3 mb-3">
-                <div class="col-sm-6">
-                  <label class="form-label" for="mat-khau">Mật khẩu <span class="req">*</span></label>
-                  <input type="password" class="form-control" id="mat-khau" name="MatKhau" minlength="6" required autocomplete="new-password">
-                  <div class="form-text">Tối thiểu 6 ký tự.</div>
+              <div class="hang hang-cach-trung cach-duoi-trung">
+                <div class="cot-1-2-sm">
+                  <label class="nhan-o" for="mat-khau">Mật khẩu <span class="req">*</span></label>
+                  <input type="password" class="o-nhap" id="mat-khau" name="MatKhau" minlength="6" required autocomplete="new-password">
+                  <div class="chu-goi-y">Tối thiểu 6 ký tự.</div>
                 </div>
-                <div class="col-sm-6">
-                  <label class="form-label" for="nhap-lai-mat-khau">Nhập lại mật khẩu <span class="req">*</span></label>
-                  <input type="password" class="form-control" id="nhap-lai-mat-khau" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password">
+                <div class="cot-1-2-sm">
+                  <label class="nhan-o" for="nhap-lai-mat-khau">Nhập lại mật khẩu <span class="req">*</span></label>
+                  <input type="password" class="o-nhap" id="nhap-lai-mat-khau" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password">
                   <!--[JS] .thong-bao-khong-khop: hiện khi hai ô mật khẩu không khớp (đặt qua setCustomValidity)-->
-                  <div class="invalid-feedback thong-bao-khong-khop">Hai lần nhập mật khẩu không khớp.</div>
+                  <div class="loi-nhap thong-bao-khong-khop">Hai lần nhập mật khẩu không khớp.</div>
                 </div>
               </div>
-              <label class="form-check mb-4">
-                <input class="form-check-input" type="checkbox" name="DongY" required>
-                <span class="form-check-label fs-sm">Tôi đồng ý để chủ trọ dùng số điện thoại này liên hệ hẹn xem phòng.</span>
+              <label class="o-tick cach-duoi-lon">
+                <input class="o-tick-nut" type="checkbox" name="DongY" required>
+                <span class="o-tick-nhan co-nho">Tôi đồng ý để chủ trọ dùng số điện thoại này liên hệ hẹn xem phòng.</span>
               </label>
-              <button class="btn btn-primary btn-lg w-100 fs-6">Tạo tài khoản</button>
+              <button class="nut nut-chinh nut-lon rong-het co-thuong">Tạo tài khoản</button>
             </form>
 
-            <p class="text-center mt-4 mb-0 fs-sm">Đã có tài khoản? <a href="dang-nhap.html" class="fw-semibold">Đăng nhập</a></p>
+            <p class="chu-giua cach-tren-lon cach-duoi-khong co-nho">Đã có tài khoản? <a href="dang-nhap.html" class="dam-vua">Đăng nhập</a></p>
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@
 // Mã riêng của trang đăng ký
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
-  const f = $('.form-dang-ky');
+  const f = $('.bieu-mau-dang-ky');
   const loi = $('.thong-bao-loi');
   // Báo ngay khi 2 ô mật khẩu không khớp
   const xn = f.elements.XacNhanMatKhau;
@@ -158,14 +158,14 @@ UI.page(() => {
   xn.addEventListener('input', kiem);
 
   UI.form(f, d => {
-    loi.classList.add('d-none');
+    loi.classList.add('an');
     try {
       const tk = DB.dangKy(d);
       DB.login(tk.SoDienThoai, d.MatKhau, true);
       UI.go(UI.root + 'index.html', 1000);
       return 'Đăng ký thành công – bạn đã được đăng nhập, mời chọn phòng';
     } catch (err) {
-      loi.classList.remove('d-none');
+      loi.classList.remove('an');
       loi.querySelector('span').textContent = err.message;
       return false;
     }
