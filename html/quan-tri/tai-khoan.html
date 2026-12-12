@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài khoản - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/quan-tri/tai-khoan.css">
+</head>
+<!-- UC-22 Quản lý tài khoản (TaiKhoan, VaiTro) – chỉ Chủ trọ. Không xóa tài khoản, chỉ Khóa / Mở khóa.
+     Cột "Gắn với" cho thấy quyền khách thuê được suy ra từ hợp đồng (README mục 2). -->
+<body data-area="admin" data-menu="tai-khoan" data-title="Tài khoản" data-root="../../" data-owner="1">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, các nhóm menu (nhóm đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
+      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+    </div>
+    <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
+    <div class="hosokhach">
+      <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
+      <div class="dropdown">
+        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
+        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
+          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+          <div class="danh-sach-thong-bao"></div>
+        </div>
+      </div>
+      <!--[JS] khung-quan-tri.js: điền chữ viết tắt và tên người đăng nhập-->
+      <span class="avatar-khach">?</span>
+      <span class="ten-khach">Đang tải…</span>
+      <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
+      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
+      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: menu trái 270px + nội dung. Nhóm Chủ trọ (chi-chu-tro) bị ẩn với nhân viên-->
+  <div class="khung-trang">
+    <div class="bo-cuc-sidebar">
+
+      <!--menu trái: các trang trong nhóm Chủ trọ-->
+      <div class="menu-trai chi-chu-tro">
+        <div class="nhom-menu"><i class="ic ic-star-fill"></i>Chủ trọ</div>
+        <a class="menu-item" href="bao-cao.html"><i class="ic ic-bar-chart-line"></i>Thống kê – báo cáo</a>
+        <a class="menu-item" href="khuyen-mai.html"><i class="ic ic-percent"></i>Khuyến mãi</a>
+        <a class="menu-item" href="mau-hop-dong.html"><i class="ic ic-file-earmark-ruled"></i>Mẫu hợp đồng</a>
+        <a class="menu-item" href="thong-tin-nhan-tien.html"><i class="ic ic-bank"></i>Thông tin nhận tiền</a>
+        <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
+        <a class="menu-item active" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
+        <div class="chan-menu-trai">
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+        </div>
+      </div>
+
+      <!--cột nội dung: các khu vực xếp dọc-->
+      <div class="cot-doc">
+
+        <!--tiêu đề trang và nút thêm tài khoản. [JS] .nut-them-tk: mở hộp thoại (.md-tk)-->
+        <div class="o-khung khu-tieu-de">
+          <div class="page-head">
+            <div>
+              <h2>Tài khoản người dùng</h2>
+              <p>Tài khoản bị khóa không đăng nhập được cho đến khi mở khóa.</p>
+            </div>
+            <div class="actions"><button class="btn btn-primary nut-them-tk"><i class="ic ic-plus-lg me-1"></i>Thêm tài khoản</button></div>
+          </div>
+        </div>
+
+        <!--khu bảng tài khoản: tab theo vai trò / bị khóa, ô tìm, bảng, phân trang-->
+        <div class="o-khung khu-bang-tk">
+          <div class="card table-card">
+            <!--[JS] .thanh-tab-tk: tab Tất cả / Khách / Nhân viên / Chủ trọ / Bị khóa, kèm số đếm-->
+            <ul class="nav tabs-line thanh-tab-tk"></ul>
+            <div class="card-body py-2 border-bottom">
+              <div class="filter-bar"><div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-tk" placeholder="Số điện thoại, email, họ tên…"></div></div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead><tr><th>Họ tên</th><th>Đăng nhập</th><th>Vai trò</th><th>Gắn với</th><th>Ngày tạo</th><th>Trạng thái</th><th class="actions-col"></th></tr></thead>
+                <!--[JS] .than-bang-tk: mỗi tài khoản một dòng; nút Sửa (data-sua), Khóa / Mở khóa (data-khoa)-->
+                <tbody class="than-bang-tk"></tbody>
+              </table>
+            </div>
+            <!--[JS] .phan-trang-tk: UI.pager vẽ số trang-->
+            <div class="pager phan-trang-tk"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Hộp thoại thêm / sửa tài khoản. [JS] .form-tk: UI.form() lưu; .lbl-mat-khau: nhãn mật khẩu đổi theo thêm / sửa; .ghi-chu-tk: giải thích-->
+  <div class="modal fade md-tk" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content form-tk" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Thêm tài khoản</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label">Họ và tên <span class="req">*</span></label><input class="form-control" name="HoTen" maxlength="100" required></div>
+          <div class="row g-3 mb-3">
+            <div class="col-6"><label class="form-label">Số điện thoại <span class="req">*</span></label><input type="tel" class="form-control" name="SoDienThoai" pattern="0[0-9]{9}" required></div>
+            <div class="col-6"><label class="form-label">Email <span class="req">*</span></label><input type="email" class="form-control" name="Email" maxlength="100" required></div>
+            <div class="col-6"><label class="form-label lbl-mat-khau">Mật khẩu ban đầu <span class="req">*</span></label><input class="form-control mono" name="MatKhau" minlength="6"></div>
+            <div class="col-6"><label class="form-label">Vai trò <span class="req">*</span></label><select class="form-select" name="MaVaiTro" required><option value="1">Khách</option><option value="2">Nhân viên</option></select></div>
+          </div>
+          <div class="form-text ghi-chu-tk">Dùng để tạo tài khoản cho nhân viên hoặc cho khách chưa tự đăng ký. Số điện thoại và email không được trùng.</div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang tài khoản: bảng (.than-bang-tk) vẽ lại theo tab; hộp thoại .md-tk
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  const f = $('.form-tk');
+  let tab = 'all', page = 1, suaId = null;
+  const TEN_VT = { 1: 'Khách', 2: 'Nhân viên', 3: 'Chủ trọ' };
+
+  function ganVoi(tk) {
+    const nv = DB.find('NhanVien', n => n.MaTaiKhoan === tk.MaTaiKhoan);
+    if (tk.MaVaiTro === DB.ROLE.CHU_TRO) return '<span class="text-muted">–</span>';
+    if (nv) return `${DB.ma.nv(nv.MaNhanVien)}${nv.TrangThai === 'Đã nghỉ' ? ' · đã nghỉ' : ''}`;
+    const kt = DB.find('KhachThue', k => k.MaTaiKhoan === tk.MaTaiKhoan);
+    if (!kt) return '<span class="text-muted">Chưa có hồ sơ khách thuê</span>';
+    const hd = DB.hdDaiDien(kt.MaKhachThue);
+    if (hd) return `${DB.ma.kt(kt.MaKhachThue)} · <a class="text-success" href="hop-dong-chi-tiet.html?id=${hd.MaHopDong}">đứng tên ${DB.ma.hd(hd.MaHopDong)}</a>`;
+    const o = DB.ktDangO(kt.MaKhachThue);
+    return `${DB.ma.kt(kt.MaKhachThue)} · <span class="text-muted">${o ? 'ở cùng phòng ' + e(DB.tenPhong(o.MaPhong)) : 'không còn hợp đồng'}</span>`;
+  }
+
+  function render() {
+    const q = $('.o-tim-tk').value.trim().toLowerCase();
+    const base = DB.all('TaiKhoan').filter(t => !q || [t.HoTen, t.SoDienThoai, t.Email].join(' ').toLowerCase().includes(q));
+    const dem = fn => base.filter(fn).length;
+    UI.tabs($('.thanh-tab-tk'), [['all', 'Tất cả', base.length], ['1', 'Khách', dem(t => t.MaVaiTro === 1)], ['2', 'Nhân viên', dem(t => t.MaVaiTro === 2)], ['3', 'Chủ trọ', dem(t => t.MaVaiTro === 3)], ['khoa', 'Bị khóa', dem(t => t.TrangThai === 'Bị khóa')]], tab, k => { tab = k; page = 1; render(); });
+    const list = base.filter(t => tab === 'all' || (tab === 'khoa' ? t.TrangThai === 'Bị khóa' : t.MaVaiTro === +tab)).sort((a, b) => b.MaVaiTro - a.MaVaiTro || b.NgayTao.localeCompare(a.NgayTao));
+    const rows = UI.pager($('.phan-trang-tk'), list, page, 12, p => { page = p; render(); }, 'tài khoản');
+    $('.than-bang-tk').innerHTML = rows.map(t => {
+      const khoa = t.TrangThai === 'Bị khóa', laToi = t.MaTaiKhoan === UI.me.tk.MaTaiKhoan;
+      return `<tr class="${khoa ? 'row-muted' : ''}">
+        <td class="cell-main ${khoa ? '' : 'text-body'}">${e(t.HoTen)}${laToi ? ' <span class="tag">bạn</span>' : ''}</td><td><div>${e(UI.fmtPhone(t.SoDienThoai))}</div><div class="cell-sub">${e(t.Email)}</div></td>
+        <td><span class="tag">${t.MaVaiTro === 3 ? '<i class="ic ic-star-fill text-warning"></i>' : ''}${TEN_VT[t.MaVaiTro]}</span></td>
+        <td class="fs-sm">${ganVoi(t)}</td><td>${UI.date(t.NgayTao)}</td><td>${UI.st(t.TrangThai)}</td>
+        <td class="actions-col"><button class="btn btn-sm btn-light" data-sua="${t.MaTaiKhoan}" title="Sửa / đặt lại mật khẩu"><i class="ic ic-pencil"></i></button>
+          ${t.MaVaiTro !== 3 && !laToi ? `<button class="btn btn-sm btn-light" data-khoa="${t.MaTaiKhoan}" title="${khoa ? 'Mở khóa' : 'Khóa'}"><i class="ic ic-${khoa ? 'unlock' : 'lock'}"></i></button>` : ''}</td></tr>`;
+    }).join('') || UI.emptyRow(7, 'Không có tài khoản phù hợp.');
+  }
+
+  function moForm(id) {
+    suaId = id || null;
+    UI.resetForm(f);
+    const t = id ? DB.get('TaiKhoan', id) : null;
+    f.querySelector('.modal-title').textContent = t ? 'Sửa tài khoản' : 'Thêm tài khoản';
+    if (t) UI.fill(f, Object.assign({}, t, { MatKhau: '' }));
+    f.elements.MaVaiTro.disabled = !!t;
+    if (t && t.MaVaiTro === 3) f.elements.MaVaiTro.innerHTML = '<option value="3">Chủ trọ</option>'; else f.elements.MaVaiTro.innerHTML = '<option value="1">Khách</option><option value="2">Nhân viên</option>';
+    if (t) f.elements.MaVaiTro.value = t.MaVaiTro;
+    f.elements.MatKhau.required = !t;
+    $('.lbl-mat-khau').innerHTML = t ? 'Đặt lại mật khẩu <small class="text-muted">(bỏ trống = giữ nguyên)</small>' : 'Mật khẩu ban đầu <span class="req">*</span>';
+    $('.ghi-chu-tk').textContent = t ? 'Sửa họ tên / SĐT / email sẽ cập nhật cả hồ sơ nhân viên hoặc khách thuê gắn với tài khoản này. Vai trò không đổi ở đây.' : 'Dùng để tạo tài khoản cho nhân viên hoặc cho khách chưa tự đăng ký. Tài khoản Nhân viên tạo kèm hồ sơ nhân viên. Số điện thoại và email không được trùng.';
+    UI.modal('.md-tk').show();
+  }
+  UI.form(f, d => { const t = DB.luuTaiKhoan(d, suaId); return (suaId ? 'Đã cập nhật tài khoản ' : 'Đã tạo tài khoản ') + t.SoDienThoai; });
+  $('.nut-them-tk').addEventListener('click', () => moForm());
+  $('.than-bang-tk').addEventListener('click', ev => {
+    const s = ev.target.closest('[data-sua]'); if (s) { moForm(+s.dataset.sua); return; }
+    const k = ev.target.closest('[data-khoa]');
+    if (k) { const t = DB.get('TaiKhoan', k.dataset.khoa), khoa = t.TrangThai === 'Hoạt động'; if (confirm(`${khoa ? 'Khóa' : 'Mở khóa'} tài khoản ${t.HoTen}?`)) UI.run(() => DB.khoaTaiKhoan(t.MaTaiKhoan, UI.me.tk.MaTaiKhoan), khoa ? 'Đã khóa tài khoản' : 'Đã mở khóa tài khoản'); }
+  });
+  $('.o-tim-tk').addEventListener('input', () => { page = 1; render(); });
+  render();
+  UI.onChange(render);
+});
+</script>
+</body>
+</html>

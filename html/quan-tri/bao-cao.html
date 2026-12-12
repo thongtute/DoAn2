@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thống kê và báo cáo - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/quan-tri/bao-cao.css">
+</head>
+<!-- UC-23 Báo cáo thống kê – chỉ Chủ trọ. Lọc theo dãy trọ và tháng/năm; số liệu tổng hợp tự động từ
+     PhongTro, HopDong, HoaDon/ThanhToan, ChiSoDienNuoc, SuCo. -->
+<body data-area="admin" data-menu="bao-cao" data-title="Thống kê – báo cáo" data-root="../../" data-owner="1">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, các nhóm menu (nhóm đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
+      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+    </div>
+    <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
+    <div class="hosokhach">
+      <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
+      <div class="dropdown">
+        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
+        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
+          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+          <div class="danh-sach-thong-bao"></div>
+        </div>
+      </div>
+      <!--[JS] khung-quan-tri.js: điền chữ viết tắt và tên người đăng nhập-->
+      <span class="avatar-khach">?</span>
+      <span class="ten-khach">Đang tải…</span>
+      <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
+      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
+      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: menu trái 270px + nội dung. Nhóm Chủ trọ (chi-chu-tro) bị ẩn với nhân viên-->
+  <div class="khung-trang">
+    <div class="bo-cuc-sidebar">
+
+      <!--menu trái: các trang trong nhóm Chủ trọ-->
+      <div class="menu-trai chi-chu-tro">
+        <div class="nhom-menu"><i class="ic ic-star-fill"></i>Chủ trọ</div>
+        <a class="menu-item active" href="bao-cao.html"><i class="ic ic-bar-chart-line"></i>Thống kê – báo cáo</a>
+        <a class="menu-item" href="khuyen-mai.html"><i class="ic ic-percent"></i>Khuyến mãi</a>
+        <a class="menu-item" href="mau-hop-dong.html"><i class="ic ic-file-earmark-ruled"></i>Mẫu hợp đồng</a>
+        <a class="menu-item" href="thong-tin-nhan-tien.html"><i class="ic ic-bank"></i>Thông tin nhận tiền</a>
+        <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
+        <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
+        <div class="chan-menu-trai">
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+        </div>
+      </div>
+
+      <!--cột nội dung (class viz: nơi khai báo màu biểu đồ). Các khu vực xếp dọc-->
+      <div class="cot-doc viz">
+
+        <!--tiêu đề trang, bộ lọc kỳ / dãy và nút in. Bộ lọc không in ra (khong-in).
+            [JS] .chon-day-bc, .tu-ky-bc, .den-ky-bc: đổi là vẽ lại toàn bộ; .nut-in-bc: gọi window.print()-->
+        <div class="o-khung khu-tieu-de">
+          <div class="page-head">
+            <div>
+              <h2>Thống kê – báo cáo</h2>
+              <p>Doanh thu tính theo giao dịch đã xác nhận của hóa đơn từng kỳ; còn nợ là phần chưa thu của hóa đơn kỳ đó.</p>
+            </div>
+            <div class="actions khong-in">
+              <select class="form-select nhom-ngan chon-day-bc" aria-label="Dãy trọ"></select>
+              <div class="input-group nhom-ngan"><input type="month" class="form-control tu-ky-bc" aria-label="Từ kỳ"><span class="input-group-text">→</span><input type="month" class="form-control den-ky-bc" aria-label="Đến kỳ"></div>
+              <button class="btn btn-light nut-in-bc"><i class="ic ic-printer me-1"></i>In báo cáo</button>
+            </div>
+          </div>
+        </div>
+
+        <!--bốn thẻ chỉ số. [JS] .luoi-kpi-bc: script vẽ đã thu, công nợ, tỷ lệ lấp đầy, chi phí sửa chữa-->
+        <div class="khu-so-lieu-bc">
+          <div class="row g-3 mb-3 luoi-kpi-bc"></div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <!--khu biểu đồ doanh thu theo kỳ. [JS] .khung-bieu-do-bc: BieuDo.cotChong vẽ cột chồng; .bang-doanh-thu-bc: bảng số liệu (mở khi cần)-->
+          <div class="col-xl-8">
+            <div class="o-khung khu-doanh-thu-bc">
+              <div class="card h-100">
+                <div class="card-header">
+                  Doanh thu theo kỳ <small class="text-muted fw-normal">(triệu đồng)</small>
+                  <div class="ms-auto d-flex gap-3">
+                    <span class="key"><i class="mau-s-thu"></i>Đã thu</span>
+                    <span class="key"><i class="mau-s-no"></i>Còn nợ</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="khung-bieu-do-bc" role="img" aria-label="Biểu đồ cột chồng doanh thu đã thu và còn nợ theo kỳ"></div>
+                  <details class="mt-2 fs-sm">
+                    <summary class="text-muted">Xem bảng số liệu</summary>
+                    <div class="table-responsive mt-2"><table class="table table-sm bang-doanh-thu-bc"><thead><tr><th>Kỳ</th><th class="text-end">Số hóa đơn</th><th class="text-end">Đã thu</th><th class="text-end">Còn nợ</th><th class="text-end">Tổng</th></tr></thead><tbody></tbody></table></div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--khu tình trạng phòng hiện tại. [JS] .tinh-trang-phong-bc: thanh tỷ lệ đã thuê / trống / đang sửa, theo từng dãy-->
+          <div class="col-xl-4">
+            <div class="o-khung khu-tinh-trang-bc">
+              <div class="card h-100">
+                <div class="card-header">Tình trạng phòng <small class="text-muted fw-normal ms-1">hiện tại</small></div>
+                <div class="card-body tinh-trang-phong-bc"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--khu bảng chi tiết theo tab: công nợ, hợp đồng sắp hết hạn, sự cố, điện nước (data-target là lớp của tab)-->
+        <div class="o-khung khu-tab-bc">
+          <div class="card table-card">
+            <ul class="nav tabs-line" role="tablist">
+              <li class="nav-item"><button class="nav-link active" data-toggle="tab" data-target=".tab-cong-no-bc" type="button">Công nợ<span class="count dem-cong-no"></span></button></li>
+              <li class="nav-item"><button class="nav-link" data-toggle="tab" data-target=".tab-hop-dong-bc" type="button">Hợp đồng sắp hết hạn<span class="count dem-hop-dong-bc"></span></button></li>
+              <li class="nav-item"><button class="nav-link" data-toggle="tab" data-target=".tab-su-co-bc" type="button">Sự cố</button></li>
+              <li class="nav-item"><button class="nav-link" data-toggle="tab" data-target=".tab-dien-nuoc-bc" type="button">Điện nước</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active tab-cong-no-bc">
+                <div class="table-responsive"><table class="table table-hover">
+                  <thead><tr><th>Hóa đơn</th><th>Phòng</th><th>Người đại diện</th><th>Kỳ</th><th>Hạn</th><th class="text-end">Còn nợ</th><th>Trạng thái</th></tr></thead>
+                  <tbody class="than-bang-cong-no"></tbody>
+                  <tfoot><tr><td colspan="5" class="fw-bold">Tổng công nợ</td><td class="text-end fw-bold money tong-cong-no"></td><td></td></tr></tfoot>
+                </table></div>
+              </div>
+              <div class="tab-pane fade tab-hop-dong-bc">
+                <div class="table-responsive"><table class="table table-hover">
+                  <thead><tr><th>Hợp đồng</th><th>Phòng</th><th>Người đại diện</th><th>Kết thúc</th><th>Còn lại</th><th>Trạng thái</th></tr></thead>
+                  <tbody class="than-bang-hop-dong-bc"></tbody>
+                </table></div>
+              </div>
+              <div class="tab-pane fade tab-su-co-bc">
+                <div class="row g-0">
+                  <div class="col-lg-7 border-end">
+                    <div class="px-3 pt-3 fw-semibold fs-sm">Chưa xử lý (khẩn cấp lên đầu)</div>
+                    <div class="table-responsive"><table class="table"><tbody class="than-bang-su-co-bc"></tbody></table></div>
+                  </div>
+                  <div class="col-lg-5">
+                    <div class="px-3 pt-3 fw-semibold fs-sm">Chi phí sửa chữa theo tháng hoàn thành</div>
+                    <div class="table-responsive"><table class="table">
+                      <thead><tr><th>Tháng</th><th class="text-end">Chủ trọ chịu</th><th class="text-end">Khách chịu</th></tr></thead>
+                      <tbody class="than-bang-chi-phi-bc"></tbody>
+                    </table></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade tab-dien-nuoc-bc">
+                <div class="card-body py-2 border-bottom fs-sm text-muted ghi-chu-dien-nuoc-bc"></div>
+                <div class="table-responsive"><table class="table">
+                  <thead><tr><th>Phòng</th><th>Điện (kWh)</th><th class="text-end">Nước (m³)</th><th class="text-end">Tiền điện + nước</th></tr></thead>
+                  <tbody class="than-bang-dien-nuoc-bc"></tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- Biểu đồ cột chồng SVG (window.BieuDo) – chỉ trang này nạp -->
+<script src="../../js/ui/bieu-do.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang báo cáo: vẽ lại toàn bộ theo kỳ và dãy đang chọn
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  const f1 = n => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+  const ym = (t, n) => `${n}-${DB.pad(t)}`;
+  const [tP, nP] = DB.kyTruoc(...DB.kyHienTai());
+  let [t0, n0] = [tP, nP]; for (let i = 0; i < 11; i++) [t0, n0] = DB.kyTruoc(t0, n0);
+  $('.tu-ky-bc').value = ym(t0, n0); $('.den-ky-bc').value = ym(tP, nP);
+  $('.den-ky-bc').max = ym(...DB.kyHienTai());
+  $('.chon-day-bc').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => d.TenDayTro, null, 'Tất cả dãy trọ');
+  const kpi = (icon, tone, val, lbl) => `<div class="col-6 col-xl-3"><div class="o-khung"><div class="stat"><div class="stat-icon ${tone}"><i class="ic ic-${icon}"></i></div><div><div class="stat-value">${val}</div><div class="stat-label">${lbl}</div></div></div></div></div>`;
+  const trieu = n => f1(n / 1e6) + ' tr';
+  // Thanh tỷ lệ: mỗi đoạn một lớp do-dai-N (bội số 5%), không dùng style inline
+  const bacPct = (x, tong) => tong ? Math.round(x / tong * 20) * 5 : 0;
+
+  function render() {
+    const day = $('.chon-day-bc').value;
+    const theoDay = maPhong => !day || DB.get('PhongTro', maPhong).MaDayTro === +day;
+    const kyStr = s => { const [n, t] = s.split('-').map(Number); return [t, n]; };
+    let [ta, na] = kyStr($('.tu-ky-bc').value || $('.den-ky-bc').value), [tb, nb] = kyStr($('.den-ky-bc').value || $('.tu-ky-bc').value);
+    if (DB.kySo(ta, na) > DB.kySo(tb, nb)) [[ta, na], [tb, nb]] = [[tb, nb], [ta, na]];
+    const kys = []; for (let [t, n] = [ta, na]; DB.kySo(t, n) <= DB.kySo(tb, nb) && kys.length < 36; [t, n] = DB.kySau(t, n)) kys.push([t, n]);
+
+    const hoaDon = DB.all('HoaDon').filter(h => theoDay(DB.get('HopDong', h.MaHopDong).MaPhong));
+    const theoKy = kys.map(([t, n]) => {
+      const ds = hoaDon.filter(h => h.Thang === t && h.Nam === n);
+      const tong = ds.reduce((s, h) => s + h.TongTien, 0), thu = ds.reduce((s, h) => s + Math.min(h.TongTien, DB.hdnDaTra(h.MaHoaDon)), 0);
+      return { t, n, so: ds.length, tong, thu, no: tong - thu };
+    });
+
+    // ----- KPI -----
+    const cuoi = theoKy[theoKy.length - 1] || { thu: 0, t: tb, n: nb };
+    const truoc = (() => { const [t, n] = DB.kyTruoc(tb, nb); const ds = hoaDon.filter(h => h.Thang === t && h.Nam === n); return ds.reduce((s, h) => s + Math.min(h.TongTien, DB.hdnDaTra(h.MaHoaDon)), 0); })();
+    const ss = truoc ? (cuoi.thu - truoc) / truoc * 100 : 0;
+    const no = hoaDon.filter(h => DB.hdnConLai(h) > 0);
+    const tongNo = no.reduce((s, h) => s + DB.hdnConLai(h), 0);
+    const phong = DB.where('PhongTro', p => !day || p.MaDayTro === +day);
+    const thue = phong.filter(p => p.TrangThai === 'Đã thuê').length;
+    const sc = DB.where('SuCo', s => (!day || s.MaDayTro === +day));
+    const cpThang = sc.filter(s => s.TrangThai === 'Đã xử lý' && s.NgayHoanThanh && s.NgayHoanThanh.slice(0, 7) === ym(tb, nb)).reduce((t, s) => t + (s.ChiPhiSuaChua || 0), 0);
+    $('.luoi-kpi-bc').innerHTML = kpi('cash-stack', 'green', trieu(cuoi.thu), `Đã thu kỳ ${UI.ky(tb, nb)}${truoc ? ` · <span class="${ss < 0 ? 'text-danger' : 'text-success'}">${ss >= 0 ? '+' : ''}${f1(ss)}%</span> so với kỳ trước` : ''}`) +
+      kpi('hourglass-split', 'amber', trieu(tongNo), `Công nợ hiện tại · ${no.length} hóa đơn`) +
+      kpi('house-check', '', phong.length ? f1(thue / phong.length * 100) + '%' : '–', `Tỷ lệ lấp đầy · ${thue}/${phong.length} phòng`) +
+      kpi('tools', 'red', trieu(cpThang), `Chi phí sửa chữa tháng ${UI.ky(tb, nb)}`);
+
+    // ----- Biểu đồ -----
+    const nhan = theoKy.map(k => `T${k.t}/${String(k.n).slice(2)}`);
+    const daThu = theoKy.map(k => +(k.thu / 1e6).toFixed(2)), conNo = theoKy.map(k => +(k.no / 1e6).toFixed(2));
+    document.querySelector('.bang-doanh-thu-bc tbody').innerHTML = theoKy.map(k => `<tr><td>${UI.ky(k.t, k.n)}</td><td class="text-end">${k.so}</td><td class="text-end num">${UI.num(k.thu)}</td><td class="text-end num">${UI.num(k.no)}</td><td class="text-end num fw-600">${UI.num(k.tong)}</td></tr>`).join('');
+    // Cột chồng: Đã thu (dưới) + Còn nợ (trên) – vẽ bằng js/ui/bieu-do.js
+    const css = getComputedStyle(document.querySelector('.viz'));
+    BieuDo.cotChong($('.khung-bieu-do-bc'), {
+      nhan,
+      chuoi: [
+        { ten: 'Đã thu', mau: css.getPropertyValue('--s-thu').trim(), so: daThu },
+        { ten: 'Còn nợ', mau: css.getPropertyValue('--s-no').trim(), so: conNo }
+      ],
+      donVi: 'tr',
+      dinhDang: v => f1(v) + ' triệu'
+    });
+
+    // ----- Tình trạng phòng -----
+    // Thanh xếp chồng: 3 đoạn theo tỷ lệ; "cao" = thanh 22px
+    const bar = (a, b, c, cao = false) => {
+      const tong = a + b + c;
+      return `<div class="thanh-chong ${cao ? 'thanh-chong-cao' : ''}">${a ? `<span class="doan-thue do-dai-${bacPct(a, tong)}" title="Đã thuê: ${a}"></span>` : ''}${b ? `<span class="doan-trong do-dai-${bacPct(b, tong)}" title="Trống: ${b}"></span>` : ''}${c ? `<span class="doan-sua do-dai-${bacPct(c, tong)}" title="Đang sửa: ${c}"></span>` : ''}</div>`;
+    };
+    const dem = ps => ['Đã thuê', 'Trống', 'Đang sửa chữa'].map(s => ps.filter(p => p.TrangThai === s).length);
+    const [a, b, c] = dem(phong);
+    $('.tinh-trang-phong-bc').innerHTML = `<div class="d-flex flex-wrap gap-3 mb-2"><span class="key"><i class="mau-s-thue"></i>Đã thuê <b>${a}</b></span><span class="key"><i class="mau-s-trong"></i>Trống <b>${b}</b></span><span class="key"><i class="mau-s-sua"></i>Đang sửa <b>${c}</b></span></div>
+      <div class="mb-4">${bar(a, b, c, true)}</div>
+      <div class="fs-xs text-muted fw-600 mb-2">THEO DÃY TRỌ</div>` +
+      DB.all('DayTro').filter(d => !day || d.MaDayTro === +day).map(d => {
+        const [x, y, z] = dem(DB.where('PhongTro', p => p.MaDayTro === d.MaDayTro)), tong = x + y + z;
+        return `<div class="mb-3"><div class="d-flex justify-content-between fs-sm mb-1"><span>${e(DB.tenDay(d.MaDayTro))}</span><span class="text-muted">${x} / ${y} / ${z} · <b class="text-body">${tong ? Math.round(x / tong * 100) : 0}%</b></span></div>${bar(x, y, z)}</div>`;
+      }).join('') + '<div class="fs-xs text-muted mt-3">Thứ tự số: đã thuê / trống / đang sửa · % = tỷ lệ lấp đầy</div>';
+
+    // ----- Công nợ -----
+    no.sort((x, y) => (DB.hdnTrangThai(y) === 'Quá hạn') - (DB.hdnTrangThai(x) === 'Quá hạn') || DB.hdnConLai(y) - DB.hdnConLai(x));
+    $('.dem-cong-no').textContent = no.length;
+    $('.than-bang-cong-no').innerHTML = no.map(h => {
+      const hd = DB.get('HopDong', h.MaHopDong), tt = DB.hdnTrangThai(h);
+      return `<tr class="${tt === 'Quá hạn' ? 'row-urgent' : ''}"><td><a href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}">${DB.ma.hdn(h.MaHoaDon)}</a></td><td>${e(DB.tenPhong(hd.MaPhong))}</td><td>${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)}</td>
+        <td>${UI.ky(h.Thang, h.Nam)}</td><td>${UI.date(h.HanThanhToan)}</td><td class="text-end money fw-600">${UI.num(DB.hdnConLai(h))}</td><td>${UI.st(tt)}</td></tr>`;
+    }).join('') || UI.emptyRow(7, 'Không có công nợ.');
+    $('.tong-cong-no').textContent = UI.num(tongNo);
+
+    // ----- Hợp đồng -----
+    const hds = DB.where('HopDong', h => DB.hdDangThue(h) && DB.hdConLai(h) <= 30 && theoDay(h.MaPhong)).sort((x, y) => DB.hdConLai(x) - DB.hdConLai(y));
+    $('.dem-hop-dong-bc').textContent = hds.length;
+    $('.than-bang-hop-dong-bc').innerHTML = hds.map(h => { const l = DB.hdConLai(h); return `<tr><td><a href="hop-dong-chi-tiet.html?id=${h.MaHopDong}">${DB.ma.hd(h.MaHopDong)}</a></td><td>${e(DB.tenPhong(h.MaPhong))}</td><td>${e(DB.get('KhachThue', h.MaDaiDien).HoTen)}</td><td>${UI.date(h.NgayKetThuc)}</td><td class="${l < 0 ? 'text-danger' : ''}">${l < 0 ? 'quá ' + -l + ' ngày' : l + ' ngày'}</td><td>${UI.st(DB.hdTrangThai(h))}</td></tr>`; }).join('') || UI.emptyRow(6, 'Không có hợp đồng nào sắp hết hạn trong 30 ngày.');
+
+    // ----- Sự cố -----
+    const mo = sc.filter(s => s.TrangThai === 'Chờ tiếp nhận' || s.TrangThai === 'Đang xử lý').sort((x, y) => (y.MucDo === 'Khẩn cấp') - (x.MucDo === 'Khẩn cấp') || y.ThoiGianBao.localeCompare(x.ThoiGianBao));
+    $('.than-bang-su-co-bc').innerHTML = mo.map(s => `<tr class="${s.MucDo === 'Khẩn cấp' ? 'row-urgent' : ''}"><td>${s.MucDo === 'Khẩn cấp' ? '<span class="tag tag-urgent">Khẩn cấp</span> ' : ''}${e(s.TieuDe)}</td><td>${e(s.MaPhong ? DB.tenPhong(s.MaPhong) : 'Dãy ' + DB.tenDay(s.MaDayTro).split(' ').pop())}</td><td>${UI.st(s.TrangThai)}</td></tr>`).join('') || UI.emptyRow(3, 'Không có sự cố đang mở.');
+    $('.than-bang-chi-phi-bc').innerHTML = [...kys].reverse().map(([t, n]) => {
+      const ds = sc.filter(s => s.TrangThai === 'Đã xử lý' && s.NgayHoanThanh && s.NgayHoanThanh.slice(0, 7) === ym(t, n));
+      const chu = ds.filter(s => s.BenChiuChiPhi === 'Chủ trọ').reduce((x, s) => x + (s.ChiPhiSuaChua || 0), 0), khach = ds.filter(s => s.BenChiuChiPhi === 'Khách thuê').reduce((x, s) => x + (s.ChiPhiSuaChua || 0), 0);
+      return chu || khach ? `<tr><td>${UI.ky(t, n)}</td><td class="text-end money">${UI.num(chu)}</td><td class="text-end money">${UI.num(khach)}</td></tr>` : '';
+    }).join('') || UI.emptyRow(3, 'Không có chi phí trong khoảng này.');
+
+    // ----- Điện nước kỳ cuối -----
+    const cs = DB.where('ChiSoDienNuoc', c => c.Thang === tb && c.Nam === nb && theoDay(c.MaPhong)).map(c => ({ c, kwh: c.ChiSoDienMoi - c.ChiSoDienCu, m3: c.ChiSoNuocMoi - c.ChiSoNuocCu })).sort((x, y) => y.kwh - x.kwh);
+    const max = Math.max(1, ...cs.map(x => x.kwh));
+    const tongK = cs.reduce((s, x) => s + x.kwh, 0), tongM = cs.reduce((s, x) => s + x.m3, 0);
+    $('.ghi-chu-dien-nuoc-bc').textContent = `Kỳ ${UI.ky(tb, nb)} · ${day ? DB.get('DayTro', day).TenDayTro : 'tất cả dãy'} · ${cs.length} phòng đã ghi · tổng ${UI.num(tongK)} kWh, ${UI.num(tongM)} m³ · sắp xếp theo điện tiêu thụ`;
+    const gd = DB.dvDien().DonGia, gn = DB.dvNuoc().DonGia;
+    $('.than-bang-dien-nuoc-bc').innerHTML = cs.map(x => `<tr><td>${e(DB.tenPhong(x.c.MaPhong))}</td><td><div class="d-flex align-items-center gap-2"><span class="num fw-600 do-rong-40">${x.kwh}</span><div class="bar flex-grow-1"><span class="do-dai-${Math.round(x.kwh / max * 20) * 5}"></span></div></div></td><td class="text-end">${x.m3}</td><td class="text-end money">${UI.num(x.kwh * gd + x.m3 * gn)}</td></tr>`).join('') || UI.emptyRow(4, 'Kỳ này chưa có chỉ số.');
+  }
+
+  $('.nut-in-bc').addEventListener('click', () => window.print());
+  ['.chon-day-bc', '.tu-ky-bc', '.den-ky-bc'].forEach(sel => $(sel).addEventListener('change', render));
+  render();
+  UI.onChange(render);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sự cố - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/quan-tri/su-co.css">
+</head>
+<!-- UC-19 Xử lý sự cố (SuCo, AnhSuCo). Luồng: Chờ tiếp nhận → Đang xử lý → Đã xử lý; hoặc Đã hủy (bắt buộc lý do).
+     Khẩn cấp luôn ở đầu danh sách. Đã xử lý / Đã hủy không sửa, xóa được.
+     Chi phí khách chịu → phụ thu hóa đơn kỳ sau (hoặc trừ cọc khi thanh lý). -->
+<body data-area="admin" data-menu="su-co" data-title="Sự cố" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, các nhóm menu (nhóm đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
+      <a class="menu-item active" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+    </div>
+    <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
+    <div class="hosokhach">
+      <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
+      <div class="dropdown">
+        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
+        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
+          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+          <div class="danh-sach-thong-bao"></div>
+        </div>
+      </div>
+      <!--[JS] khung-quan-tri.js: điền chữ viết tắt và tên người đăng nhập-->
+      <span class="avatar-khach">?</span>
+      <span class="ten-khach">Đang tải…</span>
+      <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
+      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
+      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: menu trái 270px + nội dung-->
+  <div class="khung-trang">
+    <div class="bo-cuc-sidebar">
+
+      <!--menu trái: các trang trong nhóm Hằng tháng-->
+      <div class="menu-trai">
+        <div class="nhom-menu">Hằng tháng</div>
+        <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-speedometer2"></i>Chỉ số điện nước</a>
+        <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn</a>
+        <a class="menu-item" href="xac-nhan-thanh-toan.html"><i class="ic ic-patch-check"></i>Xác nhận CK<span class="so-dem badge rounded-pill text-bg-warning d-none" data-dem="xac-nhan"></span></a>
+        <a class="menu-item active" href="su-co.html"><i class="ic ic-tools"></i>Sự cố<span class="so-dem badge rounded-pill text-bg-primary d-none" data-dem="su-co"></span></a>
+        <div class="chan-menu-trai">
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+        </div>
+      </div>
+
+      <!--cột nội dung: các khu vực xếp dọc-->
+      <div class="cot-doc">
+
+        <!--tiêu đề trang và nút ghi nhận sự cố-->
+        <div class="o-khung khu-tieu-de">
+          <div class="page-head">
+            <div>
+              <h2>Sự cố</h2>
+              <p>Tiếp nhận báo hỏng của khách, phân người xử lý và theo dõi đến khi hoàn thành.</p>
+            </div>
+            <div class="actions"><button class="btn btn-primary nut-ghi-nhan-su-co"><i class="ic ic-plus-lg me-1"></i>Ghi nhận sự cố</button></div>
+          </div>
+        </div>
+
+        <!--khu danh sách: tab trạng thái, bộ lọc, bảng, phân trang-->
+        <div class="o-khung khu-danh-sach-su-co">
+          <div class="card table-card">
+            <!--[JS] .thanh-tab-su-co: tab Chưa xử lý / từng trạng thái / Tất cả, kèm số đếm-->
+            <ul class="nav tabs-line thanh-tab-su-co"></ul>
+            <div class="card-body py-2 border-bottom">
+              <div class="filter-bar">
+                <!--[JS] các ô lọc: dãy (JS đổ danh sách), loại, mức độ, khoảng ngày báo-->
+                <select class="form-select chon-day-su-co" aria-label="Dãy trọ"></select>
+                <select class="form-select chon-loai-su-co" aria-label="Loại sự cố"><option value="">Mọi loại</option><option>Điện</option><option>Nước</option><option>Thiết bị</option><option>Internet</option><option>Khác</option></select>
+                <select class="form-select chon-muc-do-su-co" aria-label="Mức độ"><option value="">Mọi mức độ</option><option>Khẩn cấp</option><option>Thường</option></select>
+                <div class="input-group nhom-ngan"><span class="input-group-text">Từ</span><input type="date" class="form-control tu-ngay-su-co"><span class="input-group-text">đến</span><input type="date" class="form-control den-ngay-su-co"></div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr><th>Sự cố</th><th>Vị trí</th><th>Người báo</th><th>Thời gian báo</th><th>Xử lý</th><th>Trạng thái</th><th class="actions-col"></th></tr>
+                </thead>
+                <!--[JS] .than-bang-su-co: mỗi sự cố một dòng; nút Tiếp nhận / Hoàn thành / Hủy / Chi tiết do JS đổi theo trạng thái-->
+                <tbody class="than-bang-su-co"></tbody>
+              </table>
+            </div>
+            <!--[JS] .phan-trang-su-co: UI.pager vẽ số trang-->
+            <div class="pager phan-trang-su-co"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Hộp thoại ghi nhận sự cố (nhân viên): phòng trống hoặc khu vực chung.
+      [JS] .gn-day → đổ danh sách .gn-phong; .gn-phong → đổ .gn-nguoi (khách đang ở); .form-ghi-nhan-su-co: UI.form() lưu-->
+  <div class="modal fade md-ghi-nhan-su-co" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content form-ghi-nhan-su-co" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Ghi nhận sự cố</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4"><label class="form-label">Dãy trọ <span class="req">*</span></label><select class="form-select gn-day" name="MaDayTro" required></select></div>
+            <div class="col-md-4"><label class="form-label">Vị trí</label><select class="form-select gn-phong" name="MaPhong"></select></div>
+            <div class="col-md-4"><label class="form-label">Người báo</label><select class="form-select gn-nguoi" name="MaKhachThue"></select></div>
+            <div class="col-md-4"><label class="form-label">Loại sự cố <span class="req">*</span></label><select class="form-select" name="LoaiSuCo" required><option value="">– Chọn –</option><option>Điện</option><option>Nước</option><option>Thiết bị</option><option>Internet</option><option>Khác</option></select></div>
+            <div class="col-md-8">
+              <span class="form-label d-block">Mức độ</span>
+              <div class="d-flex gap-3 pt-1">
+                <label class="form-check"><input class="form-check-input" type="radio" name="MucDo" value="Thường" checked><span class="form-check-label">Thường</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="MucDo" value="Khẩn cấp"><span class="form-check-label text-danger fw-semibold">Khẩn cấp</span></label>
+              </div>
+            </div>
+            <div class="col-12"><label class="form-label">Tiêu đề <span class="req">*</span></label><input class="form-control" name="TieuDe" maxlength="200" required></div>
+            <div class="col-12"><label class="form-label">Mô tả <span class="req">*</span></label><textarea class="form-control" name="MoTa" rows="3" required></textarea></div>
+            <div class="col-md-6"><label class="form-label">Liên quan sự cố cũ (nếu tái diễn)</label><input class="form-control" name="LienQuan" placeholder="VD: SC-0007"></div>
+            <div class="col-md-6"><span class="form-label d-block">Ảnh minh họa</span><label class="dropzone d-block py-2"><i class="ic ic-camera"></i>Chọn ảnh (tối đa 4)<input type="file" name="Anh" accept="image/*" multiple class="d-none"></label></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu sự cố</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--Hộp thoại tiếp nhận: Chờ tiếp nhận → Đang xử lý. [JS] .tn-thong-tin: tóm tắt; .ds-tho: gợi ý thợ đã từng xử lý.
+      Lưu ý: id "ds-tho" là bắt buộc của thuộc tính list (datalist) trong HTML, không phải id dùng cho JS.-->
+  <div class="modal fade md-tiep-nhan-su-co" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content form-tiep-nhan" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Tiếp nhận sự cố</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="fs-sm mb-3 tn-thong-tin"></div>
+          <div class="row g-3">
+            <div class="col-12">
+              <span class="form-label d-block">Xác nhận mức độ</span>
+              <div class="d-flex gap-3">
+                <label class="form-check"><input class="form-check-input" type="radio" name="MucDo" value="Thường"><span class="form-check-label">Thường</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="MucDo" value="Khẩn cấp"><span class="form-check-label text-danger fw-semibold">Khẩn cấp</span></label>
+              </div>
+            </div>
+            <div class="col-sm-7"><label class="form-label">Người xử lý <span class="req">*</span></label><input class="form-control" name="NguoiXuLy" list="ds-tho" maxlength="100" placeholder="Tự sửa / tên thợ thuê ngoài" required><datalist id="ds-tho" class="ds-tho"></datalist></div>
+            <div class="col-sm-5"><label class="form-label">SĐT người xử lý</label><input type="tel" class="form-control" name="SdtNguoiXuLy" maxlength="15"></div>
+            <div class="col-sm-7"><label class="form-label">Ngày hẹn xử lý <span class="req">*</span></label><input type="date" class="form-control" name="NgayHenXuLy" required></div>
+          </div>
+          <div class="form-text mt-3">Thợ thuê ngoài không có tài khoản; nhân viên ghi thông tin thay.</div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Tiếp nhận</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--Hộp thoại hoàn thành: bắt buộc kết quả và ngày hoàn thành. [JS] .khu-ben-chiu: ẩn khi phòng không có hợp đồng; .ht-thong-tin: tóm tắt-->
+  <div class="modal fade md-hoan-thanh-su-co" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content form-hoan-thanh" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Hoàn thành sự cố</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="fs-sm mb-3 ht-thong-tin"></div>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label">Kết quả xử lý <span class="req">*</span></label><textarea class="form-control" name="KetQuaXuLy" rows="2" maxlength="500" placeholder="Đã kiểm tra lại tại phòng…" required></textarea></div>
+            <div class="col-sm-6"><label class="form-label">Ngày hoàn thành <span class="req">*</span></label><input type="date" class="form-control" name="NgayHoanThanh" required></div>
+            <div class="col-sm-6"><label class="form-label">Chi phí sửa chữa</label><div class="input-group"><input type="number" class="form-control" name="ChiPhiSuaChua" min="0" step="any" value="0"><span class="input-group-text">đ</span></div></div>
+            <div class="col-12 khu-ben-chiu">
+              <span class="form-label d-block">Bên chịu chi phí</span>
+              <div class="d-flex gap-3">
+                <label class="form-check"><input class="form-check-input" type="radio" name="BenChiuChiPhi" value="Chủ trọ" checked><span class="form-check-label">Chủ trọ</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="BenChiuChiPhi" value="Khách thuê"><span class="form-check-label">Khách thuê</span></label>
+              </div>
+              <div class="form-text">Khách thuê chịu → tự gợi ý thêm vào phụ thu hóa đơn kỳ tới (ghi kèm mã sự cố), hoặc trừ cọc khi thanh lý.</div>
+            </div>
+            <div class="col-12">
+              <!--[JS] phần này ẩn khi phòng không đang sửa chữa (lớp .col-12 được bật/tắt)-->
+              <label class="form-check"><input class="form-check-input" type="checkbox" name="MoPhong"><span class="form-check-label">Phòng đang “Đang sửa chữa” → chuyển về <b>Trống</b> sau khi xong</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-success">Xác nhận đã xử lý</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--Hộp thoại hủy sự cố: bắt buộc lý do-->
+  <div class="modal fade md-huy-su-co" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content form-huy-su-co" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Hủy sự cố</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <label class="form-label">Lý do hủy <span class="req">*</span></label>
+          <textarea class="form-control" name="LyDoHuy" rows="3" maxlength="255" placeholder="VD: Báo nhầm / trùng với SC-…" required></textarea>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Đóng</button><button class="btn btn-danger">Hủy sự cố</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--Ngăn kéo chi tiết sự cố (mở bằng nút xem / tên sự cố). [JS] .ct-tieu-de-su-co, .ct-phu-su-co, .ct-noi-dung-su-co: script đổ nội dung-->
+  <div class="offcanvas offcanvas-end oc-chi-tiet-su-co" tabindex="-1">
+    <div class="offcanvas-header border-bottom">
+      <div><h5 class="offcanvas-title mb-0 ct-tieu-de-su-co"></h5><small class="text-muted ct-phu-su-co"></small></div>
+      <button type="button" class="btn-close" data-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body ct-noi-dung-su-co"></div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang sự cố: bảng (.than-bang-su-co) vẽ lại theo tab; các hộp thoại .md-* và ngăn kéo .oc-chi-tiet-su-co
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  let tab = 'mo', page = 1, dangId = null, xemId = null;
+  const maNV = (UI.me.nv || {}).MaNhanVien;
+  $('.chon-day-su-co').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => DB.tenDay(d.MaDayTro), null, 'Tất cả dãy');
+  $('.gn-day').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => d.TenDayTro);
+  const nguoiBao = s => s.MaKhachThue ? [DB.get('KhachThue', s.MaKhachThue).HoTen, 'Khách thuê'] : s.MaNhanVienGhi ? [DB.get('NhanVien', s.MaNhanVienGhi).HoTen, 'Nhân viên ghi nhận'] : ['–', 'Nhân viên ghi nhận'];
+  const viTri = s => s.MaPhong ? [DB.tenPhong(s.MaPhong), DB.tenDay(s.MaDayTro) + (DB.get('PhongTro', s.MaPhong).TrangThai === 'Đang sửa chữa' ? ' · phòng đang sửa' : '')] : ['Khu vực chung', DB.tenDay(s.MaDayTro)];
+  const MO = ['Chờ tiếp nhận', 'Đang xử lý'];
+
+  function render() {
+    const day = $('.chon-day-su-co').value, loai = $('.chon-loai-su-co').value, md = $('.chon-muc-do-su-co').value, tu = $('.tu-ngay-su-co').value, den = $('.den-ngay-su-co').value;
+    const base = DB.all('SuCo').filter(s => (!day || s.MaDayTro === +day) && (!loai || s.LoaiSuCo === loai) && (!md || s.MucDo === md) &&
+      (!tu || s.ThoiGianBao.slice(0, 10) >= tu) && (!den || s.ThoiGianBao.slice(0, 10) <= den));
+    const dem = st => base.filter(s => s.TrangThai === st).length;
+    UI.tabs($('.thanh-tab-su-co'), [['mo', 'Chưa xử lý', base.filter(s => MO.includes(s.TrangThai)).length], ['Chờ tiếp nhận', 'Chờ tiếp nhận', dem('Chờ tiếp nhận')], ['Đang xử lý', 'Đang xử lý', dem('Đang xử lý')], ['Đã xử lý', 'Đã xử lý', dem('Đã xử lý')], ['Đã hủy', 'Đã hủy', dem('Đã hủy')], ['all', 'Tất cả', base.length]], tab, k => { tab = k; page = 1; render(); });
+    const list = base.filter(s => tab === 'all' || (tab === 'mo' ? MO.includes(s.TrangThai) : s.TrangThai === tab))
+      .sort((a, b) => (MO.includes(b.TrangThai) && b.MucDo === 'Khẩn cấp') - (MO.includes(a.TrangThai) && a.MucDo === 'Khẩn cấp') || (MO.includes(b.TrangThai)) - (MO.includes(a.TrangThai)) || b.ThoiGianBao.localeCompare(a.ThoiGianBao));
+    const rows = UI.pager($('.phan-trang-su-co'), list, page, 12, p => { page = p; render(); }, 'sự cố');
+    $('.than-bang-su-co').innerHTML = rows.map(s => {
+      const [nb, nbLoai] = nguoiBao(s), [vt, vtSub] = viTri(s), xong = !MO.includes(s.TrangThai);
+      let xl = '<span class="text-muted">–</span>';
+      if (s.TrangThai === 'Đang xử lý') xl = `<div>${e(s.NguoiXuLy)}</div><div class="cell-sub">${e(UI.fmtPhone(s.SdtNguoiXuLy) || '')}${s.SdtNguoiXuLy ? ' · ' : ''}hẹn ${UI.date(s.NgayHenXuLy).slice(0, 5)}${s.NgayHenXuLy < DB.today() ? ' <span class="text-danger">(trễ hẹn)</span>' : ''}</div>`;
+      if (s.TrangThai === 'Đã xử lý') xl = `<div>${s.ChiPhiSuaChua ? UI.money(s.ChiPhiSuaChua) + ' · ' + e(s.BenChiuChiPhi.toLowerCase()) + ' chịu' : 'Không tốn chi phí'}</div><div class="cell-sub">xong ${UI.date(s.NgayHoanThanh).slice(0, 5)}${s.BenChiuChiPhi === 'Khách thuê' ? (s.DaThuPhi ? ' · đã thu' : ' · <span class="text-warning-emphasis">chưa thu</span>') : ''}</div>`;
+      if (s.TrangThai === 'Đã hủy') xl = `<span class="fs-sm">Lý do hủy: ${e(s.LyDoHuy)}</span>`;
+      let act = `<button class="btn btn-sm btn-light" data-xem="${s.MaSuCo}" title="Chi tiết"><i class="ic ic-eye"></i></button>`;
+      if (s.TrangThai === 'Chờ tiếp nhận') act = `<button class="btn btn-sm btn-primary" data-tn="${s.MaSuCo}">Tiếp nhận</button><button class="btn btn-sm btn-light" data-huy="${s.MaSuCo}" title="Hủy"><i class="ic ic-x-lg"></i></button>`;
+      if (s.TrangThai === 'Đang xử lý') act = `<button class="btn btn-sm btn-success" data-ht="${s.MaSuCo}">Hoàn thành</button><button class="btn btn-sm btn-light" data-huy="${s.MaSuCo}" title="Hủy"><i class="ic ic-x-lg"></i></button>`;
+      return `<tr class="${s.MucDo === 'Khẩn cấp' && !xong ? 'row-urgent' : xong ? 'row-muted' : ''}">
+        <td><div class="d-flex gap-2 align-items-center mb-1">${s.MucDo === 'Khẩn cấp' ? '<span class="tag tag-urgent">Khẩn cấp</span>' : ''}<span class="tag">${e(s.LoaiSuCo)}</span>${DB.where('AnhSuCo', a => a.MaSuCo === s.MaSuCo).length ? '<i class="ic ic-image text-muted" title="Có ảnh"></i>' : ''}</div>
+          <a href="#" class="cell-main text-body" data-xem="${s.MaSuCo}">${e(s.TieuDe)}</a><div class="cell-sub">${DB.ma.sc(s.MaSuCo)}</div></td>
+        <td><div class="cell-main ${xong ? '' : 'text-body'}">${e(vt)}</div><div class="cell-sub">${e(vtSub)}</div></td>
+        <td><div>${e(nb)}</div><div class="cell-sub">${nbLoai}</div></td>
+        <td>${UI.dt(s.ThoiGianBao)}</td><td>${xl}</td><td>${UI.st(s.TrangThai)}</td>
+        <td class="actions-col">${act}</td></tr>`;
+    }).join('') || UI.emptyRow(7, tab === 'mo' ? 'Không có sự cố nào chưa xử lý.' : 'Không có sự cố phù hợp.');
+    if (xemId) chiTiet(xemId, false);
+  }
+
+  // ----- Ghi nhận -----
+  function napPhongGN() {
+    const ps = DB.where('PhongTro', p => p.MaDayTro === +$('.gn-day').value).sort(DB.byTen);
+    $('.gn-phong').innerHTML = '<option value="">Khu vực chung</option>' + ps.map(p => `<option value="${p.MaPhong}">${e(p.TenPhong)}${p.TrangThai === 'Đã thuê' ? '' : ' (' + e(p.TrangThai.toLowerCase()) + ')'}</option>`).join('');
+    napNguoiGN();
+  }
+  function napNguoiGN() {
+    const hd = $('.gn-phong').value ? DB.hdCuaPhong($('.gn-phong').value) : null;
+    $('.gn-nguoi').innerHTML = '<option value="">Nhân viên tự phát hiện</option>' + (hd ? DB.nguoiO(hd).map(n => { const k = DB.get('KhachThue', n.MaKhachThue); return `<option value="${k.MaKhachThue}">${e(k.HoTen)} (gọi điện báo)</option>`; }).join('') : '');
+  }
+  $('.gn-day').addEventListener('change', napPhongGN);
+  $('.gn-phong').addEventListener('change', napNguoiGN);
+  $('.nut-ghi-nhan-su-co').addEventListener('click', () => { UI.resetForm($('.form-ghi-nhan-su-co')); if ($('.chon-day-su-co').value) $('.gn-day').value = $('.chon-day-su-co').value; napPhongGN(); UI.modal('.md-ghi-nhan-su-co').show(); });
+  UI.form($('.form-ghi-nhan-su-co'), async d => {
+    const anh = await UI.readImages([...(d.Anh || [])].slice(0, 4), 900, 0.7);
+    if (d.LienQuan) d.MoTa += `\n(Tái diễn – liên quan ${d.LienQuan.toUpperCase()})`;
+    const s = DB.baoSuCo(Object.assign(d, { MaNhanVienGhi: d.MaKhachThue ? null : maNV }), anh);
+    return `Đã ghi nhận ${DB.ma.sc(s.MaSuCo)} – Chờ tiếp nhận`;
+  });
+
+  // ----- Tiếp nhận / hoàn thành / hủy -----
+  function moTN(id) {
+    dangId = id; const s = DB.get('SuCo', id), f = $('.form-tiep-nhan');
+    UI.resetForm(f);
+    f.querySelector('.modal-title').textContent = 'Tiếp nhận ' + DB.ma.sc(id);
+    $('.tn-thong-tin').innerHTML = `<b>${e(s.TieuDe)}</b> · ${e(viTri(s)[0])} · báo lúc ${UI.dt(s.ThoiGianBao)}`;
+    UI.fill(f, { MucDo: s.MucDo, NgayHenXuLy: s.MucDo === 'Khẩn cấp' ? DB.today() : DB.addDays(DB.today(), 1) });
+    f.elements.NgayHenXuLy.min = DB.today();
+    const tho = {}; DB.where('SuCo', x => x.NguoiXuLy).forEach(x => { tho[x.NguoiXuLy] = x.SdtNguoiXuLy || ''; });
+    $('.ds-tho').innerHTML = Object.keys(tho).map(t => `<option value="${e(t)}">`).join('');
+    f.elements.NguoiXuLy.oninput = () => { if (tho[f.elements.NguoiXuLy.value]) f.elements.SdtNguoiXuLy.value = tho[f.elements.NguoiXuLy.value]; };
+    UI.modal('.md-tiep-nhan-su-co').show();
+  }
+  UI.form($('.form-tiep-nhan'), d => { DB.tiepNhanSuCo(dangId, d, maNV); return `Đã tiếp nhận ${DB.ma.sc(dangId)} – trạng thái: Đang xử lý`; });
+  function moHT(id) {
+    dangId = id; const s = DB.get('SuCo', id), f = $('.form-hoan-thanh');
+    UI.resetForm(f);
+    f.querySelector('.modal-title').textContent = 'Hoàn thành ' + DB.ma.sc(id);
+    $('.ht-thong-tin').innerHTML = `<b>${e(s.TieuDe)}</b> · ${e(viTri(s)[0])} · người xử lý ${e(s.NguoiXuLy)}`;
+    f.elements.NgayHoanThanh.value = DB.today(); f.elements.NgayHoanThanh.max = DB.today();
+    const sua = s.MaPhong && DB.get('PhongTro', s.MaPhong).TrangThai === 'Đang sửa chữa';
+    f.elements.MoPhong.closest('.col-12').classList.toggle('d-none', !sua);
+    f.elements.MoPhong.checked = sua;
+    $('.khu-ben-chiu').classList.toggle('d-none', !s.MaPhong || !DB.hdCuaPhong(s.MaPhong));
+    UI.modal('.md-hoan-thanh-su-co').show();
+  }
+  UI.form($('.form-hoan-thanh'), d => {
+    const s = DB.get('SuCo', dangId);
+    if (!s.MaPhong || !DB.hdCuaPhong(s.MaPhong)) d.BenChiuChiPhi = 'Chủ trọ';
+    DB.hoanThanhSuCo(dangId, d);
+    if (d.MoPhong && s.MaPhong) DB.doiTrangThaiPhong(s.MaPhong, 'Trống');
+    return `Đã xử lý ${DB.ma.sc(dangId)} – khách sẽ thấy thông báo “Sự cố đã được xử lý xong”` + (d.BenChiuChiPhi === 'Khách thuê' && +d.ChiPhiSuaChua > 0 ? '. Chi phí sẽ được gợi ý khi lập hóa đơn kỳ tới.' : '');
+  });
+  UI.form($('.form-huy-su-co'), d => { DB.huySuCo(dangId, d.LyDoHuy, false); return 'Đã hủy sự cố ' + DB.ma.sc(dangId); });
+
+  // ----- Chi tiết -----
+  function chiTiet(id, mo = true) {
+    xemId = id;
+    const s = DB.get('SuCo', id);
+    const [nb] = nguoiBao(s), [vt, vtSub] = viTri(s);
+    const nvTN = s.MaNhanVien ? DB.get('NhanVien', s.MaNhanVien) : null;
+    $('.ct-tieu-de-su-co').textContent = s.TieuDe;
+    $('.ct-phu-su-co').textContent = `${DB.ma.sc(id)} · ${vt} · ${vtSub}`;
+    const tl = [`<li><time>${UI.dt(s.ThoiGianBao)}</time>${e(nb)} báo sự cố</li>`];
+    if (s.ThoiGianTiepNhan) tl.push(`<li><time>${UI.dt(s.ThoiGianTiepNhan)}</time>${e(nvTN ? nvTN.HoTen : 'Nhân viên')} tiếp nhận · người xử lý: ${e(s.NguoiXuLy)}${s.SdtNguoiXuLy ? ' (' + e(UI.fmtPhone(s.SdtNguoiXuLy)) + ')' : ''}</li>`);
+    if (s.TrangThai === 'Đang xử lý') tl.push(`<li><time>${UI.date(s.NgayHenXuLy)}</time>Hẹn đến sửa</li>`);
+    if (s.TrangThai === 'Đã xử lý') tl.push(`<li><time>${UI.date(s.NgayHenXuLy)}</time>Hẹn đến sửa</li><li><time>${UI.date(s.NgayHoanThanh)}</time>Hoàn thành: ${e(s.KetQuaXuLy)}${s.ChiPhiSuaChua ? ` · chi phí ${UI.money(s.ChiPhiSuaChua)} (${e(s.BenChiuChiPhi.toLowerCase())} chịu${s.BenChiuChiPhi === 'Khách thuê' ? (s.DaThuPhi ? ', đã thu' : ', chưa thu') : ''})` : ''}</li>`);
+    if (s.TrangThai === 'Đã hủy') tl.push(`<li><time>${s.ThoiGianHuy ? UI.dt(s.ThoiGianHuy) : ''}</time>Đã hủy · ${e(s.LyDoHuy)}</li>`);
+    const anh = DB.where('AnhSuCo', a => a.MaSuCo === id);
+    $('.ct-noi-dung-su-co').innerHTML = `<div class="d-flex gap-2 mb-3">${UI.st(s.TrangThai)}<span class="tag">${e(s.LoaiSuCo)}</span>${s.MucDo === 'Khẩn cấp' ? '<span class="tag tag-urgent">Khẩn cấp</span>' : '<span class="tag">Thường</span>'}</div>
+      <p class="fs-sm mo-ta-su-co">${e(s.MoTa)}</p>
+      ${anh.length ? `<div class="thumbs mb-4">${anh.map(a => UI.isImg(a.DuongDan) ? `<a href="${e(a.DuongDan)}" target="_blank">${UI.ph(a.DuongDan, a.MaAnh)}</a>` : UI.ph(null, a.MaAnh)).join('')}</div>` : ''}
+      <div class="fw-semibold mb-2">Tiến độ</div><ul class="timeline">${tl.join('')}</ul>
+      ${MO.includes(s.TrangThai) ? `<div class="d-flex gap-2 mt-3">${s.TrangThai === 'Chờ tiếp nhận' ? `<button class="btn btn-primary btn-sm" data-tn="${id}">Tiếp nhận</button>` : `<button class="btn btn-success btn-sm" data-ht="${id}">Hoàn thành</button>`}<button class="btn btn-light btn-sm" data-huy="${id}">Hủy sự cố</button></div>` : ''}`;
+    if (mo) UI.offcanvas($('.oc-chi-tiet-su-co')).show();
+  }
+  $('.oc-chi-tiet-su-co').addEventListener('hidden.offcanvas', () => { xemId = null; });
+
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-tn],[data-ht],[data-huy],[data-xem]');
+    if (!t) return;
+    ev.preventDefault();
+    if (t.dataset.xem) { chiTiet(+t.dataset.xem); return; }
+    UI.offcanvas($('.oc-chi-tiet-su-co')).hide();
+    if (t.dataset.tn) moTN(+t.dataset.tn);
+    else if (t.dataset.ht) moHT(+t.dataset.ht);
+    else { dangId = +t.dataset.huy; UI.resetForm($('.form-huy-su-co')); $('.form-huy-su-co').querySelector('.modal-title').textContent = 'Hủy sự cố ' + DB.ma.sc(dangId); UI.modal('.md-huy-su-co').show(); }
+  });
+  ['.chon-day-su-co', '.chon-loai-su-co', '.chon-muc-do-su-co', '.tu-ngay-su-co', '.den-ngay-su-co'].forEach(sel => $(sel).addEventListener('change', () => { page = 1; render(); }));
+  render();
+  UI.onChange(render);
+});
+</script>
+</body>
+</html>

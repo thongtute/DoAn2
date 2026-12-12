@@ -1,0 +1,15 @@
+/* =========================================================
+   css/quan-tri/su-co.css – riêng cho html/quan-tri/su-co.html
+   Lớp của trang: .khu-tieu-de, .khu-danh-sach-su-co (khung bảng), .nhom-ngan (khoảng ngày),
+     .mo-ta-su-co (mô tả xuống dòng), .oc-chi-tiet-su-co (ngăn kéo chi tiết rộng tối đa 460px)
+   Lớp JS: .nut-ghi-nhan-su-co, .thanh-tab-su-co, .chon-day-su-co, .chon-loai-su-co, .chon-muc-do-su-co,
+     .tu-ngay-su-co, .den-ngay-su-co, .than-bang-su-co (vẽ lại), .phan-trang-su-co,
+     .md-ghi-nhan-su-co (.gn-day, .gn-phong, .gn-nguoi), .md-tiep-nhan-su-co (.tn-thong-tin, .ds-tho),
+     .md-hoan-thanh-su-co (.ht-thong-tin, .khu-ben-chiu), .md-huy-su-co,
+     .oc-chi-tiet-su-co (.ct-tieu-de-su-co, .ct-phu-su-co, .ct-noi-dung-su-co)
+   ========================================================= */
+.khu-danh-sach-su-co { padding: 0; }
+.khu-danh-sach-su-co .card { border: 0; }
+.nhom-ngan { width: auto; }
+.mo-ta-su-co { white-space: pre-line; }
+.oc-chi-tiet-su-co { width: min(460px, 100%); }

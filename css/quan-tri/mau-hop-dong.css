@@ -1,0 +1,9 @@
+/* =========================================================
+   css/quan-tri/mau-hop-dong.css – riêng cho html/quan-tri/mau-hop-dong.html (chỉ Chủ trọ)
+   Lớp của trang: .khu-tieu-de, .khu-danh-sach-mau, .khu-form-mau, .noi-dung-thu (xuống dòng theo nội dung)
+   Lớp JS: .nut-tao-mau, .danh-sach-mau (vẽ lại), .form-mau (UI.form), .tieu-de-mau, .thanh-truong-mau (chèn {trường}),
+     .txt-mau, .xem-thu-mau (khối collapse), .noi-dung-thu, .ghi-chu-mau, .nut-hoan-tac-mau
+   ========================================================= */
+.khu-form-mau { padding: 0; }
+.khu-form-mau .card { border: 0; }
+.noi-dung-thu { white-space: pre-line; }

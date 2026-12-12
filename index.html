@@ -1,11 +1,302 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=public/login.html">
-  <title>TroPro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tìm phòng trống - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/chung.css">
+  <link rel="stylesheet" href="css/cong-khai/index.css">
 </head>
-<body>
-  <p>Đang chuyển đến <a href="public/login.html">trang đăng nhập</a>...</p>
+<!-- UC-04 Xem, tìm kiếm phòng trống (không cần đăng nhập). Chỉ hiển thị PhongTro.TrangThai = 'Trống' -->
+<body data-area="public" data-menu="tim-phong" data-title="Tìm phòng trống" data-root="">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, menu chính (mục đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <!--logo + tên website, bấm về trang chủ-->
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item active" href="index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+      <a class="menu-item" href="#lien-he"><i class="ic ic-telephone"></i>Liên hệ</a>
+    </div>
+    <!--khu tài khoản bên phải-->
+    <div class="hosokhach">
+      <!--[JS] khung-khach.js: hai nút này hiện khi CHƯA đăng nhập, bị ẩn (.an) khi đã đăng nhập-->
+      <a class="btn-dangnhap" href="html/cong-khai/dang-nhap.html">Đăng nhập</a>
+      <a class="btn-dangky" href="html/cong-khai/dang-ky.html">Đăng ký</a>
+      <!--[JS] khung-khach.js: 4 phần dưới đây mặc định ẩn (.an), hiện khi ĐÃ đăng nhập-->
+      <span class="avatar-khach an">?</span>
+      <span class="ten-khach an">Khách</span>
+      <a class="btn-hoso an" href="html/khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--banner đầu trang: tiêu đề, ô tìm phòng, số liệu nhanh-->
+  <div class="duoitieudetrang">
+    <div class="khu-tim-phong">
+      <!--tiêu đề và lời giới thiệu-->
+      <div class="tieu-de-trang-chu">
+        <h1>Tìm phòng trọ còn trống,<br>xem giá và gửi yêu cầu thuê ngay.</h1>
+        <p>Không cần gọi điện hỏi từng nơi – danh sách cập nhật theo tình trạng phòng thực tế.</p>
+      </div>
+      <!--ô tìm phòng: từ khóa + dãy trọ + loại phòng.  [JS] index.js (script cuối trang): đọc giá trị khi bấm Tìm; .chon-day và .chon-loai được JS đổ danh sách <option>-->
+      <form class="o-tim-phong">
+        <div class="o-tu-khoa">
+          <i class="ic ic-search"></i>
+          <!--[JS] .o-tu-khoa-nhap: gõ là lọc lại danh sách (sự kiện input)-->
+          <input class="form-control o-tu-khoa-nhap" name="TuKhoa" placeholder="Tên phòng, đường, phường…">
+        </div>
+        <!--[JS] .chon-day: JS đổ tên các dãy trọ vào đây-->
+        <select class="form-select chon-day" name="MaDayTro" aria-label="Dãy trọ"></select>
+        <!--[JS] .chon-loai: JS đổ các loại phòng vào đây-->
+        <select class="form-select chon-loai" name="MaLoaiPhong" aria-label="Loại phòng"></select>
+        <button class="btn btn-primary"><i class="ic ic-search me-1"></i>Tìm phòng</button>
+      </form>
+      <!--[JS] .thong-ke-nhanh: số phòng trống, số dãy trọ, khuyến mãi thuê dài hạn (do JS vẽ)-->
+      <div class="thong-ke-nhanh"></div>
+    </div>
+  </div>
+
+  <!--phần thân: cột trái là bộ lọc, cột phải là kết quả và liên hệ-->
+  <div class="khung-trang">
+    <div class="bo-cuc-hai-cot bo-cuc-loc">
+
+      <!--cột trái: bộ lọc (giá, diện tích, số người, tiện nghi)-->
+      <div class="cot-doc">
+        <!--ô bộ lọc. [JS] index.js: mọi ô trong form này được đọc lại mỗi khi người dùng thay đổi-->
+        <div class="o-khung">
+          <form class="bo-loc">
+            <!--lọc theo khoảng giá-->
+            <div class="muc-loc">
+              <div class="tieu-de-loc">Khoảng giá (đ/tháng)</div>
+              <div class="d-flex gap-2 align-items-center">
+                <input type="number" class="form-control form-control-sm" name="GiaTu" placeholder="Từ" step="any" min="0">
+                <span class="text-muted">–</span>
+                <input type="number" class="form-control form-control-sm" name="GiaDen" placeholder="Đến" step="any" min="0">
+              </div>
+              <!--[JS] .btn-gia: bấm để điền khoảng giá sẵn có (data-gia) – index.js-->
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <button type="button" class="btn btn-light btn-xs btn-gia" data-gia="0-2000000">Dưới 2 triệu</button>
+                <button type="button" class="btn btn-light btn-xs btn-gia" data-gia="2000000-3000000">2 – 3 triệu</button>
+                <button type="button" class="btn btn-light btn-xs btn-gia" data-gia="3000000-">Trên 3 triệu</button>
+              </div>
+            </div>
+            <!--lọc theo diện tích (chọn một)-->
+            <div class="muc-loc">
+              <div class="tieu-de-loc">Diện tích</div>
+              <div class="d-grid gap-1">
+                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="" checked><span class="form-check-label">Tất cả</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="0-20"><span class="form-check-label">Dưới 20 m²</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="20-30"><span class="form-check-label">20 – 30 m²</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="30-"><span class="form-check-label">Trên 30 m²</span></label>
+              </div>
+            </div>
+            <!--lọc theo số người ở-->
+            <div class="muc-loc">
+              <div class="tieu-de-loc">Số người ở</div>
+              <select class="form-select form-select-sm" name="SoNguoi" aria-label="Số người ở">
+                <option value="">Không yêu cầu</option><option value="2">Từ 2 người</option><option value="3">Từ 3 người</option><option value="4">Từ 4 người</option>
+              </select>
+            </div>
+            <!--[JS] .danh-sach-tien-nghi: index.js đổ danh sách ô chọn tiện nghi lấy từ DB.TIEN_NGHI-->
+            <div class="muc-loc">
+              <div class="tieu-de-loc">Tiện nghi</div>
+              <div class="d-grid gap-1 danh-sach-tien-nghi"></div>
+            </div>
+            <div class="muc-loc d-flex gap-2">
+              <button type="reset" class="btn btn-light flex-fill">Xóa lọc</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!--cột phải: kết quả tìm kiếm rồi khối liên hệ-->
+      <div class="cot-doc">
+        <!--khu kết quả: tiêu đề có số phòng, sắp xếp, lưới phòng-->
+        <div class="o-khung khu-ket-qua">
+          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+            <div>
+              <!--[JS] .tieu-de-ket-qua: index.js ghi "N phòng đang trống" (có "phù hợp" khi đang lọc)-->
+              <h2 class="h5 fw-bold mb-0 tieu-de-ket-qua">Phòng đang trống</h2>
+              <small class="text-muted">Phòng đã thuê hoặc đang sửa chữa không hiển thị ở đây.</small>
+            </div>
+            <!--[JS] .chon-sap-xep: đổi thứ tự hiển thị (giá tăng/giảm, diện tích)-->
+            <select class="form-select w-auto chon-sap-xep" aria-label="Sắp xếp">
+              <option value="gia-tang">Giá thuê tăng dần</option>
+              <option value="gia-giam">Giá thuê giảm dần</option>
+              <option value="dien-tich">Diện tích lớn nhất</option>
+            </select>
+          </div>
+          <!--[JS] .luoi-phong: index.js vẽ các thẻ phòng (.the-phong) vào đây-->
+          <div class="row g-3 luoi-phong"></div>
+          <!--[JS] .khong-co-ket-qua: index.js bỏ .an khi không có phòng nào khớp bộ lọc-->
+          <div class="khong-co-ket-qua an">
+            <div class="empty"><i class="ic ic-house-x"></i><div class="fw-semibold text-body">Không có phòng phù hợp</div><div>Thử nới khoảng giá hoặc bỏ bớt tiện nghi.</div>
+              <!--[JS] .btn-xoa-loc-tat-ca: xóa toàn bộ bộ lọc và ô tìm-->
+              <button class="btn btn-light btn-sm mt-3 btn-xoa-loc-tat-ca">Xóa toàn bộ bộ lọc</button></div>
+          </div>
+        </div>
+
+        <!--khối liên hệ chủ trọ (neo #lien-he của menu)-->
+        <div class="o-khung khu-lien-he" id="lien-he">
+          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+            <div>
+              <div class="fw-bold">Cần tư vấn thêm?</div>
+              <!--[JS] .ten-chu-tro: index.js điền họ tên chủ trọ-->
+              <div class="text-muted fs-sm">Gọi chủ trọ <span class="ten-chu-tro"></span> hoặc đăng ký tài khoản để gửi yêu cầu thuê và hẹn giờ xem phòng.</div>
+            </div>
+            <div class="d-flex gap-2">
+              <!--[JS] .nut-goi-chu-tro: index.js đặt số điện thoại chủ trọ vào href và nhãn-->
+              <a class="btn btn-light nut-goi-chu-tro" href="#"><i class="ic ic-telephone me-1"></i><span></span></a>
+              <!--[JS] .nut-dang-ky-khach: index.js xóa nút này khi đã đăng nhập-->
+              <a class="btn btn-primary nut-dang-ky-khach" href="html/cong-khai/dang-ky.html">Đăng ký tài khoản</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!--chân trang: thông tin chủ trọ và dãy trọ (JS điền)-->
+  <div class="chan-trang">
+    <!--[JS] .thong-tin-chu-tro: khung-khach.js điền liên hệ chủ trọ và các dãy trọ-->
+    <div class="thong-tin-chu-tro"></div>
+    <!--[JS] data-reset: khoi-dong.js khôi phục dữ liệu mẫu khi bấm-->
+    <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
+  </div>
+</div>
+
+<script src="js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="js/db/core.js"></script>
+<script src="js/db/truy-van.js"></script>
+<script src="js/db/tai-khoan.js"></script>
+<script src="js/db/yeu-cau-thue.js"></script>
+<script src="js/db/nha-tro.js"></script>
+<script src="js/db/khach-thue.js"></script>
+<script src="js/db/danh-muc.js"></script>
+<script src="js/db/hoa-don.js"></script>
+<script src="js/db/hop-dong.js"></script>
+<script src="js/db/su-co.js"></script>
+<script src="js/db/du-lieu-mau.js"></script>
+<script src="js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="js/ui/dinh-dang.js"></script>
+<script src="js/ui/thanh-phan.js"></script>
+<script src="js/ui/anh-qr.js"></script>
+<script src="js/ui/trang.js"></script>
+<script src="js/ui/khung-quan-tri.js"></script>
+<script src="js/ui/khung-khach.js"></script>
+<script src="js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang: chỉ đọc dữ liệu (DB.*) rồi vẽ lại theo class ở trên
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  const frmLoc = $('.bo-loc'), frmTim = $('.o-tim-phong');
+  const ICON = { 'Điều hòa': 'snow', 'Nóng lạnh': 'droplet-half', 'WC riêng': 'badge-wc', 'Gác xép': 'ladder', 'Ban công': 'brightness-alt-high', 'Máy giặt': 'water', 'Tủ lạnh': 'box', 'Giường tủ': 'lamp' };
+
+  $('.chon-day').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => d.TenDayTro, null, 'Tất cả dãy trọ');
+  $('.chon-loai').innerHTML = UI.options(DB.all('LoaiPhong'), l => l.MaLoaiPhong, l => l.TenLoaiPhong, null, 'Tất cả loại phòng');
+  $('.danh-sach-tien-nghi').innerHTML = DB.TIEN_NGHI.map(t => `<label class="form-check"><input class="form-check-input" type="checkbox" name="TienNghi" value="${e(t)}"><span class="form-check-label">${e(t === 'Giường tủ' ? 'Giường, tủ' : t)}</span></label>`).join('');
+
+  const chu = DB.find('TaiKhoan', t => t.MaVaiTro === DB.ROLE.CHU_TRO);
+  if (chu) { $('.ten-chu-tro').textContent = chu.HoTen; $('.nut-goi-chu-tro').href = 'tel:' + chu.SoDienThoai; $('.nut-goi-chu-tro span').textContent = UI.fmtPhone(chu.SoDienThoai); }
+  if (UI.me) document.querySelectorAll('.nut-dang-ky-khach').forEach(a => a.remove());
+
+  // Nhận điều kiện tìm từ địa chỉ trang (?TuKhoa=…&MaDayTro=…)
+  const q = new URLSearchParams(location.search);
+  ['TuKhoa', 'MaDayTro', 'MaLoaiPhong'].forEach(k => { if (q.get(k)) frmTim.elements[k].value = q.get(k); });
+
+  const khongDau = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  const range = s => { const [a, b] = String(s || '').split('-'); return [a === '' || a == null ? -Infinity : +a, b === '' || b == null ? Infinity : +b]; };
+
+  function render() {
+    const tim = UI.formData(frmTim), loc = UI.formData(frmLoc);
+    const tu = khongDau(tim.TuKhoa);
+    const giaTu = loc.GiaTu === '' ? -Infinity : +loc.GiaTu, giaDen = loc.GiaDen === '' ? Infinity : +loc.GiaDen;
+    const [dtTu, dtDen] = range(loc.DienTich);
+    const can = loc.TienNghi || [];
+    let list = DB.where('PhongTro', p => p.TrangThai === 'Trống').filter(p => {
+      const d = DB.get('DayTro', p.MaDayTro);
+      if (tim.MaDayTro && p.MaDayTro !== +tim.MaDayTro) return false;
+      if (tim.MaLoaiPhong && p.MaLoaiPhong !== +tim.MaLoaiPhong) return false;
+      if (tu && !khongDau([p.TenPhong, d.TenDayTro, d.SoNha, d.Duong, d.PhuongXa, p.TienNghi, p.MoTa].join(' ')).includes(tu)) return false;
+      if (p.GiaThue < giaTu || p.GiaThue > giaDen) return false;
+      if (p.DienTich < dtTu || (dtDen !== Infinity && p.DienTich >= dtDen)) return false;
+      if (loc.SoNguoi && p.SoNguoiToiDa < +loc.SoNguoi) return false;
+      const tn = DB.tienNghi(p);
+      return can.every(x => tn.includes(x));
+    });
+    const sx = $('.chon-sap-xep').value;
+    list.sort((a, b) => sx === 'gia-giam' ? b.GiaThue - a.GiaThue : sx === 'dien-tich' ? b.DienTich - a.DienTich : a.GiaThue - b.GiaThue);
+
+    $('.tieu-de-ket-qua').textContent = `${list.length} phòng đang trống` + (list.length !== DB.where('PhongTro', p => p.TrangThai === 'Trống').length ? ' phù hợp' : '');
+    $('.khong-co-ket-qua').classList.toggle('an', list.length > 0);
+    $('.luoi-phong').innerHTML = list.map(p => {
+      const d = DB.get('DayTro', p.MaDayTro), loai = DB.get('LoaiPhong', p.MaLoaiPhong);
+      const anh = DB.find('AnhPhong', a => a.MaPhong === p.MaPhong);
+      const ychd = DB.where('YeuCauThue', y => y.MaPhong === p.MaPhong && y.TrangThai === 'Chờ duyệt').length;
+      return `<div class="col-sm-6 col-xl-4">
+        <a class="the-phong" href="html/cong-khai/phong-chi-tiet.html?id=${p.MaPhong}">
+          ${UI.ph(anh && anh.DuongDan, p.MaPhong).replace('</div>', `<span class="nhan-loai-phong">${e(loai.TenLoaiPhong)}</span></div>`)}
+          <div class="than-the-phong">
+            <div class="ten-phong">Phòng ${e(p.TenPhong)}</div>
+            <div class="dia-chi-phong"><i class="ic ic-geo-alt me-1"></i>${e(DB.tenDay(d.MaDayTro))} · ${e(d.SoNha + ' ' + d.Duong + ', ' + d.PhuongXa.replace('Phường', 'P.'))}</div>
+            <div class="thong-tin-phong"><span><i class="ic ic-arrows-angle-expand me-1"></i>${p.DienTich} m²</span><span><i class="ic ic-people me-1"></i>Tối đa ${p.SoNguoiToiDa}</span>${p.Tang != null ? `<span><i class="ic ic-layers me-1"></i>Tầng ${p.Tang}</span>` : ''}</div>
+            <div class="thong-tin-phong">${DB.tienNghi(p).slice(0, 3).map(t => `<span class="tag">${e(t)}</span>`).join('')}</div>
+            <div class="d-flex justify-content-between align-items-end">
+              <div class="gia-phong">${UI.num(p.GiaThue)} đ <small>/tháng</small></div>
+              ${ychd ? `<small class="text-muted"><i class="ic ic-fire text-danger"></i> ${ychd} người hỏi</small>` : ''}
+            </div>
+          </div>
+        </a>
+      </div>`;
+    }).join('');
+
+    frmLoc.querySelectorAll('.btn-gia').forEach(b => b.classList.toggle('btn-soft', b.dataset.gia === `${loc.GiaTu === '' ? 0 : loc.GiaTu}-${loc.GiaDen}`));
+  }
+
+  function heroFacts() {
+    const trong = DB.where('PhongTro', p => p.TrangThai === 'Trống').length;
+    const km = DB.kmHopLe(999)[0];
+    $('.thong-ke-nhanh').innerHTML = `<span><b>${trong}</b> phòng đang trống</span><span><b>${DB.all('DayTro').length}</b> dãy trọ tại Hưng Yên</span>` +
+      (km ? `<span><i class="ic ic-percent me-1"></i>Thuê từ ${km.ThoiHanToiThieu} tháng giảm <b>${km.PhanTramGiam}%</b> tiền phòng</span>` : '');
+  }
+
+  frmTim.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const d = UI.formData(frmTim);
+    const p = new URLSearchParams(); Object.entries(d).forEach(([k, v]) => { if (v) p.set(k, v); });
+    history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+    render();
+    $('.khu-ket-qua').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('.chon-day').addEventListener('change', render);
+  $('.chon-loai').addEventListener('change', render);
+  $('.o-tu-khoa-nhap').addEventListener('input', render);
+  frmLoc.addEventListener('input', render);
+  frmLoc.addEventListener('change', render);
+  frmLoc.addEventListener('reset', () => setTimeout(render));
+  frmLoc.querySelectorAll('.btn-gia').forEach(b => b.addEventListener('click', () => {
+    const [a, c] = b.dataset.gia.split('-');
+    frmLoc.elements.GiaTu.value = a === '0' ? '' : a; frmLoc.elements.GiaDen.value = c;
+    render();
+  }));
+  $('.chon-sap-xep').addEventListener('change', render);
+  $('.btn-xoa-loc-tat-ca').addEventListener('click', () => { frmLoc.reset(); frmTim.reset(); history.replaceState(null, '', location.pathname); render(); });
+
+  heroFacts(); render();
+  UI.onChange(() => { heroFacts(); render(); });
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+/* =========================================================
+   css/cong-khai/dang-nhap.css – riêng cho html/cong-khai/dang-nhap.html
+   Khung hai cột (.khung-gioi-thieu, .khung-form, .hop-form) nằm trong css/chung.css.
+   Lớp của trang: .bo-cuc-dang-nhap, .khoi-demo
+   Lớp JS: .thong-bao-da-dang-nhap, .thong-bao-loi (bật/tắt d-none), .form-dang-nhap (UI.form),
+           .o-mat-khau + .nut-hien-mat-khau (đổi ẩn/hiện mật khẩu), .danh-sach-demo (vẽ nút đăng nhập nhanh)
+   ========================================================= */
+.bo-cuc-dang-nhap { min-height: calc(100vh - var(--topbar-h) - 3rem); }
+.bo-cuc-dang-nhap .khung-form { min-height: 100%; }
+.khoi-demo { background: var(--surface-2); }

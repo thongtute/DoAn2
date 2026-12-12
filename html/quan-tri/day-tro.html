@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dãy trọ - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/quan-tri/day-tro.css">
+</head>
+<!-- UC-07 Quản lý dãy trọ (bảng DayTro). Số phòng theo trạng thái được tính từ PhongTro.
+     Không xóa được dãy còn phòng (khóa ngoại PhongTro → DayTro). -->
+<body data-area="admin" data-menu="day-tro" data-title="Dãy trọ" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, các nhóm menu (nhóm đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
+      <a class="menu-item active" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+    </div>
+    <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
+    <div class="hosokhach">
+      <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
+      <div class="dropdown">
+        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
+        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
+          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+          <div class="danh-sach-thong-bao"></div>
+        </div>
+      </div>
+      <!--[JS] khung-quan-tri.js: điền chữ viết tắt và tên người đăng nhập-->
+      <span class="avatar-khach">?</span>
+      <span class="ten-khach">Đang tải…</span>
+      <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
+      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
+      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: menu trái 270px + nội dung-->
+  <div class="khung-trang">
+    <div class="bo-cuc-sidebar">
+
+      <!--menu trái: các trang trong nhóm Nhà trọ-->
+      <div class="menu-trai">
+        <div class="nhom-menu">Nhà trọ</div>
+        <a class="menu-item active" href="day-tro.html"><i class="ic ic-buildings"></i>Dãy trọ</a>
+        <a class="menu-item" href="loai-phong.html"><i class="ic ic-collection"></i>Loại phòng</a>
+        <a class="menu-item" href="phong.html"><i class="ic ic-door-open"></i>Phòng trọ</a>
+        <a class="menu-item" href="dich-vu.html"><i class="ic ic-plug"></i>Dịch vụ &amp; đơn giá</a>
+        <div class="chan-menu-trai">
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+        </div>
+      </div>
+
+      <!--cột nội dung: các khu vực xếp dọc-->
+      <div class="cot-doc">
+
+        <!--tiêu đề trang, ô tìm và nút thêm. [JS] .tom-tat-day-tro: số dãy và số phòng-->
+        <div class="o-khung khu-tieu-de">
+          <div class="page-head">
+            <div>
+              <h2>Dãy trọ</h2>
+              <p class="tom-tat-day-tro"></p>
+            </div>
+            <div class="actions">
+              <!--[JS] .o-tim-day-tro: gõ là lọc theo mã, tên, địa chỉ-->
+              <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-day-tro" placeholder="Tìm theo mã, tên, địa chỉ…"></div>
+              <!--[JS] .nut-them-day-tro: mở hộp thoại thêm dãy (.md-day-tro)-->
+              <button class="btn btn-primary nut-them-day-tro"><i class="ic ic-plus-lg me-1"></i>Thêm dãy trọ</button>
+            </div>
+          </div>
+        </div>
+
+        <!--[JS] .danh-sach-day-tro: script vẽ mỗi dãy thành một thẻ: ảnh, số phòng theo trạng thái, nút Sửa / Xem phòng / Xóa-->
+        <div class="o-khung khu-danh-sach">
+          <div class="row g-3 danh-sach-day-tro"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Hộp thoại thêm / sửa dãy trọ. Mã dãy do CSDL tự sinh nên không có ô nhập mã.
+      [JS] .form-day-tro: UI.form() lưu; .anh-hien-tai: ảnh đang có, nút .nut-xoa-anh bỏ ảnh-->
+  <div class="modal fade md-day-tro" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content form-day-tro" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Thêm dãy trọ</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="ten-day-tro">Tên dãy trọ <span class="req">*</span></label>
+              <input class="form-control" id="ten-day-tro" name="TenDayTro" maxlength="100" placeholder="VD: Nhà trọ An Cư D" required>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="so-nha">Số nhà <span class="req">*</span></label>
+              <input class="form-control" id="so-nha" name="SoNha" maxlength="50" required>
+            </div>
+            <div class="col-sm-8">
+              <label class="form-label" for="duong">Đường <span class="req">*</span></label>
+              <input class="form-control" id="duong" name="Duong" maxlength="100" required>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="phuong-xa">Phường/Xã <span class="req">*</span></label>
+              <input class="form-control" id="phuong-xa" name="PhuongXa" maxlength="100" required>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="quan-huyen">Quận/Huyện</label>
+              <input class="form-control" id="quan-huyen" name="QuanHuyen" maxlength="100">
+              <div class="form-text">Bỏ trống nếu địa phương không còn cấp huyện.</div>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="tinh-thanh">Tỉnh/Thành phố <span class="req">*</span></label>
+              <input class="form-control" id="tinh-thanh" name="TinhThanhPho" maxlength="100" value="Hưng Yên" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="mo-ta-day">Mô tả</label>
+              <textarea class="form-control" id="mo-ta-day" name="MoTa" rows="2" maxlength="500" placeholder="Giờ giấc, khóa cổng, chỗ để xe…"></textarea>
+            </div>
+            <div class="col-12">
+              <span class="form-label d-block">Ảnh đại diện</span>
+              <div class="d-flex gap-2 align-items-stretch">
+                <div class="thumbs anh-hien-tai"></div>
+                <label class="dropzone flex-grow-1"><i class="ic ic-image"></i>Chọn ảnh mặt tiền dãy trọ<input type="file" name="AnhDaiDien" accept="image/*" class="d-none"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu dãy trọ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang dãy trọ: vẽ lại danh sách; mở hộp thoại .md-day-tro để thêm / sửa
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  const f = $('.form-day-tro');
+  let suaId = null, xoaAnh = false;
+
+  function render() {
+    const q = $('.o-tim-day-tro').value.trim().toLowerCase();
+    const all = DB.all('DayTro');
+    $('.tom-tat-day-tro').textContent = `${all.length} dãy · ${DB.all('PhongTro').length} phòng. Tổng số phòng được hệ thống tự đếm từ danh sách phòng.`;
+    const list = all.filter(d => !q || [DB.ma.dt(d.MaDayTro), d.TenDayTro, DB.diaChi(d)].join(' ').toLowerCase().includes(q));
+    $('.danh-sach-day-tro').innerHTML = list.map(d => {
+      const ps = DB.where('PhongTro', p => p.MaDayTro === d.MaDayTro);
+      const n = s => ps.filter(p => p.TrangThai === s).length;
+      const tang = new Set(ps.map(p => p.Tang)).size;
+      const thue = n('Đã thuê');
+      return `<div class="col-md-6 col-xl-4"><div class="card h-100 overflow-hidden">
+        ${UI.ph(d.AnhDaiDien, d.MaDayTro * 5, '', 'buildings', 'anh-day-tro')}
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <div><div class="fw-bold fs-5">${e(d.TenDayTro)}</div><div class="fs-xs text-muted">Mã ${DB.ma.dt(d.MaDayTro)}</div></div>
+            <div class="dropdown">
+              <button class="btn-icon" data-toggle="dropdown" aria-label="Thao tác"><i class="ic ic-three-dots"></i></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#" data-sua="${d.MaDayTro}"><i class="ic ic-pencil me-2"></i>Sửa</a></li>
+                <li><a class="dropdown-item" href="phong.html?day=${d.MaDayTro}"><i class="ic ic-door-open me-2"></i>Xem phòng</a></li>
+                <li><hr class="dropdown-divider"></li>
+                ${(() => { const k = DB.xoaDayTroDuKien(d.MaDayTro); return k.coHopDong.length
+                  ? `<li><span class="dropdown-item disabled" title="Phòng có hợp đồng: ${e(k.coHopDong.join(', '))}"><i class="ic ic-trash me-2"></i>Xóa (${k.coHopDong.length} phòng đã có hợp đồng)</span></li>`
+                  : `<li><a class="dropdown-item text-danger" href="#" data-xoa="${d.MaDayTro}"><i class="ic ic-trash me-2"></i>Xóa dãy${ps.length ? ` và ${ps.length} phòng` : ''}</a></li>`; })()}
+              </ul>
+            </div>
+          </div>
+          <div class="fs-sm text-muted mb-2"><i class="ic ic-geo-alt me-1"></i>${e(DB.diaChi(d))}</div>
+          ${d.MoTa ? `<div class="fs-xs text-muted mb-3">${e(d.MoTa)}</div>` : ''}
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            ${thue ? `<span class="st st-blue">${thue} đã thuê</span>` : ''}${n('Trống') ? `<span class="st st-green">${n('Trống')} trống</span>` : ''}${n('Đang sửa chữa') ? `<span class="st st-amber">${n('Đang sửa chữa')} sửa chữa</span>` : ''}
+            ${!ps.length ? '<span class="st st-gray">Chưa có phòng</span>' : ''}
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fs-sm"><b>${ps.length}</b> phòng${ps.length ? ` · ${tang} tầng · lấp đầy ${Math.round(thue / ps.length * 100)}%` : ''}</span>
+            <a class="btn btn-sm btn-soft" href="phong.html?day=${d.MaDayTro}">Xem phòng <i class="ic ic-arrow-right"></i></a>
+          </div>
+        </div>
+      </div></div>`;
+    }).join('') || '<div class="col-12"><div class="card"><div class="empty"><i class="ic ic-buildings"></i><div>Không tìm thấy dãy trọ phù hợp.</div></div></div></div>';
+  }
+
+  function moForm(id) {
+    suaId = id || null; xoaAnh = false;
+    UI.resetForm(f);
+    const d = id ? DB.get('DayTro', id) : null;
+    f.querySelector('.modal-title').textContent = d ? 'Sửa ' + d.TenDayTro : 'Thêm dãy trọ';
+    if (d) UI.fill(f, d);
+    $('.anh-hien-tai').innerHTML = d && d.AnhDaiDien ? `<div class="position-relative">${UI.ph(d.AnhDaiDien, 1, '', 'image', 'anh-day-tro-nho')}<button type="button" class="btn btn-xs btn-light position-absolute top-0 end-0 nut-xoa-anh" title="Bỏ ảnh"><i class="ic ic-x"></i></button></div>` : '';
+    UI.modal('.md-day-tro').show();
+  }
+  $('.anh-hien-tai').addEventListener('click', ev => { if (ev.target.closest('.nut-xoa-anh')) { xoaAnh = true; $('.anh-hien-tai').innerHTML = ''; } });
+
+  UI.form(f, async d => {
+    const file = d.AnhDaiDien && d.AnhDaiDien[0];
+    const anh = file ? await UI.readImage(file, 1000) : (xoaAnh ? null : undefined);
+    const row = DB.luuDayTro(Object.assign({}, d, { AnhDaiDien: anh }), suaId);
+    return (suaId ? 'Đã cập nhật ' : 'Đã thêm ') + row.TenDayTro;
+  });
+  $('.nut-them-day-tro').addEventListener('click', () => moForm());
+  $('.danh-sach-day-tro').addEventListener('click', ev => {
+    const s = ev.target.closest('[data-sua]');
+    if (s) { ev.preventDefault(); moForm(+s.dataset.sua); return; }
+    const x = ev.target.closest('[data-xoa]');
+    if (x) {
+      ev.preventDefault();
+      const d = DB.get('DayTro', x.dataset.xoa), k = DB.xoaDayTroDuKien(d.MaDayTro);
+      const kem = [k.phong && `${k.phong} phòng (cùng ảnh phòng)`, k.yeuCau && `${k.yeuCau} yêu cầu thuê`, k.suCo && `${k.suCo} sự cố`].filter(Boolean);
+      if (confirm(`Xóa ${d.TenDayTro}?${kem.length ? '\n\nSẽ xóa luôn: ' + kem.join(', ') + '.' : ''}\nThao tác này không hoàn tác được.`))
+        UI.run(() => DB.xoaDayTro(d.MaDayTro), 'Đã xóa ' + d.TenDayTro + (k.phong ? ` và ${k.phong} phòng` : ''));
+    }
+  });
+  $('.o-tim-day-tro').addEventListener('input', render);
+  render();
+  UI.onChange(render);
+});
+</script>
+</body>
+</html>

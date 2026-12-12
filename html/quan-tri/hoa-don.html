@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hóa đơn - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/quan-tri/hoa-don.css">
+</head>
+<!-- UC-15 Lập hóa đơn và thu tiền: tra cứu theo phòng, kỳ, dãy, trạng thái.
+     Hóa đơn đã có giao dịch được xác nhận thì không sửa / xóa. -->
+<body data-area="admin" data-menu="hoa-don" data-title="Hóa đơn" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, các nhóm menu (nhóm đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
+      <a class="menu-item active" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+    </div>
+    <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
+    <div class="hosokhach">
+      <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
+      <div class="dropdown">
+        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
+        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
+          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+          <div class="danh-sach-thong-bao"></div>
+        </div>
+      </div>
+      <!--[JS] khung-quan-tri.js: điền chữ viết tắt và tên người đăng nhập-->
+      <span class="avatar-khach">?</span>
+      <span class="ten-khach">Đang tải…</span>
+      <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
+      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
+      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: menu trái 270px + nội dung-->
+  <div class="khung-trang">
+    <div class="bo-cuc-sidebar">
+
+      <!--menu trái: các trang trong nhóm Hằng tháng-->
+      <div class="menu-trai">
+        <div class="nhom-menu">Hằng tháng</div>
+        <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-speedometer2"></i>Chỉ số điện nước</a>
+        <a class="menu-item active" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn</a>
+        <a class="menu-item" href="xac-nhan-thanh-toan.html"><i class="ic ic-patch-check"></i>Xác nhận CK<span class="so-dem badge rounded-pill text-bg-warning d-none" data-dem="xac-nhan"></span></a>
+        <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố<span class="so-dem badge rounded-pill text-bg-primary d-none" data-dem="su-co"></span></a>
+        <div class="chan-menu-trai">
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+        </div>
+      </div>
+
+      <!--cột nội dung: các khu vực xếp dọc-->
+      <div class="cot-doc">
+
+        <!--tiêu đề trang và nút lập hóa đơn. [JS] .nut-lap-hd: đặt đường dẫn theo kỳ và dãy đang lọc-->
+        <div class="o-khung khu-tieu-de">
+          <div class="page-head">
+            <div>
+              <h2>Hóa đơn</h2>
+              <p>Mỗi phòng một hóa đơn mỗi kỳ, chỉ lập được khi kỳ đó đã ghi chỉ số điện nước.</p>
+            </div>
+            <div class="actions"><a class="btn btn-primary nut-lap-hd" href="hoa-don-lap.html"><i class="ic ic-receipt me-1"></i>Lập hóa đơn</a></div>
+          </div>
+        </div>
+
+        <!--bốn thẻ số liệu. [JS] .luoi-so-lieu-hd: script vẽ tổng phải thu, đã thu, còn thu, số quá hạn-->
+        <div class="khu-so-lieu-hd">
+          <div class="row g-3 mb-3 luoi-so-lieu-hd"></div>
+        </div>
+
+        <!--khu bảng: tab trạng thái, ô tìm, chọn kỳ và dãy, bảng, phân trang-->
+        <div class="o-khung khu-danh-sach-hd">
+          <div class="card table-card">
+            <!--[JS] .thanh-tab-hd: tab trạng thái, kèm số đếm-->
+            <ul class="nav tabs-line thanh-tab-hd"></ul>
+            <div class="card-body py-2 border-bottom">
+              <div class="filter-bar">
+                <!--[JS] .o-tim-hd: gõ là lọc theo mã HĐN, phòng, người đại diện-->
+                <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-hd" placeholder="Mã hóa đơn, phòng, người đại diện…"></div>
+                <div class="input-group nhom-nhap-ngan"><span class="input-group-text">Kỳ</span><input type="month" class="form-control chon-ky-hd"><button class="btn btn-light border nut-moi-ky-hd" type="button" title="Xem mọi kỳ">Mọi kỳ</button></div>
+                <select class="form-select chon-day-hd" aria-label="Dãy trọ"></select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr><th>Mã</th><th>Phòng</th><th>Kỳ</th><th class="text-end">Tổng tiền</th><th class="text-end">Đã trả</th><th class="text-end">Còn lại</th><th>Hạn TT</th><th>Trạng thái</th><th class="actions-col"></th></tr>
+                </thead>
+                <!--[JS] .than-bang-hd: mỗi hóa đơn một dòng; nút Thu tiền (data-thu), Xóa / Lập lại (data-xoa, data-laplai)-->
+                <tbody class="than-bang-hd"></tbody>
+              </table>
+            </div>
+            <!--[JS] .phan-trang-hd: UI.pager vẽ số trang-->
+            <div class="pager phan-trang-hd"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Hộp thoại ghi nhận thanh toán tiền mặt (tạo ThanhToan: HinhThuc "Tiền mặt", TrangThai "Đã xác nhận").
+      [JS] .form-tien-mat: UI.form() lưu; .tm-*: tên, phòng, số còn phải trả, cảnh báo nếu đang chờ xác nhận-->
+  <div class="modal fade md-tien-mat" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content form-tien-mat" novalidate>
+        <div class="modal-header"><h5 class="modal-title tm-tieu-de">Thu tiền mặt</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-warning fs-sm py-2 d-none tm-canh-bao-cho"></div>
+          <div class="p-3 rounded-3 bg-light d-flex justify-content-between mb-3"><span class="tm-nguoi"></span><b class="text-danger tm-con-lai"></b></div>
+          <div class="row g-3">
+            <div class="col-sm-7"><label class="form-label">Số tiền thực nhận <span class="req">*</span></label><div class="input-group"><input type="number" class="form-control" name="SoTien" min="1000" step="any" required><span class="input-group-text">đ</span></div><div class="form-text">Có thể thu một phần, phần còn lại thu sau.</div></div>
+            <div class="col-sm-5"><label class="form-label">Ngày thu</label><input type="date" class="form-control" name="NgayThanhToan"></div>
+            <div class="col-12"><label class="form-label">Ghi chú</label><input class="form-control" name="GhiChu" maxlength="255" placeholder="VD: khách trả tại phòng quản lý"></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Ghi nhận</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang hóa đơn: vẽ lại số liệu và bảng; hộp thoại .md-tien-mat để thu tiền mặt
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  let tab = UI.param('tab') || 'all', page = 1, thuId = null;
+  const [tP, nP] = DB.kyTruoc(...DB.kyHienTai());
+  $('.chon-ky-hd').value = UI.param('ky') ?? (UI.param('tab') ? '' : `${nP}-${DB.pad(tP)}`);
+  $('.chon-day-hd').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => DB.tenDay(d.MaDayTro), null, 'Tất cả dãy');
+  if (UI.param('q')) $('.o-tim-hd').value = UI.param('q');
+  const stat = (icon, tone, val, lbl) => `<div class="col-6 col-xl-3"><div class="o-khung"><div class="stat"><div class="stat-icon ${tone}"><i class="ic ic-${icon}"></i></div><div><div class="stat-value fs-5">${val}</div><div class="stat-label">${lbl}</div></div></div></div></div>`;
+
+  function render() {
+    const q = $('.o-tim-hd').value.trim().toLowerCase(), day = $('.chon-day-hd').value;
+    const [n, t] = $('.chon-ky-hd').value ? $('.chon-ky-hd').value.split('-').map(Number) : [0, 0];
+    $('.nut-lap-hd').href = 'hoa-don-lap.html' + ($('.chon-ky-hd').value ? `?ky=${$('.chon-ky-hd').value}${day ? '&day=' + day : ''}` : '');
+    const base = DB.all('HoaDon').filter(h => {
+      const hd = DB.get('HopDong', h.MaHopDong), p = DB.get('PhongTro', hd.MaPhong);
+      if (t && (h.Thang !== t || h.Nam !== n)) return false;
+      if (day && p.MaDayTro !== +day) return false;
+      return !q || [DB.ma.hdn(h.MaHoaDon), 'hdn' + h.MaHoaDon, p.TenPhong, DB.get('KhachThue', hd.MaDaiDien).HoTen].join(' ').toLowerCase().includes(q);
+    });
+    const tt = h => DB.hdnTrangThai(h);
+    const tong = base.reduce((s, h) => s + h.TongTien, 0), da = base.reduce((s, h) => s + Math.min(h.TongTien, DB.hdnDaTra(h.MaHoaDon)), 0);
+    const con = base.filter(h => DB.hdnConLai(h) > 0);
+    $('.luoi-so-lieu-hd').innerHTML = stat('receipt', 'gray', UI.num(tong), 'Phải thu ' + (t ? 'kỳ ' + UI.ky(t, n) : 'mọi kỳ')) + stat('cash-coin', 'green', UI.num(da), 'Đã thu (đã xác nhận)') +
+      stat('hourglass-split', 'amber', UI.num(tong - da), `Còn phải thu · ${con.length} hóa đơn`) + stat('exclamation-circle', 'red', base.filter(h => tt(h) === 'Quá hạn').length, 'Hóa đơn quá hạn');
+    const dem = s => base.filter(h => tt(h) === s).length;
+    UI.tabs($('.thanh-tab-hd'), [['all', 'Tất cả', base.length], ['Chưa thanh toán', 'Chưa thanh toán', dem('Chưa thanh toán')], ['Thanh toán một phần', 'Thanh toán một phần', dem('Thanh toán một phần')], ['Quá hạn', 'Quá hạn', dem('Quá hạn')], ['Đã thanh toán', 'Đã thanh toán', dem('Đã thanh toán')]], tab, k => { tab = k; page = 1; render(); });
+    const list = base.filter(h => tab === 'all' || tt(h) === tab)
+      .sort((a, b) => (tt(a) === 'Quá hạn' ? 0 : 1) - (tt(b) === 'Quá hạn' ? 0 : 1) || DB.kySo(b.Thang, b.Nam) - DB.kySo(a.Thang, a.Nam) || DB.tenPhong(DB.get('HopDong', a.MaHopDong).MaPhong).localeCompare(DB.tenPhong(DB.get('HopDong', b.MaHopDong).MaPhong)));
+    const rows = UI.pager($('.phan-trang-hd'), list, page, 12, p => { page = p; render(); }, 'hóa đơn');
+    $('.than-bang-hd').innerHTML = rows.map(h => {
+      const hd = DB.get('HopDong', h.MaHopDong), s = tt(h), tra = DB.hdnDaTra(h.MaHoaDon), cl = DB.hdnConLai(h);
+      const tts = DB.thanhToanCua(h.MaHoaDon);
+      const ck = tts.filter(x => x.TrangThai === 'Chờ xác nhận').length, coXN = tts.some(x => x.TrangThai === 'Đã xác nhận');
+      const lanCuoi = tts.filter(x => x.TrangThai === 'Đã xác nhận').sort((a, b) => b.NgayThanhToan.localeCompare(a.NgayThanhToan))[0];
+      const quaHan = s === 'Quá hạn' ? DB.diffDays(DB.today(), h.HanThanhToan) : 0;
+      return `<tr class="${s === 'Quá hạn' ? 'row-urgent' : ''}">
+        <td><a class="cell-main" href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}">${DB.ma.hdn(h.MaHoaDon)}</a></td>
+        <td><div class="cell-main text-body">${e(DB.tenPhong(hd.MaPhong))}</div><div class="cell-sub">${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)}</div></td>
+        <td>${UI.ky(h.Thang, h.Nam)}</td>
+        <td class="text-end money">${UI.num(h.TongTien)}</td><td class="text-end money">${UI.num(tra)}</td><td class="text-end money ${cl ? 'fw-600 text-danger' : ''}">${UI.num(cl)}</td>
+        <td>${UI.date(h.HanThanhToan)}${quaHan ? `<div class="cell-sub text-danger">quá ${quaHan} ngày</div>` : ''}</td>
+        <td>${UI.st(s)}${ck ? `<div class="mt-1"><span class="tag"><i class="ic ic-hourglass-split"></i>${ck} CK chờ xác nhận</span></div>` : ''}</td>
+        <td class="actions-col">
+          ${ck ? `<a class="btn btn-sm btn-soft" href="xac-nhan-thanh-toan.html">Xác nhận CK</a>` : cl ? `<button class="btn btn-sm btn-soft" data-thu="${h.MaHoaDon}">Thu tiền</button>` : lanCuoi ? `<a class="btn btn-sm btn-light" href="../in/phieu-thu.html?id=${lanCuoi.MaThanhToan}" target="_blank" title="In phiếu thu"><i class="ic ic-printer"></i></a>` : ''}
+          <div class="btn-group">
+            <a class="btn btn-sm btn-light" href="hoa-don-chi-tiet.html?id=${h.MaHoaDon}" title="Xem"><i class="ic ic-eye"></i></a>
+            <button class="btn btn-sm btn-light dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-label="Thêm"></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="../in/hoa-don.html?id=${h.MaHoaDon}" target="_blank"><i class="ic ic-printer me-2"></i>In hóa đơn</a></li>
+              ${cl && ck ? `<li><a class="dropdown-item" href="#" data-thu="${h.MaHoaDon}"><i class="ic ic-cash-coin me-2"></i>Thu tiền mặt</a></li>` : ''}
+              ${coXN ? '<li><span class="dropdown-item disabled"><i class="ic ic-trash me-2"></i>Xóa (đã có giao dịch xác nhận)</span></li>'
+                : `<li><a class="dropdown-item" href="#" data-laplai="${h.MaHoaDon}"><i class="ic ic-arrow-repeat me-2"></i>Lập lại (lập nhầm)</a></li><li><a class="dropdown-item text-danger" href="#" data-xoa="${h.MaHoaDon}"><i class="ic ic-trash me-2"></i>Xóa</a></li>`}
+            </ul>
+          </div>
+        </td></tr>`;
+    }).join('') || UI.emptyRow(9, 'Không có hóa đơn phù hợp.');
+  }
+
+  function moThu(id) {
+    const h = DB.get('HoaDon', id), hd = DB.get('HopDong', h.MaHopDong);
+    thuId = h.MaHoaDon;
+    const f = $('.form-tien-mat');
+    UI.resetForm(f);
+    const con = DB.hdnConLai(h), cho = DB.hdnChoXN(h.MaHoaDon);
+    $('.tm-tieu-de').textContent = `Thu tiền mặt · ${DB.ma.hdn(h.MaHoaDon)}`;
+    $('.tm-nguoi').innerHTML = `${e(DB.tenPhong(hd.MaPhong))} · ${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)} · còn phải trả`;
+    $('.tm-con-lai').textContent = UI.money(con);
+    $('.tm-canh-bao-cho').classList.toggle('d-none', !cho);
+    $('.tm-canh-bao-cho').innerHTML = `<i class="ic ic-exclamation-triangle me-1"></i>Đang có giao dịch chuyển khoản ${UI.money(cho)} chờ xác nhận. Kiểm tra trước để tránh thu trùng.`;
+    f.elements.SoTien.value = con; f.elements.SoTien.max = con;
+    f.elements.NgayThanhToan.value = DB.today(); f.elements.NgayThanhToan.max = DB.today();
+    UI.modal('.md-tien-mat').show();
+  }
+  UI.form($('.form-tien-mat'), d => {
+    const tt = DB.thuTienMat(thuId, d, (UI.me.nv || {}).MaNhanVien);
+    if (confirm(`Đã ghi nhận ${UI.money(tt.SoTien)}. In phiếu thu cho khách?`)) window.open('../in/phieu-thu.html?id=' + tt.MaThanhToan, '_blank');
+    return 'Đã ghi nhận thanh toán tiền mặt';
+  });
+
+  $('.than-bang-hd').addEventListener('click', ev => {
+    const th = ev.target.closest('[data-thu]'); if (th) { ev.preventDefault(); moThu(+th.dataset.thu); return; }
+    const x = ev.target.closest('[data-xoa]');
+    if (x) { ev.preventDefault(); const h = DB.get('HoaDon', x.dataset.xoa); if (confirm(`Xóa hóa đơn ${DB.ma.hdn(h.MaHoaDon)}? Chỉ xóa được khi chưa có giao dịch xác nhận.`)) UI.run(() => DB.xoaHoaDon(h.MaHoaDon), 'Đã xóa hóa đơn ' + DB.ma.hdn(h.MaHoaDon)); return; }
+    const l = ev.target.closest('[data-laplai]');
+    if (l) {
+      ev.preventDefault();
+      const h = DB.get('HoaDon', l.dataset.laplai), hd = DB.get('HopDong', h.MaHopDong);
+      if (confirm(`Xóa ${DB.ma.hdn(h.MaHoaDon)} và mở trang lập hóa đơn kỳ ${UI.ky(h.Thang, h.Nam)} cho phòng ${DB.tenPhong(hd.MaPhong)}? (Nếu chỉ số sai, sửa ở trang Chỉ số điện nước trước.)`)
+        && UI.run(() => DB.xoaHoaDon(h.MaHoaDon))) location.href = `hoa-don-lap.html?ky=${h.Nam}-${DB.pad(h.Thang)}&day=${DB.get('PhongTro', hd.MaPhong).MaDayTro}&hd=${hd.MaHopDong}`;
+    }
+  });
+  $('.o-tim-hd').addEventListener('input', () => { page = 1; render(); });
+  $('.chon-ky-hd').addEventListener('change', () => { page = 1; render(); });
+  $('.nut-moi-ky-hd').addEventListener('click', () => { $('.chon-ky-hd').value = ''; page = 1; render(); });
+  $('.chon-day-hd').addEventListener('change', () => { page = 1; render(); });
+  render();
+  UI.onChange(render);
+});
+</script>
+</body>
+</html>

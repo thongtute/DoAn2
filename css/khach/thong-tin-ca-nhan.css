@@ -1,0 +1,10 @@
+/* =========================================================
+   css/khach/thong-tin-ca-nhan.css – riêng cho html/khach/thong-tin-ca-nhan.html
+   Khung (header, menu-trai, cot-doc, o-khung) và .form-section, .nhom-nut nằm trong css/chung.css.
+   Lớp của trang: .khu-tieu-de-trang, .khu-form-ca-nhan, .khu-tai-khoan, .khu-ho-so, .khu-bao-mat, .khu-tom-tat
+   Lớp JS: .form-ca-nhan (UI.form), .ma-khach-thue, .thong-bao-chua-ho-so (d-none), .ghi-chu-cccd,
+           .nut-hoan-tac, .thong-tin-tai-khoan, .md-doi-mat-khau (hộp thoại đổi mật khẩu dùng chung)
+   ========================================================= */
+.khu-form-ca-nhan { padding: 0; }
+.khu-form-ca-nhan .form-section:first-child { border-top: 0; }
+.khu-tom-tat { font-size: .875rem; }

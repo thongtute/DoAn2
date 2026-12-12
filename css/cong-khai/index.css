@@ -1,0 +1,72 @@
+/* =========================================================
+   css/cong-khai/index.css – riêng cho index.html (trang chủ, tìm phòng trống)
+   Khung (header, sidebar, o-khung, chan-trang) lấy từ css/chung.css.
+
+   Lớp của trang:
+     .duoitieudetrang > .khu-tim-phong   banner: .tieu-de-trang-chu, .o-tim-phong, .thong-ke-nhanh
+     .bo-cuc-loc                         bố cục 2 cột: cột trái 270px (bộ lọc), cột phải kết quả
+     .bo-loc, .muc-loc, .tieu-de-loc     ô bộ lọc
+     .khu-ket-qua, .luoi-phong, .the-phong   danh sách phòng
+     .khu-lien-he                        khối liên hệ chủ trọ
+
+   Lớp JS BẬT / TẮT / ĐỔI NỘI DUNG (chú thích thêm trong index.html):
+     .o-tu-khoa-nhap, .chon-day, .chon-loai, .thong-ke-nhanh   (vẽ / đọc)
+     .btn-gia                  (thêm .btn-soft khi đang chọn khoảng giá)
+     .danh-sach-tien-nghi      (đổ ô chọn tiện nghi)
+     .tieu-de-ket-qua, .chon-sap-xep, .luoi-phong, .the-phong (vẽ lại khi lọc)
+     .khong-co-ket-qua         (JS bỏ/thêm lớp .an)
+     .btn-xoa-loc-tat-ca, .ten-chu-tro, .nut-goi-chu-tro, .nut-dang-ky-khach
+   ========================================================= */
+
+/* ---------- Banner: tiêu đề + ô tìm phòng ---------- */
+.duoitieudetrang .khu-tim-phong { max-width: 1200px; margin: 0 auto; color: #fff; }
+.tieu-de-trang-chu h1 { color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.tieu-de-trang-chu p { color: #dbe4ff; font-size: 1rem; margin-bottom: 1.5rem; }
+
+.o-tim-phong {
+  background: #fff; border-radius: 16px; box-shadow: var(--shadow);
+  padding: .55rem; display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: .5rem;
+}
+.o-tu-khoa { position: relative; display: flex; align-items: center; }
+.o-tu-khoa > .ic { position: absolute; left: .9rem; color: var(--muted); pointer-events: none; }
+.o-tu-khoa-nhap { padding-left: 2.5rem; }
+.o-tim-phong .form-control, .o-tim-phong .form-select { border: 0; background-color: var(--surface-2); height: 46px; }
+.o-tim-phong .btn { height: 46px; padding: 0 1.4rem; }
+@media (max-width: 767.98px) { .o-tim-phong { grid-template-columns: 1fr; } }
+
+.thong-ke-nhanh { display: flex; gap: 1.25rem; flex-wrap: wrap; color: #dbe4ff; font-size: .85rem; margin-top: 1rem; }
+.thong-ke-nhanh b { color: #fff; }
+
+/* ---------- Bố cục 2 cột: bộ lọc 270px bên trái ---------- */
+.bo-cuc-loc { grid-template-columns: 270px minmax(0, 1fr); }
+@media (max-width: 991.98px) { .bo-cuc-loc { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Bộ lọc ---------- */
+.bo-loc .tieu-de-loc { font-weight: 700; font-size: .85rem; margin-bottom: .55rem; }
+.bo-loc .muc-loc { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.bo-loc .muc-loc:first-child { padding-top: 0; }
+.bo-loc .muc-loc:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* ---------- Thẻ phòng (vẽ bằng JS) ---------- */
+.the-phong {
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff;
+  transition: box-shadow .2s, transform .2s; height: 100%; display: flex; flex-direction: column; color: inherit;
+}
+.the-phong:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: inherit; }
+.the-phong .ph { aspect-ratio: 4 / 3; }
+.the-phong .nhan-loai-phong {
+  position: absolute; top: .6rem; left: .6rem; z-index: 1; background: rgba(255, 255, 255, .94); color: var(--text);
+  font-size: .72rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px;
+}
+.than-the-phong { padding: .85rem 1rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.ten-phong { font-weight: 700; }
+.dia-chi-phong { font-size: .8rem; color: var(--muted); }
+.thong-tin-phong { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .8rem; color: var(--muted); }
+.gia-phong { margin-top: auto; padding-top: .35rem; font-weight: 700; color: var(--brand); font-size: 1.05rem; }
+.gia-phong small { font-weight: 500; color: var(--muted); font-size: .75rem; }
+
+/* ---------- Không có kết quả ---------- */
+.khong-co-ket-qua { margin-top: 1rem; }
+
+/* ---------- Khối liên hệ ---------- */
+.khu-lien-he { margin-top: 0; }

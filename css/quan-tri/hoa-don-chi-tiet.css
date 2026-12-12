@@ -1,0 +1,14 @@
+/* =========================================================
+   css/quan-tri/hoa-don-chi-tiet.css – riêng cho html/quan-tri/hoa-don-chi-tiet.html
+   Lớp của trang: .khu-tieu-de, .khu-khoan-hdn, .khu-thanh-toan-hdn, .khu-tom-tat-hdn, .khu-nguoi-hdn,
+     .anh-thanh-toan-nho (ảnh minh chứng nhỏ), .anh-minh-chung-lon, .ph-minh-chung-mau (ô mẫu khi không có ảnh thật)
+   Lớp JS: .bc-hdn, .tieu-de-hdn, .phu-de-hdn, .ngay-lap-hdn, .hanh-dong-hdn (nút .nut-xoa-hdn, .nut-thu-tien-mat),
+     .than-bang-khoan-hdn, .tong-hdn, .than-bang-thanh-toan, .tom-tat-hdn (thanh .thanh-tien-do-hdn + .do-dai-N),
+     .nguoi-dai-dien-hdn, .md-tien-mat (.form-tien-mat, .tm-*), .md-anh-hdn (.anh-lon-hdn)
+   ========================================================= */
+.khu-khoan-hdn .card, .khu-thanh-toan-hdn .card, .khu-nguoi-hdn .card, .khu-tom-tat-hdn .card { border: 0; }
+.khu-khoan-hdn, .khu-thanh-toan-hdn, .khu-tom-tat-hdn, .khu-nguoi-hdn { padding: 0; }
+.khu-tom-tat-hdn { margin-bottom: 1rem; }
+.anh-thanh-toan-nho { width: 44px; height: 56px; }
+.anh-minh-chung-lon { max-width: 100%; max-height: 75vh; }
+.ph-minh-chung-mau { --h: 150; width: min(260px, 100%); aspect-ratio: 9 / 16; margin: auto; }

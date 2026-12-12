@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thông tin nhận tiền - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/quan-tri/thong-tin-nhan-tien.css">
+</head>
+<!-- UC-17 Thiết lập thông tin nhận tiền (ThongTinNhanTien) – chỉ Chủ trọ sửa; nhân viên chỉ xem để đối chiếu.
+     Mỗi lần lưu = thêm một dòng mới; HoaDon lưu MaTTNT nên đổi tài khoản không ảnh hưởng hóa đơn cũ. -->
+<body data-area="admin" data-menu="nhan-tien" data-title="Thông tin nhận tiền" data-root="../../" data-owner="1">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, các nhóm menu (nhóm đang mở có .active), khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
+      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+    </div>
+    <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
+    <div class="hosokhach">
+      <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
+      <div class="dropdown">
+        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
+        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
+          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+          <div class="danh-sach-thong-bao"></div>
+        </div>
+      </div>
+      <!--[JS] khung-quan-tri.js: điền chữ viết tắt và tên người đăng nhập-->
+      <span class="avatar-khach">?</span>
+      <span class="ten-khach">Đang tải…</span>
+      <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
+      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
+      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: menu trái 270px + nội dung. Nhóm Chủ trọ (chi-chu-tro) bị ẩn với nhân viên-->
+  <div class="khung-trang">
+    <div class="bo-cuc-sidebar">
+
+      <!--menu trái: các trang trong nhóm Chủ trọ-->
+      <div class="menu-trai chi-chu-tro">
+        <div class="nhom-menu"><i class="ic ic-star-fill"></i>Chủ trọ</div>
+        <a class="menu-item" href="bao-cao.html"><i class="ic ic-bar-chart-line"></i>Thống kê – báo cáo</a>
+        <a class="menu-item" href="khuyen-mai.html"><i class="ic ic-percent"></i>Khuyến mãi</a>
+        <a class="menu-item" href="mau-hop-dong.html"><i class="ic ic-file-earmark-ruled"></i>Mẫu hợp đồng</a>
+        <a class="menu-item active" href="thong-tin-nhan-tien.html"><i class="ic ic-bank"></i>Thông tin nhận tiền</a>
+        <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
+        <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
+        <div class="chan-menu-trai">
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+        </div>
+      </div>
+
+      <!--cột nội dung: các khu vực xếp dọc-->
+      <div class="cot-doc">
+
+        <!--tiêu đề trang-->
+        <div class="o-khung khu-tieu-de">
+          <div class="page-head">
+            <div>
+              <h2>Thông tin nhận tiền</h2>
+              <p>Hiển thị cho khách khi thanh toán QR và để nhân viên đối chiếu khi xác nhận giao dịch.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <!--cột trái: form tài khoản đang dùng. [JS] .form-nhan-tien: UI.form() lưu; .o-anh-qr: tải ảnh QR; .qr-nho: xem trước QR nhỏ; .cap-nhat-tt: ngày cập nhật cuối-->
+          <div class="col-xl-7">
+            <div class="o-khung khu-tai-khoan-nhan">
+              <form class="card form-nhan-tien" novalidate>
+                <div class="card-header">Tài khoản đang dùng</div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Ngân hàng <span class="req">*</span></label>
+                      <select class="form-select" name="NganHang" required><option>Vietcombank</option><option>VietinBank</option><option>BIDV</option><option>Agribank</option><option>MB Bank</option><option>Techcombank</option><option>ACB</option><option>VPBank</option><option>TPBank</option><option>Sacombank</option></select>
+                    </div>
+                    <div class="col-md-6"><label class="form-label">Số tài khoản <span class="req">*</span></label><input class="form-control mono" name="SoTaiKhoan" inputmode="numeric" pattern="[0-9 ]{6,24}" required><div class="invalid-feedback">Chỉ gồm chữ số (6–20 số).</div></div>
+                    <div class="col-12"><label class="form-label">Tên chủ tài khoản <span class="req">*</span></label><input class="form-control text-uppercase" name="ChuTaiKhoan" maxlength="100" required></div>
+                    <div class="col-12">
+                      <span class="form-label d-block">Ảnh mã QR</span>
+                      <div class="d-flex gap-3 align-items-center">
+                        <div class="qr-frame p-2 qr-nho"></div>
+                        <label class="dropzone flex-grow-1"><i class="ic ic-upload"></i>Tải ảnh QR từ ứng dụng ngân hàng<input type="file" name="AnhQR" accept="image/*" class="d-none o-anh-qr"></label>
+                      </div>
+                      <div class="form-text">Chưa tải ảnh thì hệ thống hiện mã QR minh họa.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center py-3">
+                  <small class="text-muted cap-nhat-tt"></small>
+                  <button class="btn btn-primary">Lưu thay đổi</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!--cột phải: xem như khách sẽ thấy và lịch sử thay đổi. [JS] .qr-lon, .xt-chu, .xt-tk, .xt-nd: xem trước; .than-bang-lich-su-tt: các lần đổi tài khoản-->
+          <div class="col-xl-5">
+            <div class="o-khung khu-xem-truoc">
+              <div class="card mb-3">
+                <div class="card-header"><i class="ic ic-phone text-brand"></i>Khách sẽ thấy như sau</div>
+                <div class="card-body text-center">
+                  <div class="qr-frame mb-2 qr-lon"></div>
+                  <div class="fw-bold xt-chu"></div>
+                  <div class="mono xt-tk"></div>
+                  <div class="fs-sm text-muted mt-1">Nội dung: <span class="mono xt-nd"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="o-khung khu-lich-su-tt">
+              <div class="card table-card">
+                <div class="card-header">Lịch sử thay đổi</div>
+                <table class="table mb-0"><tbody class="than-bang-lich-su-tt"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang thông tin nhận tiền: xem trước QR và thông tin khách sẽ thấy khi gõ
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  const f = $('.form-nhan-tien');
+  let anhMoi; // undefined = giữ ảnh cũ
+  const hdnMau = DB.all('HoaDon').slice(-1)[0];
+  const ndMau = hdnMau ? `HDN${DB.pad(hdnMau.MaHoaDon, 4)} ${DB.tenPhong(DB.get('HopDong', hdnMau.MaHopDong).MaPhong)} T${DB.pad(hdnMau.Thang)}` : 'HDN0001 A101 T01';
+
+  function napForm() {
+    const t = DB.ttntHienTai();
+    UI.resetForm(f); anhMoi = undefined;
+    if (t) UI.fill(f, t);
+    $('.cap-nhat-tt').textContent = t ? 'Cập nhật lần cuối ' + UI.date(t.NgayCapNhat) : '';
+    xemTruoc();
+  }
+  function xemTruoc() {
+    const d = UI.formData(f), cu = DB.ttntHienTai();
+    const anh = anhMoi !== undefined ? anhMoi : (cu && cu.SoTaiKhoan === d.SoTaiKhoan.replace(/\s/g, '') ? cu.AnhQR : null);
+    const tt = { AnhQR: anh };
+    $('.qr-nho').innerHTML = UI.qrHtml(tt, d.NganHang + d.SoTaiKhoan);
+    $('.qr-lon').innerHTML = UI.qrHtml(tt, d.NganHang + d.SoTaiKhoan);
+    UI.drawAllQr($('.qr-nho')); UI.drawAllQr($('.qr-lon'));
+    $('.xt-chu').textContent = (d.ChuTaiKhoan || '').toUpperCase();
+    $('.xt-tk').textContent = `${d.NganHang} · ${d.SoTaiKhoan.replace(/\s/g, '').replace(/(\d{4})(?=\d)/g, '$1 ')}`;
+    $('.xt-nd').textContent = ndMau;
+  }
+  function renderLS() {
+    const cu = DB.ttntHienTai();
+    $('.than-bang-lich-su-tt').innerHTML = DB.all('ThongTinNhanTien').slice().sort((a, b) => b.NgayCapNhat.localeCompare(a.NgayCapNhat) || b.MaTTNT - a.MaTTNT).map(t => {
+      const n = DB.where('HoaDon', h => h.MaTTNT === t.MaTTNT).length;
+      return `<tr class="${t === cu ? '' : 'row-muted'}"><td>${UI.date(t.NgayCapNhat)}</td><td>${e(t.NganHang)} · …${e(t.SoTaiKhoan.slice(-4))}<div class="cell-sub">${n} hóa đơn dùng tài khoản này</div></td><td>${t === cu ? '<span class="st st-green">Đang dùng</span>' : '<span class="st st-gray">Cũ</span>'}</td></tr>`;
+    }).join('');
+  }
+  f.addEventListener('input', xemTruoc);
+  $('.o-anh-qr').addEventListener('change', async ev => {
+    try { anhMoi = ev.target.files[0] ? await UI.readImage(ev.target.files[0], 600, 0.85) : undefined; xemTruoc(); } catch (err) { UI.toast(err.message, 'danger'); }
+  });
+  UI.form(f, d => {
+    DB.luuThongTinNhanTien(Object.assign({}, d, { SoTaiKhoan: d.SoTaiKhoan.replace(/\s/g, ''), AnhQR: anhMoi }));
+    napForm(); renderLS();
+    return 'Đã lưu – áp dụng cho các hóa đơn lập từ bây giờ';
+  });
+  napForm(); renderLS();
+  UI.onChange(renderLS);
+});
+</script>
+</body>
+</html>

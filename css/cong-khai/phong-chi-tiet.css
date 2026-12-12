@@ -1,0 +1,47 @@
+/* =========================================================
+   css/cong-khai/phong-chi-tiet.css – riêng cho html/cong-khai/phong-chi-tiet.html
+   Lớp của trang:
+     .bo-cuc-chi-tiet        bố cục 2 cột: cột trái 2 phần (thông tin), cột phải 1 phần (giá)
+     .khu-duong-dan, .duong-dan, .ngan-cach
+     .khu-anh, .bo-anh       lưới 5 ảnh phòng
+     .khu-thong-tin, .khu-tien-nghi, .khu-mo-ta, .khu-dich-vu, .khu-khuyen-mai
+     .tieu-de-khu            tiêu đề từng khu vực
+     .tien-nghi              nhãn một tiện nghi
+     .khu-gia-dinh           khối giá dính khi cuộn trang (sticky)
+     .khu-phong-khac         phòng trống khác cùng dãy
+   Lớp JS (xem chú thích trong HTML): .lien-day-tro, .phong-hien-tai, .bo-anh, .thong-bao-khong-trong,
+     .nhan-phong, .ten-phong-chi-tiet, .dia-chi-phong-chi-tiet, .bang-thong-tin, .tien-nghi-phong,
+     .mo-ta-phong, .than-bang-dich-vu, .khu-khuyen-mai (bật/tắt .an), .luoi-khuyen-mai,
+     .gia-chi-tiet, .coc-phong, .thoi-han-thue, .vao-o, .khu-gui-yeu-cau, .nut-goi-chu-tro-phong,
+     .chu-tro-avatar/-ten/-email, .khu-phong-khac (.an), .danh-sach-phong-khac, .md-yeu-cau,
+     .yc-ten, .yc-sdt, .yc-toi-da, .form-yeu-cau
+   ========================================================= */
+.bo-cuc-chi-tiet { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+@media (max-width: 991.98px) { .bo-cuc-chi-tiet { grid-template-columns: minmax(0, 1fr); } }
+
+.duong-dan { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; color: var(--muted); }
+.duong-dan a { color: var(--brand); }
+.ngan-cach { color: var(--muted); }
+
+.tieu-de-khu { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1rem; margin-bottom: .75rem; }
+
+.bo-anh {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .5rem;
+  height: 380px; border-radius: 12px; overflow: hidden;
+}
+.bo-anh .ph:first-child { grid-row: span 2; }
+@media (max-width: 767.98px) {
+  .bo-anh { grid-template-columns: 1fr 1fr; grid-template-rows: 2fr 1fr; height: 300px; }
+  .bo-anh .ph:first-child { grid-column: span 2; grid-row: auto; }
+  .bo-anh .ph:nth-child(n+4) { display: none; }
+}
+
+.tien-nghi {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .75rem;
+  border: 1px solid var(--border); border-radius: 999px; font-size: .84rem; background: #fff;
+}
+.tien-nghi i { color: var(--brand); }
+
+.mo-ta-phong { white-space: pre-line; }
+
+.khu-gia-dinh { position: sticky; top: calc(var(--topbar-h) + 1.5rem); }
