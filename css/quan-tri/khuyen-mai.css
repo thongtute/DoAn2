@@ -1,0 +1,6 @@
+/* =========================================================
+   css/quan-tri/khuyen-mai.css – riêng cho html/quan-tri/khuyen-mai.html (chỉ Chủ trọ)
+   Lớp của trang: .khu-tieu-de, .khu-bang-km, .khu-quy-tac (khung quy tắc tĩnh)
+   Lớp JS: .o-tim-km, .nut-them-km, .than-bang-km (vẽ lại; nút data-sua / data-tt / data-xoa), .md-km (.form-km, .ghi-chu-dung-km)
+   ========================================================= */
+.khu-quy-tac { margin-top: 0; }

@@ -1,0 +1,18 @@
+/* =========================================================
+   css/quan-tri/hop-dong-lap.css – riêng cho html/quan-tri/hop-dong-lap.html (lập hợp đồng mới)
+   Lớp của trang: .khu-tieu-de, .khu-lap-hd (ô bao biểu mẫu, bỏ đệm), .cot-sdt, .cot-cccd, .cot-ngay,
+     .cot-chk, .cot-sl (độ rộng cột bảng)
+   Lớp JS: .chon-yeu-cau, .chon-phong, .thong-tin-phong-chon, .khu-dai-dien-co, .chon-khach-dai-dien,
+     .khu-dai-dien-moi, .dd-* (ô người đại diện), .dau-sao-sdt, .goi-y-sdt-dd, .goi-y-cccd-dd,
+     .khu-tai-khoan-dd, .o-tai-khoan-dd, .chk-dai-dien-o, .khu-tao-tk, .chk-tao-tk, .goi-y-tk,
+     .so-nguoi-text, .than-bang-nguoi-o, .nut-them-nguoi (các ô no-* do JS sinh), .in-* (ô thời hạn, giá, cọc, chỉ số),
+     .chon-thoi-han, .in-ket-thuc, .chon-khuyen-mai, .goi-y-chi-so, .than-bang-dich-vu (.dv-chk, .dv-sl),
+     .chon-mau, .txt-dieu-khoan, .nut-lay-lai-mau, .sum-*, .canh-bao-tom-tat, .mo-ta-sau-luu
+   ========================================================= */
+.khu-lap-hd { padding: 0; }
+.khu-lap-hd .form-section:first-child { border-top: 0; }
+.cot-chk { width: 40px; }
+.cot-sdt { width: 150px; }
+.cot-cccd { width: 160px; }
+.cot-ngay { width: 150px; }
+.cot-sl { width: 150px; }

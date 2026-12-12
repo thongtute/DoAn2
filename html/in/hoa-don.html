@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In hóa đơn - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/in/hoa-don.css">
+</head>
+<!-- Bản in hóa đơn tháng: HoaDon + ChiTietHoaDon + ThongTinNhanTien (MaTTNT của hóa đơn). Địa chỉ: html/in/hoa-don.html?id=MaHoaDon -->
+<body data-area="print" data-title="In hóa đơn" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat (khung không in ra – lớp khong-in)-->
+<div class="baoquat">
+
+  <!--đầu trang: logo và hai nút. [JS] .nut-in-trang: gọi window.print(); .nut-quay-lai: quay lại trang trước-->
+  <header class="tieudetrang khong-in">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="../../index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <span class="menu-item active"><i class="ic ic-printer"></i>Bản in</span>
+    </div>
+    <div class="hosokhach">
+      <button class="btn-dangky nut-in-trang" type="button"><i class="ic ic-printer me-1"></i>In / lưu PDF</button>
+      <button class="btn-dangnhap nut-quay-lai" type="button">Quay lại</button>
+    </div>
+  </header>
+
+  <!--thân trang: một cột, ô giấy A4 ở giữa-->
+  <div class="khung-trang">
+    <div class="bo-cuc-hai-cot bo-cuc-in">
+      <div class="cot-doc">
+        <!--ô giấy hóa đơn. [JS] .giay-in: script ghi toàn bộ nội dung hóa đơn vào đây-->
+        <div class="o-khung giay-in"></div>
+      </div>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang khong-in">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của bản in hóa đơn: đổ nội dung vào .giay-in; nút In / Quay lại
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  $('.nut-in-trang').addEventListener('click', () => window.print());
+  $('.nut-quay-lai').addEventListener('click', () => { history.length > 1 ? history.back() : window.close(); });
+  const h = DB.get('HoaDon', UI.param('id'));
+  const me = UI.session();
+  const hd = h && DB.get('HopDong', h.MaHopDong);
+  const duocXem = h && (me.isStaff || (me.kt && hd.MaDaiDien === me.kt.MaKhachThue));
+  if (!duocXem) { $('.giay-in').innerHTML = '<p class="can-giua">Không tìm thấy hóa đơn hoặc bạn không có quyền xem.</p>'; return; }
+  const p = DB.get('PhongTro', hd.MaPhong), d = DB.get('DayTro', p.MaDayTro), kt = DB.get('KhachThue', hd.MaDaiDien);
+  const ttnt = DB.get('ThongTinNhanTien', h.MaTTNT);
+  const chu = DB.find('TaiKhoan', t => t.MaVaiTro === DB.ROLE.CHU_TRO);
+  const ct = DB.where('ChiTietHoaDon', c => c.MaHoaDon === h.MaHoaDon);
+  const tra = DB.hdnDaTra(h.MaHoaDon), con = DB.hdnConLai(h);
+  const nd = `HDN${DB.pad(h.MaHoaDon, 4)} ${p.TenPhong} T${DB.pad(h.Thang)}`;
+  const nv = DB.get('NhanVien', hd.MaNhanVien);
+  document.title = `In hóa đơn ${DB.ma.hdn(h.MaHoaDon)} - Nhà Trọ An Cư`;
+  $('.giay-in').innerHTML = `
+  <div class="d-flex justify-content-between">
+    <div><b>${e(d.TenDayTro.toUpperCase())}</b><br>${e(DB.diaChi(d))}<br>ĐT: ${e(UI.fmtPhone(chu.SoDienThoai))}</div>
+    <div class="text-end">Số: <b>${DB.ma.hdn(h.MaHoaDon)}</b><br>Ngày lập: ${UI.date(h.NgayLap)}<br>Hạn thanh toán: <b>${UI.date(h.HanThanhToan)}</b></div>
+  </div>
+  <h1 class="can-giua my-4 tieu-de-in">HÓA ĐƠN TIỀN PHÒNG THÁNG ${UI.ky(h.Thang, h.Nam)}</h1>
+  <p>Phòng: <b>${e(p.TenPhong)}</b> · Người thuê: <b>${e(kt.HoTen)}</b> · Hợp đồng: ${DB.ma.hd(hd.MaHopDong)}${h.GhiChu ? '<br>' + e(h.GhiChu) : ''}</p>
+  <table class="bang-luoi mb-3">
+    <thead><tr><th>STT</th><th>Khoản</th><th>Nội dung</th><th class="text-end">SL</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th></tr></thead>
+    <tbody>
+      ${ct.map((c, i) => `<tr><td class="can-giua">${i + 1}</td><td>${e(c.LoaiKhoan)}</td><td>${e(c.NoiDung)}</td><td class="text-end">${UI.num(c.SoLuong)}</td><td class="text-end">${UI.sign(c.DonGia)}</td><td class="text-end">${UI.sign(c.ThanhTien)}</td></tr>`).join('')}
+      <tr><td colspan="5"><b>TỔNG CỘNG</b></td><td class="text-end"><b>${UI.num(h.TongTien)}</b></td></tr>
+      ${tra ? `<tr><td colspan="5">Đã thanh toán</td><td class="text-end">${UI.num(tra)}</td></tr><tr><td colspan="5"><b>CÒN PHẢI TRẢ</b></td><td class="text-end"><b>${UI.num(con)}</b></td></tr>` : ''}
+    </tbody>
+  </table>
+  <p><i>Bằng chữ: ${UI.docSo(h.TongTien)}.</i></p>
+  ${con > 0 && ttnt ? `<div class="d-flex gap-4 align-items-center mt-4 p-3 khung-chuyen-khoan">
+    <div class="khung-qr-nho">${UI.qrHtml(ttnt, nd)}</div>
+    <div><b>Chuyển khoản:</b> ${e(ttnt.NganHang)} · STK ${e(ttnt.SoTaiKhoan.replace(/(\d{4})(?=\d)/g, '$1 '))} · ${e(ttnt.ChuTaiKhoan)}<br>
+      Nội dung: <b>${e(nd)}</b><br><small>Hoặc thanh toán QR tại mục Hóa đơn trên trang web và tải ảnh minh chứng.</small></div>
+  </div>` : '<p class="mt-3"><b>Hóa đơn đã được thanh toán đủ.</b></p>'}
+  <div class="khoi-ky">
+    <div><b>NGƯỜI LẬP</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(nv ? nv.HoTen : '')}</div>
+    <div><b>NGƯỜI THUÊ</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(kt.HoTen)}</div>
+  </div>`;
+  UI.drawAllQr();
+});
+</script>
+</body>
+</html>

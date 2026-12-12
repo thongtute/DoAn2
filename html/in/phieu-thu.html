@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In phiếu thu - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/in/phieu-thu.css">
+</head>
+<!-- Phiếu thu cho một giao dịch ThanhToan đã xác nhận. Địa chỉ: html/in/phieu-thu.html?id=MaThanhToan -->
+<body data-area="print" data-title="In phiếu thu" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat (khung không in ra – lớp khong-in)-->
+<div class="baoquat">
+
+  <!--đầu trang: logo và hai nút. [JS] .nut-in-trang: gọi window.print(); .nut-quay-lai: quay lại trang trước-->
+  <header class="tieudetrang khong-in">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="../../index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <span class="menu-item active"><i class="ic ic-printer"></i>Bản in</span>
+    </div>
+    <div class="hosokhach">
+      <button class="btn-dangky nut-in-trang" type="button"><i class="ic ic-printer me-1"></i>In / lưu PDF</button>
+      <button class="btn-dangnhap nut-quay-lai" type="button">Quay lại</button>
+    </div>
+  </header>
+
+  <!--thân trang: một cột, ô giấy phiếu thu ở giữa-->
+  <div class="khung-trang">
+    <div class="bo-cuc-hai-cot bo-cuc-in">
+      <div class="cot-doc">
+        <!--ô giấy phiếu thu. [JS] .giay-in: script ghi nội dung phiếu thu vào đây-->
+        <div class="o-khung giay-in giay-phieu"></div>
+      </div>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang khong-in">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của bản in phiếu thu: đổ nội dung vào .giay-in; nút In / Quay lại
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  $('.nut-in-trang').addEventListener('click', () => window.print());
+  $('.nut-quay-lai').addEventListener('click', () => { history.length > 1 ? history.back() : window.close(); });
+  const giay = $('.giay-in');
+  const x = DB.get('ThanhToan', UI.param('id'));
+  const me = UI.session();
+  const h = x && DB.get('HoaDon', x.MaHoaDon), hd = h && DB.get('HopDong', h.MaHopDong);
+  if (!x || x.TrangThai !== 'Đã xác nhận' || !(me.isStaff || (me.kt && hd.MaDaiDien === me.kt.MaKhachThue))) {
+    giay.innerHTML = '<p class="can-giua">Không tìm thấy giao dịch đã xác nhận hoặc bạn không có quyền xem.</p>'; return;
+  }
+  const p = DB.get('PhongTro', hd.MaPhong), d = DB.get('DayTro', p.MaDayTro), kt = DB.get('KhachThue', hd.MaDaiDien);
+  const nv = x.MaNhanVien ? DB.get('NhanVien', x.MaNhanVien) : null;
+  // Còn phải trả ngay sau lần thu này = tổng − các lần đã xác nhận tính đến lần này
+  const daTruoc = DB.thanhToanCua(h.MaHoaDon).filter(y => y.TrangThai === 'Đã xác nhận' && (y.NgayThanhToan < x.NgayThanhToan || (y.NgayThanhToan === x.NgayThanhToan && y.MaThanhToan <= x.MaThanhToan))).reduce((s, y) => s + y.SoTien, 0);
+  document.title = `In phiếu thu ${DB.ma.pt(x.MaThanhToan)} - Nhà Trọ An Cư`;
+  giay.innerHTML = `
+  <div class="d-flex justify-content-between">
+    <div><b>${e(d.TenDayTro.toUpperCase())}</b><br>${e(DB.diaChi(d))}</div>
+    <div class="text-end">Số: <b>${DB.ma.pt(x.MaThanhToan)}</b><br>Ngày: ${UI.date(x.NgayThanhToan)}</div>
+  </div>
+  <h1 class="can-giua my-4 tieu-de-in">PHIẾU THU</h1>
+  <table class="bang-khong-vien">
+    <tr><td class="cot-nhan-phieu">Họ tên người nộp:</td><td><b>${e(kt.HoTen)}</b> – Phòng ${e(p.TenPhong)}</td></tr>
+    <tr><td class="cot-nhan-phieu">Lý do nộp:</td><td>Thanh toán hóa đơn ${DB.ma.hdn(h.MaHoaDon)} (tháng ${UI.ky(h.Thang, h.Nam)})${x.GhiChu ? ' – ' + e(x.GhiChu) : ''}</td></tr>
+    <tr><td class="cot-nhan-phieu">Số tiền:</td><td><b>${UI.money(x.SoTien)}</b></td></tr>
+    <tr><td class="cot-nhan-phieu">Bằng chữ:</td><td><i>${UI.docSo(x.SoTien)}</i></td></tr>
+    <tr><td class="cot-nhan-phieu">Hình thức:</td><td>${e(x.HinhThuc)}</td></tr>
+    <tr><td class="cot-nhan-phieu">Còn phải trả của hóa đơn:</td><td>${UI.money(Math.max(0, h.TongTien - daTruoc))}</td></tr>
+  </table>
+  <div class="khoi-ky">
+    <div><b>NGƯỜI NỘP TIỀN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(kt.HoTen)}</div>
+    <div><b>NGƯỜI THU TIỀN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(nv ? nv.HoTen : '')}</div>
+  </div>`;
+});
+</script>
+</body>
+</html>

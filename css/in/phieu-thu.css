@@ -1,0 +1,6 @@
+/* =========================================================
+   css/in/phieu-thu.css – riêng cho html/in/phieu-thu.html (phiếu thu, khổ hẹp)
+   Lớp của trang: .giay-phieu (ô giấy hẹp 640px), .bang-khong-vien, .cot-nhan-phieu (nhãn cột)
+   Lớp JS: .nut-in-trang, .nut-quay-lai, .giay-in (đổ nội dung phiếu thu)
+   ========================================================= */
+.giay-phieu { max-width: 640px; }

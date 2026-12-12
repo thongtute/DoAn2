@@ -1,0 +1,11 @@
+/* =========================================================
+   css/cong-khai/quen-mat-khau.css – riêng cho html/cong-khai/quen-mat-khau.html
+   Khung hai cột, thanh bước (.thanh-buoc, .buoc) nằm trong css/chung.css.
+   Lớp của trang: .bo-cuc-quen-mat-khau, .o-ma-xac-nhan (ô nhập mã 6 số, giãn chữ)
+   Lớp JS: .buoc-nhap-email (ẩn sau khi gửi mã), .buoc-nhap-ma (hiện sau khi gửi mã),
+           .vach-buoc-1 / .vach-buoc-2 (thêm .on khi sang bước 2), .email-da-gui, .dem-nguoc,
+           .ma-demo, .nut-gui-lai
+   ========================================================= */
+.bo-cuc-quen-mat-khau { min-height: calc(100vh - var(--topbar-h) - 3rem); }
+.bo-cuc-quen-mat-khau .khung-form { min-height: 100%; }
+.o-ma-xac-nhan { letter-spacing: .6em; }

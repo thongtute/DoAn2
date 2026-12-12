@@ -1,0 +1,6 @@
+/* =========================================================
+   css/in/hoa-don.css – riêng cho html/in/hoa-don.html (bản in hóa đơn A4)
+   Khung in và kiểu giấy (.giay-in, .bang-luoi, .khoi-ky, .khung-qr-nho) nằm trong css/chung.css.
+   Lớp của trang: .giay-in (ô giấy), .khung-chuyen-khoan (khối QR + số tài khoản)
+   Lớp JS: .nut-in-trang, .nut-quay-lai, .giay-in (đổ nội dung hóa đơn)
+   ========================================================= */

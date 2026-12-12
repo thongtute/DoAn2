@@ -1,0 +1,50 @@
+/* =========================================================
+   css/quan-tri/bao-cao.css – riêng cho html/quan-tri/bao-cao.html (chỉ Chủ trọ)
+   Màu dữ liệu (biến đặt trên .viz – chính là cột cot-doc của trang):
+     --s-thu (đã thu), --s-no (còn nợ), --s-thue (đã thuê), --s-trong (trống), --s-sua (đang sửa)
+   Lớp của trang: .khu-tieu-de, .khu-so-lieu-bc (không khung), .khu-doanh-thu-bc, .khu-tinh-trang-bc,
+     .khu-tab-bc (khung bảng + tab), .khung-bieu-do-bc (khung SVG của js/ui/bieu-do.js),
+     .thanh-chong (thanh xếp chồng 3 đoạn), .thanh-chong-cao (cao 22px), .doan-thue / .doan-trong / .doan-sua,
+     .mau-s-thu / .mau-s-no / .mau-s-thue / .mau-s-trong / .mau-s-sua (ô màu chú thích),
+     .do-rong-40 (ô số rộng 40px), .nhom-ngan (ô kỳ)
+   ========================================================= */
+.viz { --s-thu: #2a78d6; --s-no: #eb6834; --s-thue: #2a78d6; --s-trong: #1baf7a; --s-sua: #eda100; }
+
+.key { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; }
+.key i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.mau-s-thu { background: var(--s-thu); }
+.mau-s-no { background: var(--s-no); }
+.mau-s-thue { background: var(--s-thue); }
+.mau-s-trong { background: var(--s-trong); }
+.mau-s-sua { background: var(--s-sua); }
+
+/* Thanh xếp chồng: các đoạn có độ dài theo lớp do-dai-N (chung.css) */
+.thanh-chong { display: flex; gap: 2px; height: 14px; }
+.thanh-chong-cao { height: 22px; }
+.thanh-chong span { min-width: 4px; }
+.thanh-chong span:first-child { border-radius: 4px 0 0 4px; }
+.thanh-chong span:last-child { border-radius: 0 4px 4px 0; }
+.doan-thue { background: var(--s-thue); }
+.doan-trong { background: var(--s-trong); }
+.doan-sua { background: var(--s-sua); }
+
+.do-rong-40 { width: 40px; }
+.khu-so-lieu-bc { min-width: 0; }
+.khu-doanh-thu-bc, .khu-tinh-trang-bc, .khu-tab-bc { padding: 0; }
+.khu-tab-bc .card { border: 0; }
+.nhom-ngan { width: auto; }
+
+/* ---------- Biểu đồ cột (SVG, js/ui/bieu-do.js) ---------- */
+.khung-bieu-do-bc { position: relative; height: 290px; }
+.bieu-do > svg { display: block; overflow: visible; }
+.bieu-do text { font-family: inherit; }
+/* Khung chú thích khi rê chuột vào một cột (JS đặt vị trí) */
+.bd-tip {
+  position: absolute; z-index: 2; display: none; pointer-events: none; white-space: nowrap;
+  background: #1b2232; color: #fff; padding: 10px; border-radius: 6px; font-size: 12px; line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, .18);
+}
+.bd-tip b { display: block; margin-bottom: 2px; }
+.bd-tip i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border: 1px solid #fff; }
+.bd-tip .bd-tong { margin-top: 4px; font-weight: 700; }
+@media print { .bd-tip { display: none; } }

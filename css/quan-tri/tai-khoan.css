@@ -1,0 +1,8 @@
+/* =========================================================
+   css/quan-tri/tai-khoan.css – riêng cho html/quan-tri/tai-khoan.html (chỉ Chủ trọ)
+   Lớp của trang: .khu-tieu-de, .khu-bang-tk (khung bảng)
+   Lớp JS: .nut-them-tk, .thanh-tab-tk, .o-tim-tk, .than-bang-tk (vẽ lại), .phan-trang-tk,
+     .md-tk (.form-tk, .lbl-mat-khau, .ghi-chu-tk)
+   ========================================================= */
+.khu-bang-tk { padding: 0; }
+.khu-bang-tk .card { border: 0; }

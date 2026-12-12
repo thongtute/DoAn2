@@ -1,0 +1,8 @@
+/* =========================================================
+   css/quan-tri/dich-vu.css – riêng cho html/quan-tri/dich-vu.html
+   Lớp của trang: .khu-tieu-de, .khu-bang-dv (khung bảng + tab), .luoi-don-gia-chi-so (thẻ đơn giá điện nước)
+   Lớp JS: .nut-them-dv, .luoi-don-gia-chi-so (vẽ lại), .than-bang-dich-vu (vẽ lại), .thanh-tab-dv,
+     .chon-hop-dong-dv, .than-bang-dv-phong, .nut-lap-pl-dv, .md-dv (.form-dv, .canh-bao-gia-dv)
+   ========================================================= */
+.khu-bang-dv { padding: 0; }
+.khu-bang-dv .card { border: 0; }

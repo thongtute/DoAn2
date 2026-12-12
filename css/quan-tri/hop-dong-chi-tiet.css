@@ -1,0 +1,12 @@
+/* =========================================================
+   css/quan-tri/hop-dong-chi-tiet.css – riêng cho html/quan-tri/hop-dong-chi-tiet.html
+   Lớp của trang: .khu-tieu-de, .khu-tab-hd (khung chứa 5 tab, bỏ đệm), .dieu-khoan-hd (nội dung điều khoản cuộn),
+     .cot-gia-moi (cột "Mới" hẹp trong bảng dịch vụ phụ lục)
+   Lớp JS: .bc-hd, .tieu-de-hd, .phu-de-hd, .hanh-dong-hd, .thong-bao-hd, .dem-nguoi/.dem-dich-vu/.dem-phu-luc/.dem-hoa-don,
+     .noi-dung-thong-tin, .than-bang-nguoi-o, .ghi-chu-nguoi-o, .than-bang-dich-vu-hd, .than-bang-phu-luc-hd,
+     .than-bang-hoa-don-hd, .chi-khi-hieu-luc (d-none khi hợp đồng đã kết thúc), .md-phu-luc (.form-phu-luc,
+     .chon-loai-phu-luc, .pl-*, .than-bang-pl-dich-vu), .nut-xoa-hd
+   ========================================================= */
+.khu-tab-hd { padding: 0; }
+.dieu-khoan-hd { white-space: pre-line; max-height: 260px; overflow: auto; }
+.cot-gia-moi { width: 120px; }

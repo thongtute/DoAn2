@@ -1,0 +1,12 @@
+/* =========================================================
+   css/quan-tri/xac-nhan-thanh-toan.css – riêng cho html/quan-tri/xac-nhan-thanh-toan.html
+   Lớp của trang: .khu-tieu-de, .khu-giao-dich (khung tab + nội dung), .anh-minh-chung-nho (ảnh trong bảng),
+     .anh-minh-chung-lon (ảnh xem to), .ph-minh-chung-mau (ô mẫu khi không có ảnh thật)
+   Lớp JS: .tai-khoan-doi-chieu, .thanh-tab-xac-nhan, .noi-dung-xac-nhan (vẽ lại), .phan-trang-xac-nhan,
+     .than-bang-xac-nhan, .md-anh-minh-chung (.anh-lon-minh-chung), .md-tu-choi-ck (.form-tu-choi-ck,
+     .tu-choi-ck-thong-tin, .chon-ly-do-ck)
+   ========================================================= */
+.khu-giao-dich { padding: 1rem; }
+.anh-minh-chung-nho { width: 40px; height: 50px; }
+.anh-minh-chung-lon { max-width: 100%; max-height: 75vh; }
+.ph-minh-chung-mau { --h: 150; width: min(260px, 100%); aspect-ratio: 9 / 16; margin: auto; }

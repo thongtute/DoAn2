@@ -1,0 +1,18 @@
+/* =========================================================
+   css/quan-tri/hoa-don-lap.css – riêng cho html/quan-tri/hoa-don-lap.html
+   Lớp của trang: .khu-tieu-de, .khu-danh-sach-phong, .khu-xem-truoc-hd (làm mờ khi chưa chọn phòng),
+     .cot-chon (cột ô chọn), .nhom-ngan (ô kỳ / dãy), .o-noi-dung-moi, .o-tien-moi (ô thêm khoản),
+     .hang-phong (dòng phòng bấm được), .dong-gach (khoản bị bỏ qua vì sự cố)
+   Lớp JS: .tieu-de-lap, .chon-ky-lap, .chon-day-lap, .chk-tat-ca, .so-phong-lap, .than-bang-phong-lap (vẽ lại),
+     .xt-tieu-de, .than-bang-dong-hd (vẽ lại), .loai-khoan-moi, .noi-dung-moi, .tien-moi, .nut-them-khoan,
+     .tong-hd, .han-thanh-toan, .goi-y-han, .tai-khoan-nhan, .ghi-chu-gia-hd, .so-hd-lap
+   ========================================================= */
+.khu-danh-sach-phong .card { border: 0; }
+.khu-xem-truoc-hd { padding: 0; }
+.khu-xem-truoc-hd .card { border: 0; }
+.cot-chon { width: 36px; }
+.nhom-ngan { width: auto; }
+.o-noi-dung-moi { flex: 1; min-width: 140px; }
+.o-tien-moi { width: 120px; }
+.hang-phong { cursor: pointer; }
+.dong-gach { text-decoration: line-through; }

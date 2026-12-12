@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/cong-khai/dang-nhap.css">
+</head>
+<!-- UC-01 Đăng nhập. Khách → trang khách (html/khach/), Nhân viên & Chủ trọ → trang quản trị (html/quan-tri/).
+     Tài khoản bị khóa không đăng nhập được. -->
+<body data-area="auth" data-title="Đăng nhập" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, menu chính, khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="../../index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+    </div>
+    <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
+    <div class="hosokhach">
+      <a class="btn-dangnhap active" href="dang-nhap.html">Đăng nhập</a>
+      <a class="btn-dangky" href="dang-ky.html">Đăng ký</a>
+      <span class="avatar-khach an">?</span>
+      <span class="ten-khach an">Khách</span>
+      <a class="btn-hoso an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: cột trái giới thiệu, cột phải form đăng nhập-->
+  <div class="khung-trang">
+    <div class="bo-cuc-hai-cot bo-cuc-dang-nhap">
+
+      <!--cột trái: lời giới thiệu (ẩn trên điện thoại)-->
+      <div class="cot-doc">
+        <div class="o-khung khung-gioi-thieu">
+          <div class="thong-tin-gioi-thieu">
+            <h2>Quản lý dãy trọ<br>gọn trong một trang web.</h2>
+            <ul>
+              <li><i class="ic ic-check2-circle"></i>Ghi chỉ số điện nước, lập hóa đơn đồng loạt mỗi tháng</li>
+              <li><i class="ic ic-check2-circle"></i>Khách thanh toán qua QR, nhân viên xác nhận</li>
+              <li><i class="ic ic-check2-circle"></i>Theo dõi hợp đồng, phụ lục và sự cố đến khi xử lý xong</li>
+            </ul>
+          </div>
+          <small class="chan-gioi-thieu">Đồ án 2 · Website quản lý phòng trọ</small>
+        </div>
+      </div>
+
+      <!--cột phải: form đăng nhập-->
+      <div class="cot-doc">
+        <div class="o-khung khung-form">
+          <div class="hop-form">
+            <!--[JS] .thong-bao-da-dang-nhap: hiện khi trình duyệt đang có phiên đăng nhập-->
+            <div class="alert alert-info py-2 fs-sm d-none thong-bao-da-dang-nhap"></div>
+
+            <h1 class="mb-1">Đăng nhập</h1>
+            <p class="text-muted mb-4">Dùng số điện thoại hoặc email đã đăng ký.</p>
+
+            <!--[JS] .thong-bao-loi: hiện khi sai tài khoản / mật khẩu (nội dung chữ ghi vào span)-->
+            <div class="alert alert-danger py-2 fs-sm d-none thong-bao-loi"><i class="ic ic-exclamation-circle me-1"></i><span></span></div>
+
+            <!--[JS] .form-dang-nhap: UI.form() kiểm tra và gửi; hàm dangNhap() ở script cuối trang-->
+            <form class="form-dang-nhap" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="tai-khoan">Số điện thoại hoặc email</label>
+                <input class="form-control form-control-lg fs-6" id="tai-khoan" name="TaiKhoan" placeholder="VD: 0912345678" required autocomplete="username">
+                <div class="invalid-feedback">Vui lòng nhập số điện thoại hoặc email.</div>
+              </div>
+              <div class="mb-2">
+                <div class="d-flex justify-content-between">
+                  <label class="form-label" for="mat-khau">Mật khẩu</label>
+                  <a href="quen-mat-khau.html" class="fs-sm">Quên mật khẩu?</a>
+                </div>
+                <div class="input-group has-validation">
+                  <input type="password" class="form-control form-control-lg fs-6 o-mat-khau" id="mat-khau" name="MatKhau" required autocomplete="current-password">
+                  <!--[JS] .nut-hien-mat-khau: bấm để đổi ô mật khẩu giữa ẩn và hiện-->
+                  <button type="button" class="btn btn-light border nut-hien-mat-khau" aria-label="Hiện mật khẩu"><i class="ic ic-eye"></i></button>
+                  <div class="invalid-feedback">Vui lòng nhập mật khẩu.</div>
+                </div>
+              </div>
+              <label class="form-check mb-4"><input class="form-check-input" type="checkbox" name="GhiNho" checked><span class="form-check-label fs-sm">Ghi nhớ đăng nhập</span></label>
+              <button class="btn btn-primary btn-lg w-100 fs-6">Đăng nhập</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0 fs-sm">Chưa có tài khoản? <a href="dang-ky.html" class="fw-semibold">Đăng ký</a> · <a href="../../index.html">Xem phòng trống</a></p>
+
+            <!--khối tài khoản dùng thử. [JS] .danh-sach-demo: dang-nhap.html đổ các nút bấm đăng nhập nhanh-->
+            <div class="border rounded-3 p-3 mt-4 bg-light khoi-demo">
+              <div class="fs-xs text-muted mb-2"><i class="ic ic-cone-striped me-1"></i>Tài khoản dùng thử (mật khẩu <b class="mono">123456</b>) – bấm để đăng nhập nhanh:</div>
+              <div class="d-grid gap-1 danh-sach-demo"></div>
+              <div class="fs-xs text-muted mt-2">Dữ liệu lưu trong trình duyệt của bạn. <a href="#" data-reset>Khôi phục dữ liệu mẫu</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang đăng nhập
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const f = $('.form-dang-nhap');
+  const next = UI.param('next');
+  // Chỉ chấp nhận đường dẫn nội bộ: index.html hoặc html/<vai-tro>/<trang>.html?…
+  const nextOk = next && /^(index\.html|html\/[\w-]+\/[\w-]+\.html)(\?[\w=&%.-]*)?$/.test(next) ? next : null;
+
+  // Chuyển đến trang đầu tiên phù hợp với vai trò (đường dẫn tính từ gốc, nhân với UI.root)
+  function dichDen(s) {
+    const muonAdmin = nextOk && nextOk.startsWith('html/quan-tri/'), muonKhach = nextOk && nextOk.startsWith('html/khach/');
+    if (nextOk && ((s.isStaff && !muonKhach) || (s.isKhach && !muonAdmin))) return UI.root + nextOk;
+    if (s.isStaff) return UI.root + 'html/quan-tri/index.html';
+    return UI.root + (s.isTenant ? 'html/khach/phong-dang-thue.html' : 'html/khach/yeu-cau-thue.html');
+  }
+
+  // Đang đăng nhập sẵn: hiện thông báo kèm nút tiếp tục / đăng xuất
+  const s = UI.session();
+  if (s) {
+    const tb = $('.thong-bao-da-dang-nhap');
+    tb.classList.remove('d-none');
+    tb.innerHTML = `Bạn đang đăng nhập với <b>${UI.esc(s.tk.HoTen)}</b>. <a href="${dichDen(s)}">Tiếp tục</a> · <a href="#" data-logout>Đăng xuất</a>`;
+  }
+  if (UI.param('u')) f.elements.TaiKhoan.value = UI.param('u');
+
+  function dangNhap(user, pw, nho) {
+    $('.thong-bao-loi').classList.add('d-none');
+    try {
+      DB.login(user, pw, nho);
+      const ss = DB.session();
+      UI.toast('Xin chào ' + ss.tk.HoTen);
+      UI.go(dichDen(ss), 500);
+    } catch (err) {
+      $('.thong-bao-loi').classList.remove('d-none');
+      $('.thong-bao-loi span').textContent = err.message;
+      f.elements.MatKhau.select();
+    }
+  }
+  UI.form(f, d => { dangNhap(d.TaiKhoan, d.MatKhau, d.GhiNho); return false; });
+
+  // Tài khoản dùng thử: danh sách nút bấm nhanh
+  const DEMO = [
+    ['0912345678', 'Chủ trọ', 'star-fill text-warning'],
+    ['0905112233', 'Nhân viên', 'person-badge'],
+    ['0987654321', 'Khách đang thuê phòng', 'house-door'],
+    ['0978456123', 'Khách chưa thuê (đang chờ duyệt)', 'person'],
+    ['0934556677', 'Nhân viên đã nghỉ (bị khóa)', 'lock']
+  ];
+  $('.danh-sach-demo').innerHTML = DEMO.map(([sdt, vai, icon]) => {
+    const tk = DB.find('TaiKhoan', t => t.SoDienThoai === sdt);
+    return tk ? `<button type="button" class="btn btn-sm btn-light text-start d-flex align-items-center gap-2" data-sdt="${sdt}">
+      <i class="ic ic-${icon}"></i><span class="flex-grow-1"><b>${UI.esc(tk.HoTen)}</b> · ${vai}</span><span class="mono fs-xs text-muted">${sdt}</span></button>` : '';
+  }).join('');
+  $('.danh-sach-demo').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-sdt]');
+    if (!b) return;
+    f.elements.TaiKhoan.value = b.dataset.sdt;
+    f.elements.MatKhau.value = '123456';
+    dangNhap(b.dataset.sdt, '123456', true);
+  });
+
+  $('.nut-hien-mat-khau').addEventListener('click', ev => {
+    const pw = $('.o-mat-khau');
+    const hien = pw.type === 'password';
+    pw.type = hien ? 'text' : 'password';
+    ev.currentTarget.innerHTML = `<i class="ic ic-eye${hien ? '-slash' : ''}"></i>`;
+  });
+});
+</script>
+</body>
+</html>

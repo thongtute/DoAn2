@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quên mật khẩu - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/cong-khai/quen-mat-khau.css">
+</head>
+<!-- UC-01 luồng con Quên mật khẩu: mã xác nhận dùng 1 lần, hết hạn sau 5 phút (BR-02).
+     Bản demo lưu mã vào bảng [+] MaXacNhan (README mục 5) và hiện mã ngay trên màn hình thay cho email. -->
+<body data-area="auth" data-title="Quên mật khẩu" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
+<div class="baoquat">
+
+  <!--đầu trang: logo, menu chính, khu tài khoản-->
+  <header class="tieudetrang">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="../../index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <a class="menu-item" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+    </div>
+    <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
+    <div class="hosokhach">
+      <a class="btn-dangnhap active" href="dang-nhap.html">Đăng nhập</a>
+      <a class="btn-dangky" href="dang-ky.html">Đăng ký</a>
+      <span class="avatar-khach an">?</span>
+      <span class="ten-khach an">Khách</span>
+      <a class="btn-hoso an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </header>
+
+  <!--thân trang: cột trái giới thiệu, cột phải hai bước (nhập email → nhập mã)-->
+  <div class="khung-trang">
+    <div class="bo-cuc-hai-cot bo-cuc-quen-mat-khau">
+
+      <!--cột trái: lời giới thiệu (ẩn trên điện thoại)-->
+      <div class="cot-doc">
+        <div class="o-khung khung-gioi-thieu">
+          <div class="thong-tin-gioi-thieu">
+            <h2>Lấy lại mật khẩu<br>qua email đã đăng ký.</h2>
+            <ul>
+              <li><i class="ic ic-envelope"></i>Mã xác nhận gồm 6 chữ số được gửi tới email</li>
+              <li><i class="ic ic-hourglass-split"></i>Mã chỉ dùng một lần và hết hạn sau 5 phút</li>
+            </ul>
+          </div>
+          <small class="chan-gioi-thieu">Không nhận được mã? Kiểm tra thư rác hoặc gửi lại.</small>
+        </div>
+      </div>
+
+      <!--cột phải: form, gồm thanh bước và hai bước nhập liệu-->
+      <div class="cot-doc">
+        <div class="o-khung khung-form">
+          <div class="hop-form">
+            <!--thanh bước: vạch .on là bước đang làm. [JS] .vach-buoc-1 / .vach-buoc-2 đổi màu khi sang bước 2-->
+            <div class="thanh-buoc"><span class="buoc on vach-buoc-1"></span><span class="buoc vach-buoc-2"></span></div>
+
+            <!--Bước 1: nhập email. [JS] .buoc-nhap-email: script gửi mã rồi ẩn form này (.d-none)-->
+            <form class="buoc-nhap-email" novalidate>
+              <h1 class="mb-1">Quên mật khẩu</h1>
+              <p class="text-muted mb-4">Nhập email bạn dùng khi đăng ký tài khoản.</p>
+              <div class="mb-4">
+                <label class="form-label" for="email-quen">Email</label>
+                <input type="email" class="form-control form-control-lg fs-6" id="email-quen" name="Email" placeholder="ban@email.com" required autocomplete="email">
+                <div class="invalid-feedback">Nhập email hợp lệ.</div>
+              </div>
+              <button class="btn btn-primary btn-lg w-100 fs-6">Gửi mã xác nhận</button>
+              <p class="text-center mt-4 mb-0 fs-sm"><a href="dang-nhap.html"><i class="ic ic-arrow-left me-1"></i>Quay lại đăng nhập</a></p>
+            </form>
+
+            <!--Bước 2: nhập mã + mật khẩu mới. [JS] .buoc-nhap-ma: hiện sau khi gửi mã (bỏ .d-none)-->
+            <form class="buoc-nhap-ma d-none" novalidate>
+              <h1 class="mb-1">Nhập mã xác nhận</h1>
+              <!--[JS] .email-da-gui, .dem-nguoc: script điền email và đếm ngược 5 phút-->
+              <p class="text-muted mb-3">Mã đã gửi tới <b class="email-da-gui"></b>. Hết hạn sau <b class="text-danger dem-nguoc">05:00</b>.</p>
+              <!--[JS] .ma-demo: bản demo hiện mã ngay trên màn hình thay cho email thật-->
+              <div class="alert alert-warning py-2 fs-sm"><i class="ic ic-cone-striped me-1"></i>Bản demo không gửi email thật. Mã của bạn: <b class="mono fs-6 ma-demo"></b></div>
+              <div class="mb-3">
+                <label class="form-label" for="ma-xac-nhan">Mã xác nhận (6 số)</label>
+                <input class="form-control form-control-lg text-center mono fs-4 o-ma-xac-nhan" id="ma-xac-nhan" name="MaXacNhan" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required autocomplete="one-time-code">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="mat-khau-moi">Mật khẩu mới</label>
+                <input type="password" class="form-control" id="mat-khau-moi" name="MatKhauMoi" minlength="6" required autocomplete="new-password">
+                <div class="form-text">Tối thiểu 6 ký tự.</div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="nhap-lai-mk-moi">Nhập lại mật khẩu mới</label>
+                <input type="password" class="form-control" id="nhap-lai-mk-moi" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password">
+              </div>
+              <button class="btn btn-primary btn-lg w-100 fs-6">Đặt lại mật khẩu</button>
+              <!--[JS] .nut-gui-lai: gửi lại mã (mã cũ hết hiệu lực)-->
+              <p class="text-center mt-3 mb-0 fs-sm">Chưa nhận được mã? <a href="#" class="nut-gui-lai">Gửi lại</a></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của trang quên mật khẩu (2 bước)
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  let email = '', timer = null;
+
+  function batDauDem() {
+    clearInterval(timer);
+    let left = 300;
+    const el = $('.dem-nguoc');
+    const ve = () => { el.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); };
+    ve();
+    timer = setInterval(() => {
+      left--;
+      if (left <= 0) { clearInterval(timer); el.textContent = 'đã hết hạn'; return; }
+      ve();
+    }, 1000);
+  }
+  function gui() {
+    const r = DB.guiMaXacNhan(email);
+    $('.email-da-gui').textContent = r.email;
+    $('.ma-demo').textContent = r.code;
+    batDauDem();
+  }
+
+  const buoc1 = $('.buoc-nhap-email'), buoc2 = $('.buoc-nhap-ma');
+  UI.form(buoc1, d => {
+    email = d.Email;
+    gui();
+    buoc1.classList.add('d-none');
+    buoc2.classList.remove('d-none');
+    $('.vach-buoc-2').classList.add('on');
+    buoc2.elements.MaXacNhan.focus();
+    return 'Đã gửi mã xác nhận';
+  });
+  $('.nut-gui-lai').addEventListener('click', ev => { ev.preventDefault(); UI.run(gui, 'Đã gửi lại mã – mã cũ không còn dùng được'); });
+  UI.form(buoc2, d => {
+    DB.datLaiMatKhau(email, d.MaXacNhan, d.MatKhauMoi, d.XacNhanMatKhau);
+    clearInterval(timer);
+    UI.go(UI.root + 'html/cong-khai/dang-nhap.html?u=' + encodeURIComponent(email), 900);
+    return 'Đã đặt lại mật khẩu – mời đăng nhập';
+  });
+});
+</script>
+</body>
+</html>

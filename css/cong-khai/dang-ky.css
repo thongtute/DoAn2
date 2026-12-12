@@ -1,0 +1,8 @@
+/* =========================================================
+   css/cong-khai/dang-ky.css – riêng cho html/cong-khai/dang-ky.html
+   Khung hai cột nằm trong css/chung.css.
+   Lớp của trang: .bo-cuc-dang-ky
+   Lớp JS: .thong-bao-loi (bật/tắt d-none), .form-dang-ky (UI.form), .thong-bao-khong-khop (hiện khi hai ô mật khẩu lệch)
+   ========================================================= */
+.bo-cuc-dang-ky { min-height: calc(100vh - var(--topbar-h) - 3rem); }
+.bo-cuc-dang-ky .khung-form { min-height: 100%; }

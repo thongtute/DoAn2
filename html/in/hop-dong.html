@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In hợp đồng - Nhà Trọ An Cư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="../../css/in/hop-dong.css">
+</head>
+<!-- Bản in hợp đồng (khổ A4). Nội dung lấy từ HopDong + điều khoản đã lưu (không lấy lại từ mẫu).
+     Địa chỉ: html/in/hop-dong.html?id=MaHopDong (thêm &pl=MaPhuLuc để in một phụ lục). -->
+<body data-area="print" data-title="In hợp đồng" data-root="../../">
+<!--khung trang: toàn bộ giao diện nằm trong div.baoquat (khung không in ra – lớp khong-in)-->
+<div class="baoquat">
+
+  <!--đầu trang: logo và hai nút. [JS] .nut-in-trang: gọi window.print(); .nut-quay-lai: quay lại trang trước-->
+  <header class="tieudetrang khong-in">
+    <div class="bentraitieude">
+      <a class="logo-tieude" href="../../index.html">
+        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="ten-nha-tro">Nhà Trọ An Cư</span>
+      </a>
+      <span class="menu-item active"><i class="ic ic-printer"></i>Bản in</span>
+    </div>
+    <div class="hosokhach">
+      <button class="btn-dangky nut-in-trang" type="button"><i class="ic ic-printer me-1"></i>In / lưu PDF</button>
+      <button class="btn-dangnhap nut-quay-lai" type="button">Quay lại</button>
+    </div>
+  </header>
+
+  <!--thân trang: một cột, ô giấy A4 ở giữa-->
+  <div class="khung-trang">
+    <div class="bo-cuc-hai-cot bo-cuc-in">
+      <div class="cot-doc">
+        <!--ô giấy hợp đồng (hoặc phụ lục). [JS] .giay-in: script ghi nội dung vào đây-->
+        <div class="o-khung giay-in"></div>
+      </div>
+    </div>
+  </div>
+
+  <!--chân trang-->
+  <div class="chan-trang khong-in">
+    <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
+    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
+  </div>
+</div>
+
+<script src="../../js/ui/tuong-tac.js"></script>
+<!-- CSDL giả (thứ tự nạp quan trọng – xem js/db/core.js) -->
+<script src="../../js/db/core.js"></script>
+<script src="../../js/db/truy-van.js"></script>
+<script src="../../js/db/tai-khoan.js"></script>
+<script src="../../js/db/yeu-cau-thue.js"></script>
+<script src="../../js/db/nha-tro.js"></script>
+<script src="../../js/db/khach-thue.js"></script>
+<script src="../../js/db/danh-muc.js"></script>
+<script src="../../js/db/hoa-don.js"></script>
+<script src="../../js/db/hop-dong.js"></script>
+<script src="../../js/db/su-co.js"></script>
+<script src="../../js/db/du-lieu-mau.js"></script>
+<script src="../../js/db/index.js"></script>
+<!-- Khung giao diện + tiện ích dùng chung (window.UI) -->
+<script src="../../js/ui/dinh-dang.js"></script>
+<script src="../../js/ui/thanh-phan.js"></script>
+<script src="../../js/ui/anh-qr.js"></script>
+<script src="../../js/ui/trang.js"></script>
+<script src="../../js/ui/khung-quan-tri.js"></script>
+<script src="../../js/ui/khung-khach.js"></script>
+<script src="../../js/ui/khoi-dong.js"></script>
+<script>
+// Mã riêng của bản in hợp đồng: đổ hợp đồng hoặc phụ lục vào .giay-in
+UI.page(() => {
+  const $ = sel => document.querySelector(sel);
+  const e = UI.esc;
+  $('.nut-in-trang').addEventListener('click', () => window.print());
+  $('.nut-quay-lai').addEventListener('click', () => { history.length > 1 ? history.back() : window.close(); });
+  const giay = $('.giay-in');
+  const hd = DB.get('HopDong', UI.param('id'));
+  const me = UI.session();
+  if (!hd || !(me.isStaff || (me.kt && hd.MaDaiDien === me.kt.MaKhachThue))) { giay.innerHTML = '<p class="can-giua">Không tìm thấy hợp đồng hoặc bạn không có quyền xem.</p>'; return; }
+  const p = DB.get('PhongTro', hd.MaPhong), d = DB.get('DayTro', p.MaDayTro), loai = DB.get('LoaiPhong', p.MaLoaiPhong);
+  const kt = DB.get('KhachThue', hd.MaDaiDien), km = DB.get('KhuyenMai', hd.MaKM);
+  const chu = DB.find('TaiKhoan', t => t.MaVaiTro === DB.ROLE.CHU_TRO);
+  const ong = k => (k.GioiTinh === 'Nữ' ? 'Bà' : k.GioiTinh === 'Nam' ? 'Ông' : 'Ông/Bà');
+  const [dd, mm, yy] = UI.date(hd.NgayLap).split('/');
+  const pl = UI.param('pl') ? DB.get('PhuLucHopDong', UI.param('pl')) : null;
+  const benA = `<p><b>BÊN CHO THUÊ (Bên A):</b> Ông ${e(chu.HoTen)} · Điện thoại: ${e(UI.fmtPhone(chu.SoDienThoai))}<br>Địa chỉ cho thuê: ${e(d.TenDayTro)}, ${e(DB.diaChi(d))}.</p>`;
+  const benB = `<p><b>BÊN THUÊ (Bên B):</b> ${ong(kt)} ${e(kt.HoTen)}${kt.NgaySinh ? ' · Sinh ngày: ' + UI.date(kt.NgaySinh) : ''}<br>CCCD số: ${e(kt.CCCD)}${kt.SoDienThoai ? ' · Điện thoại: ' + e(UI.fmtPhone(kt.SoDienThoai)) : ''}${kt.QueQuan ? '<br>Quê quán: ' + e(kt.QueQuan) + '.' : ''}</p>`;
+  const quocHieu = '<div class="can-giua"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b><u>Độc lập – Tự do – Hạnh phúc</u></b></div>';
+  const ky = `<div class="khoi-ky"><div><b>BÊN CHO THUÊ</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(chu.HoTen)}</div><div><b>BÊN THUÊ</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${e(kt.HoTen)}</div></div>`;
+
+  if (pl && pl.MaHopDong === hd.MaHopDong) {
+    const [d2, m2, y2] = UI.date(pl.NgayLap).split('/');
+    document.title = `In ${DB.ma.pl(pl.SoPhuLuc)} – ${DB.ma.hd(hd.MaHopDong)} - Nhà Trọ An Cư`;
+    giay.innerHTML = `${quocHieu}
+      <h1 class="can-giua mt-4 mb-1 tieu-de-in">PHỤ LỤC HỢP ĐỒNG THUÊ PHÒNG TRỌ</h1>
+      <div class="can-giua mb-4"><i>Số: ${DB.ma.pl(pl.SoPhuLuc)} – kèm theo hợp đồng ${DB.ma.hd(hd.MaHopDong)} · Hưng Yên, ngày ${d2} tháng ${m2} năm ${y2}</i></div>
+      ${benA}${benB}
+      <p>Hai bên thống nhất lập phụ lục hợp đồng thuê phòng <b>${e(p.TenPhong)}</b> với nội dung sau:</p>
+      <table class="bang-luoi mb-3">
+        <tr><td class="cot-nhan">Loại thay đổi</td><td>${e(pl.LoaiThayDoi)}</td></tr>
+        <tr><td>Nội dung cũ</td><td>${e(pl.NoiDungCu || '–')}</td></tr>
+        <tr><td>Nội dung mới</td><td>${e(pl.NoiDungMoi)}</td></tr>
+        <tr><td>Lý do</td><td>${e(pl.LyDo || '–')}</td></tr>
+        <tr><td>Ngày hiệu lực</td><td>${UI.date(pl.NgayHieuLuc)}</td></tr>
+      </table>
+      <p>Các điều khoản khác của hợp đồng ${DB.ma.hd(hd.MaHopDong)} không thay đổi. Phụ lục là một phần không tách rời của hợp đồng, lập thành 02 bản, mỗi bên giữ 01 bản.</p>${ky}`;
+    return;
+  }
+
+  const dv = DB.dvHopDong(hd, hd.NgayBatDau).map(r => { const x = DB.get('DichVu', r.MaDV); return x.LoaiDichVu === 'Theo chỉ số' ? `${x.TenDV} ${UI.num(x.DonGia)} đ/${x.DonViTinh}` : `${x.TenDV} ${UI.num(x.DonGia)} đ/${x.DonViTinh.split('/')[0]}${r.SoLuong > 1 ? ' × ' + r.SoLuong : ''}`; });
+  const nguoi = DB.where('NguoiO', n => n.MaHopDong === hd.MaHopDong && n.NgayVao <= hd.NgayBatDau).map(n => DB.get('KhachThue', n.MaKhachThue).HoTen);
+  const pls = DB.where('PhuLucHopDong', x => x.MaHopDong === hd.MaHopDong);
+  document.title = `In hợp đồng ${DB.ma.hd(hd.MaHopDong)} - Nhà Trọ An Cư`;
+  giay.innerHTML = `${quocHieu}
+    <h1 class="can-giua mt-4 mb-1 tieu-de-in">HỢP ĐỒNG THUÊ PHÒNG TRỌ</h1>
+    <div class="can-giua mb-4"><i>Số: ${DB.ma.hd(hd.MaHopDong)} · Hưng Yên, ngày ${dd} tháng ${mm} năm ${yy}</i></div>
+    ${benA}${benB}
+    <p>Hai bên thống nhất ký hợp đồng thuê phòng với các nội dung sau:</p>
+    <table class="bang-luoi mb-3">
+      <tr><td class="cot-nhan-rong">Phòng</td><td>${e(p.TenPhong)} – ${e(loai.TenLoaiPhong)}, ${p.DienTich} m²${p.Tang != null ? ', tầng ' + p.Tang : ''}</td></tr>
+      <tr><td>Người ở khi nhận phòng</td><td>${e(nguoi.join(', ') || '–')} (tối đa ${p.SoNguoiToiDa} người)</td></tr>
+      <tr><td>Thời hạn thuê</td><td>${hd.ThoiHanThang} tháng, từ ${UI.date(hd.NgayBatDau)} đến ${UI.date(hd.NgayKetThuc)}</td></tr>
+      <tr><td>Giá thuê</td><td>${UI.money(hd.GiaThue)}/tháng${hd.PhanTramGiam ? ` (giảm ${hd.PhanTramGiam}% theo chương trình ${e(km ? km.TenKM.toLowerCase() : 'khuyến mãi')})` : ''}</td></tr>
+      <tr><td>Tiền cọc</td><td>${UI.money(hd.TienCoc)}${hd.NgayThuCoc ? ` – đã thu ngày ${UI.date(hd.NgayThuCoc)}${hd.HinhThucThuCoc ? ' bằng ' + e(hd.HinhThucThuCoc.toLowerCase()) : ''}` : ''}</td></tr>
+      <tr><td>Ngày thanh toán</td><td>Trước ngày ${hd.NgayThanhToanHangThang} hằng tháng</td></tr>
+      <tr><td>Chỉ số lúc nhận phòng</td><td>Điện: ${UI.num(hd.ChiSoDienBanDau)} kWh · Nước: ${UI.num(hd.ChiSoNuocBanDau)} m³</td></tr>
+      <tr><td>Dịch vụ đăng ký</td><td>${e(dv.join(' · ') || '–')}</td></tr>
+    </table>
+    ${(hd.DieuKhoan || '').split('\n').filter(x => x.trim()).map(x => { const m = x.match(/^(Điều \d+[^.]*\.|\[[^\]]+\])\s*(.*)$/); return m ? `<p><b>${e(m[1])}</b> ${e(m[2])}</p>` : `<p>${e(x)}</p>`; }).join('')}
+    <p>Hợp đồng lập thành 02 bản, mỗi bên giữ 01 bản có giá trị như nhau.${pls.length ? ` Kèm theo ${pls.length} phụ lục.` : ''}</p>
+    ${ky}`;
+});
+</script>
+</body>
+</html>

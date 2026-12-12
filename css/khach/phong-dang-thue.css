@@ -1,0 +1,13 @@
+/* =========================================================
+   css/khach/phong-dang-thue.css – riêng cho html/khach/phong-dang-thue.html
+   Lớp của trang: .khu-thong-tin-phong, .bo-anh-phong (ảnh trái, chữ phải), .khu-chu-thich-phong,
+     .khu-nguoi-o, .khu-dich-vu-dang-ky, .khu-chi-so, .anh-phong-lon (ảnh phòng lớn)
+   Lớp JS: .anh-phong-dang-thue, .ten-phong-dang-thue, .trang-thai-hop-dong, .dia-chi-dang-thue,
+     .bang-thong-tin-dang-thue, .thong-bao-hop-dong (đổi lớp màu), .so-nguoi-o, .danh-sach-nguoi-o,
+     .than-bang-dich-vu-dang-ky, .tong-dich-vu, .than-bang-chi-so, .ghi-chu-chi-so, .do-dai-N (thanh điện)
+   ========================================================= */
+.bo-anh-phong { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.anh-phong-dang-thue { flex: 1 1 220px; min-height: 150px; display: grid; border-radius: 12px; overflow: hidden; }
+.anh-phong-lon { height: 100%; min-height: 150px; }
+.khu-chu-thich-phong { flex: 999 1 320px; min-width: 0; }
+.khu-chi-so .pager { margin-top: .75rem; font-size: .85rem; color: var(--muted); }

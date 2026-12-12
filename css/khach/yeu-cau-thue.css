@@ -1,0 +1,8 @@
+/* =========================================================
+   css/khach/yeu-cau-thue.css – riêng cho html/khach/yeu-cau-thue.html
+   Lớp của trang: .khu-tieu-de-trang, .khu-danh-sach, .the-yeu-cau, .anh-yeu-cau
+   Lớp JS (vẽ lại khi dữ liệu đổi): .danh-sach-yeu-cau, .nut-rut-yeu-cau (data-rut), .khu-trong (trạng thái rỗng)
+   ========================================================= */
+.the-yeu-cau .anh-yeu-cau { width: 120px; height: 90px; flex-shrink: 0; }
+.the-yeu-cau .tieu-de-the { color: var(--text); font-weight: 700; }
+.danh-sach-yeu-cau { display: grid; gap: 1rem; }

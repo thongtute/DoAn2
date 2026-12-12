@@ -1,0 +1,10 @@
+/* =========================================================
+   css/quan-tri/khach-thue.css – riêng cho html/quan-tri/khach-thue.html
+   Lớp của trang: .khu-tieu-de, .khu-danh-sach, .o-tim-phong-khach (ô lọc phòng hẹp),
+     .oc-lich-su (ngăn kéo lịch sử thuê, rộng tối đa 440px)
+   Lớp JS: .nut-them-khach, .thanh-tab-khach, .o-tim-khach, .chon-day-khach, .than-bang-khach,
+     .phan-trang-khach, .md-khach (.form-khach, .o-tk-lien-ket, .goi-y-tai-khoan, .khu-tao-tai-khoan),
+     .oc-lich-su (.ls-avatar, .ls-ten, .ls-ma, .ls-noi-dung)
+   ========================================================= */
+.o-tim-phong-khach { max-width: 110px; }
+.oc-lich-su { width: min(440px, 100%); }
