@@ -24,8 +24,8 @@
       <span class="menu-item active"><i class="ic ic-printer"></i>Bản in</span>
     </div>
     <div class="hosokhach">
-      <button class="btn-dangky nut-in-trang" type="button"><i class="ic ic-printer me-1"></i>In / lưu PDF</button>
-      <button class="btn-dangnhap nut-quay-lai" type="button">Quay lại</button>
+      <button class="nut-dang-ky nut-in-trang" type="button"><i class="ic ic-printer cach-phai-nho"></i>In / lưu PDF</button>
+      <button class="nut-dang-nhap nut-quay-lai" type="button">Quay lại</button>
     </div>
   </header>
 
@@ -88,11 +88,11 @@ UI.page(() => {
   const daTruoc = DB.thanhToanCua(h.MaHoaDon).filter(y => y.TrangThai === 'Đã xác nhận' && (y.NgayThanhToan < x.NgayThanhToan || (y.NgayThanhToan === x.NgayThanhToan && y.MaThanhToan <= x.MaThanhToan))).reduce((s, y) => s + y.SoTien, 0);
   document.title = `In phiếu thu ${DB.ma.pt(x.MaThanhToan)} - Nhà Trọ An Cư`;
   giay.innerHTML = `
-  <div class="d-flex justify-content-between">
+  <div class="xep-hang dan-hai-dau">
     <div><b>${e(d.TenDayTro.toUpperCase())}</b><br>${e(DB.diaChi(d))}</div>
-    <div class="text-end">Số: <b>${DB.ma.pt(x.MaThanhToan)}</b><br>Ngày: ${UI.date(x.NgayThanhToan)}</div>
+    <div class="chu-phai">Số: <b>${DB.ma.pt(x.MaThanhToan)}</b><br>Ngày: ${UI.date(x.NgayThanhToan)}</div>
   </div>
-  <h1 class="can-giua my-4 tieu-de-in">PHIẾU THU</h1>
+  <h1 class="can-giua cach-doc-lon tieu-de-in">PHIẾU THU</h1>
   <table class="bang-khong-vien">
     <tr><td class="cot-nhan-phieu">Họ tên người nộp:</td><td><b>${e(kt.HoTen)}</b> – Phòng ${e(p.TenPhong)}</td></tr>
     <tr><td class="cot-nhan-phieu">Lý do nộp:</td><td>Thanh toán hóa đơn ${DB.ma.hdn(h.MaHoaDon)} (tháng ${UI.ky(h.Thang, h.Nam)})${x.GhiChu ? ' – ' + e(x.GhiChu) : ''}</td></tr>
