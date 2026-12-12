@@ -3,9 +3,9 @@
    Lớp của trang: .khu-tieu-de, .khu-so-lieu-hd (không khung, bọc thẻ số liệu), .khu-danh-sach-hd (khung bảng),
      .nhom-nhap-ngan (ô nhập kỳ, rộng vừa nội dung)
    Lớp JS: .nut-lap-hd, .luoi-so-lieu-hd (vẽ lại), .thanh-tab-hd, .o-tim-hd, .chon-ky-hd, .nut-moi-ky-hd, .chon-day-hd,
-     .than-bang-hd (vẽ lại), .phan-trang-hd, .md-tien-mat (.form-tien-mat, .tm-*)
+     .than-bang-hd (vẽ lại), .phan-trang-hd, .md-tien-mat (.bieu-mau-tien-mat, .tm-*)
    ========================================================= */
 .khu-so-lieu-hd { min-width: 0; }
 .khu-danh-sach-hd { padding: 0; }
-.khu-danh-sach-hd .card { border: 0; }
+.khu-danh-sach-hd .the { border: 0; }
 .nhom-nhap-ngan { width: auto; }
