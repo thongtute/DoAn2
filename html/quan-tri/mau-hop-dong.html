@@ -32,10 +32,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -63,8 +63,8 @@
         <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
         <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -79,58 +79,58 @@
               <h2>Mẫu hợp đồng</h2>
               <p>Khi lập hợp đồng, nội dung mẫu được sao chép sang để nhân viên chỉnh theo thỏa thuận.</p>
             </div>
-            <div class="actions"><button class="btn btn-primary nut-tao-mau"><i class="ic ic-plus-lg me-1"></i>Tạo mẫu</button></div>
+            <div class="actions"><button class="nut nut-chinh nut-tao-mau"><i class="ic ic-plus-lg cach-phai-nho"></i>Tạo mẫu</button></div>
           </div>
         </div>
 
-        <div class="row g-3">
+        <div class="hang hang-cach-trung">
           <!--cột trái: danh sách mẫu. [JS] .danh-sach-mau: mỗi mẫu một dòng; mẫu đang chọn có .active-->
-          <div class="col-lg-4">
+          <div class="cot-1-3-lg">
             <div class="o-khung khu-danh-sach-mau">
-              <div class="list-group danh-sach-mau"></div>
+              <div class="ds-muc danh-sach-mau"></div>
             </div>
           </div>
 
-          <!--cột phải: form sửa mẫu. [JS] .form-mau: UI.form() lưu; .tieu-de-mau: "Sửa mẫu" / "Tạo mẫu mới"-->
-          <div class="col-lg-8">
+          <!--cột phải: form sửa mẫu. [JS] .bieu-mau-mau: UI.form() lưu; .tieu-de-mau: "Sửa mẫu" / "Tạo mẫu mới"-->
+          <div class="cot-2-3-lg">
             <div class="o-khung khu-form-mau">
-              <form class="card form-mau" novalidate>
-                <div class="card-header tieu-de-mau"></div>
-                <div class="card-body">
-                  <div class="row g-3">
-                    <div class="col-md-7"><label class="form-label">Tên mẫu <span class="req">*</span></label><input class="form-control" name="TenMau" maxlength="100" required></div>
-                    <div class="col-md-5">
-                      <label class="form-label">Trạng thái</label>
-                      <select class="form-select" name="TrangThai"><option>Đang sử dụng</option><option>Ngừng sử dụng</option></select>
+              <form class="the bieu-mau-mau" novalidate>
+                <div class="the-dau tieu-de-mau"></div>
+                <div class="the-than">
+                  <div class="hang hang-cach-trung">
+                    <div class="cot-7-12-md"><label class="nhan-o">Tên mẫu <span class="req">*</span></label><input class="o-nhap" name="TenMau" maxlength="100" required></div>
+                    <div class="cot-5-12-md">
+                      <label class="nhan-o">Trạng thái</label>
+                      <select class="o-chon" name="TrangThai"><option>Đang sử dụng</option><option>Ngừng sử dụng</option></select>
                     </div>
-                    <div class="col-12">
-                      <label class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" name="LaMacDinh">
-                        <span class="form-check-label">Đặt làm mẫu mặc định khi lập hợp đồng <small class="text-muted">(chỉ một mẫu được mặc định)</small></span>
+                    <div class="cot-het">
+                      <label class="o-tick o-cong-tac">
+                        <input class="o-tick-nut" type="checkbox" name="LaMacDinh">
+                        <span class="o-tick-nhan">Đặt làm mẫu mặc định khi lập hợp đồng <small class="chu-mo">(chỉ một mẫu được mặc định)</small></span>
                       </label>
                     </div>
-                    <div class="col-12">
-                      <label class="form-label">Nội dung điều khoản <span class="req">*</span></label>
+                    <div class="cot-het">
+                      <label class="nhan-o">Nội dung điều khoản <span class="req">*</span></label>
                       <!--[JS] .thanh-truong-mau: các nút chèn trường tự điền; bấm là chèn vào ô điều khoản (data-chen)-->
-                      <div class="d-flex flex-wrap gap-1 mb-2 thanh-truong-mau">
-                        <span class="fs-xs text-muted me-1 align-self-center">Chèn trường tự điền:</span>
+                      <div class="xep-hang xuong-dong khoang-nho cach-duoi-vua thanh-truong-mau">
+                        <span class="co-rat-nho chu-mo cach-phai-nho tu-can-giua">Chèn trường tự điền:</span>
                       </div>
-                      <textarea class="form-control fs-sm mono txt-mau" name="NoiDungDieuKhoan" rows="14" required></textarea>
+                      <textarea class="o-nhap co-nho mono txt-mau" name="NoiDungDieuKhoan" rows="14" required></textarea>
                     </div>
-                    <div class="col-12">
-                      <!--nút bật/tắt phần xem thử (data-target là lớp của khối collapse bên dưới)-->
-                      <button type="button" class="btn btn-sm btn-light" data-toggle="collapse" data-target=".xem-thu-mau"><i class="ic ic-eye me-1"></i>Xem thử với một phòng mẫu</button>
-                      <div class="collapse mt-2 xem-thu-mau">
+                    <div class="cot-het">
+                      <!--nút bật/tắt phần xem thử (data-dich là lớp của khối collapse bên dưới)-->
+                      <button type="button" class="nut nut-nho nut-nhat" data-mo="thu-gon" data-dich=".xem-thu-mau"><i class="ic ic-eye cach-phai-nho"></i>Xem thử với một phòng mẫu</button>
+                      <div class="thu-gon cach-tren-vua xem-thu-mau">
                         <!--[JS] .noi-dung-thu: điều khoản đã điền thử bằng một phòng mẫu-->
-                        <div class="border rounded-3 p-3 fs-sm bg-light noi-dung-thu"></div>
+                        <div class="vien bo-goc-vua dem-trung co-nho nen-sang noi-dung-thu"></div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="card-footer d-flex flex-wrap gap-2 justify-content-between align-items-center py-3">
+                <div class="the-chan xep-hang xuong-dong khoang-vua dan-hai-dau can-giua-doc dem-doc-trung">
                   <!--[JS] .ghi-chu-mau: sửa mẫu không đổi hợp đồng đã lập; mẫu mới chỉ dùng cho hợp đồng sau-->
-                  <small class="text-muted ghi-chu-mau"></small>
-                  <div class="d-flex gap-2"><button type="button" class="btn btn-light nut-hoan-tac-mau">Hoàn tác</button><button class="btn btn-primary">Lưu mẫu</button></div>
+                  <small class="chu-mo ghi-chu-mau"></small>
+                  <div class="xep-hang khoang-vua"><button type="button" class="nut nut-nhat nut-hoan-tac-mau">Hoàn tác</button><button class="nut nut-chinh">Lưu mẫu</button></div>
                 </div>
               </form>
             </div>
@@ -175,10 +175,10 @@
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
   const e = UI.esc;
-  const f = $('.form-mau');
+  const f = $('.bieu-mau-mau');
   let dangChon = (DB.mauMacDinh() || DB.all('MauHopDong')[0] || {}).MaMau || null;
 
-  $('.thanh-truong-mau').insertAdjacentHTML('beforeend', DB.TRUONG_MAU.map(t => `<button type="button" class="btn btn-xs btn-light" data-chen="{${t}}">{${t}}</button>`).join(''));
+  $('.thanh-truong-mau').insertAdjacentHTML('beforeend', DB.TRUONG_MAU.map(t => `<button type="button" class="nut nut-rat-nho nut-nhat" data-chen="{${t}}">{${t}}</button>`).join(''));
   $('.thanh-truong-mau').addEventListener('click', ev => {
     const b = ev.target.closest('[data-chen]'); if (!b) return;
     const t = $('.txt-mau'), s = t.selectionStart, en = t.selectionEnd;
@@ -190,17 +190,17 @@ UI.page(() => {
   const soHD = maMau => DB.where('HopDong', h => h.MaMau === maMau).length;
   function renderDS() {
     $('.danh-sach-mau').innerHTML = DB.all('MauHopDong').slice().sort((a, b) => b.LaMacDinh - a.LaMacDinh || (a.TrangThai === b.TrangThai ? 0 : a.TrangThai === 'Đang sử dụng' ? -1 : 1)).map(m => `
-      <a href="#" class="list-group-item list-group-item-action py-3 ${m.MaMau === dangChon ? 'active' : ''}" data-mau="${m.MaMau}">
-        <div class="d-flex justify-content-between align-items-center"><span class="fw-semibold ${m.TrangThai !== 'Đang sử dụng' && m.MaMau !== dangChon ? 'text-muted' : ''}">${e(m.TenMau)}</span>${m.LaMacDinh ? '<span class="badge text-bg-light">Mặc định</span>' : ''}</div>
-        <small class="${m.MaMau === dangChon ? 'opacity-75' : 'text-muted'}">${e(m.TrangThai)} · cập nhật ${UI.date(m.NgayCapNhat)} · dùng cho ${soHD(m.MaMau)} HĐ</small>
-      </a>`).join('') + (dangChon ? '' : '<div class="list-group-item py-3 active"><div class="fw-semibold">Mẫu mới (chưa lưu)</div></div>');
+      <a href="#" class="ds-muc-dong ds-muc-bam dem-doc-trung ${m.MaMau === dangChon ? 'active' : ''}" data-mau="${m.MaMau}">
+        <div class="xep-hang dan-hai-dau can-giua-doc"><span class="dam-vua ${m.TrangThai !== 'Đang sử dụng' && m.MaMau !== dangChon ? 'chu-mo' : ''}">${e(m.TenMau)}</span>${m.LaMacDinh ? '<span class="huy-hieu huy-hieu-nhat">Mặc định</span>' : ''}</div>
+        <small class="${m.MaMau === dangChon ? 'mo-nhieu' : 'chu-mo'}">${e(m.TrangThai)} · cập nhật ${UI.date(m.NgayCapNhat)} · dùng cho ${soHD(m.MaMau)} HĐ</small>
+      </a>`).join('') + (dangChon ? '' : '<div class="ds-muc-dong dem-doc-trung active"><div class="dam-vua">Mẫu mới (chưa lưu)</div></div>');
   }
   function napForm() {
     UI.resetForm(f);
     const m = DB.get('MauHopDong', dangChon);
     $('.tieu-de-mau').textContent = m ? 'Sửa mẫu' : 'Tạo mẫu mới';
     if (m) UI.fill(f, m); else UI.fill(f, { TrangThai: 'Đang sử dụng', NoiDungDieuKhoan: 'Điều 1. Bên A cho Bên B thuê phòng {TenPhong} để ở. Số người ở tối đa: {SoNguoiToiDa} người.\nĐiều 2. ' });
-    $('.ghi-chu-mau').innerHTML = m ? `<i class="ic ic-shield-check me-1"></i>Sửa mẫu không làm thay đổi ${soHD(m.MaMau)} hợp đồng đã lập từ mẫu này.` : '<i class="ic ic-info-circle me-1"></i>Mẫu mới chỉ dùng cho các hợp đồng lập sau.';
+    $('.ghi-chu-mau').innerHTML = m ? `<i class="ic ic-shield-check cach-phai-nho"></i>Sửa mẫu không làm thay đổi ${soHD(m.MaMau)} hợp đồng đã lập từ mẫu này.` : '<i class="ic ic-info-circle cach-phai-nho"></i>Mẫu mới chỉ dùng cho các hợp đồng lập sau.';
     xemThu();
   }
   function xemThu() {
