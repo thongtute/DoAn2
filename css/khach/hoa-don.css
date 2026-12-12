@@ -4,13 +4,13 @@
      .khu-hoa-don, .khu-lich-su, .tong-hoa-don (bảng tổng trong hộp thoại chi tiết),
      .qr-xem-truoc (ảnh minh chứng xem trước), .qr-khung-anh, .qr-thong-tin-tk
    Lớp JS: .phu-de-hoa-don, .banner-hoa-don (vẽ), .than-bang-hoa-don, .than-bang-lich-su,
-     .md-chi-tiet-hoa-don (.ct-tieu-de, .ct-noi-dung, .ct-nut-in, .ct-nut-tra .d-none),
-     .md-qr-thanh-toan (.form-qr, .qr-tieu-de, .qr-thong-bao-cho, .qr-con-lai, .qr-thieu-anh, .qr-xem-truoc)
+     .md-chi-tiet-hoa-don (.ct-tieu-de, .ct-noi-dung, .ct-nut-in, .ct-nut-tra .an),
+     .md-qr-thanh-toan (.bieu-mau-qr, .qr-tieu-de, .qr-thong-bao-cho, .qr-con-lai, .qr-thieu-anh, .qr-xem-truoc)
    ========================================================= */
 .khu-banner-hoa-don {
   background: linear-gradient(120deg, #2f5be7, #4a74ff); color: #fff; border: 0; padding: 1.5rem;
 }
-.khu-banner-hoa-don .btn-light { border: 0; }
+.khu-banner-hoa-don .nut-nhat { border: 0; }
 .banner-hoa-don { display: flex; }
 .qr-xem-truoc { max-height: 160px; max-width: 100%; }
 .tong-hoa-don { max-width: 340px; }
