@@ -3,7 +3,7 @@
    Lớp của trang: .khu-tieu-de, .khu-giao-dich (khung tab + nội dung), .anh-minh-chung-nho (ảnh trong bảng),
      .anh-minh-chung-lon (ảnh xem to), .ph-minh-chung-mau (ô mẫu khi không có ảnh thật)
    Lớp JS: .tai-khoan-doi-chieu, .thanh-tab-xac-nhan, .noi-dung-xac-nhan (vẽ lại), .phan-trang-xac-nhan,
-     .than-bang-xac-nhan, .md-anh-minh-chung (.anh-lon-minh-chung), .md-tu-choi-ck (.form-tu-choi-ck,
+     .than-bang-xac-nhan, .md-anh-minh-chung (.anh-lon-minh-chung), .md-tu-choi-ck (.bieu-mau-tu-choi-ck,
      .tu-choi-ck-thong-tin, .chon-ly-do-ck)
    ========================================================= */
 .khu-giao-dich { padding: 1rem; }
