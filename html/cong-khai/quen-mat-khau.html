@@ -26,12 +26,12 @@
     </div>
     <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
     <div class="hosokhach">
-      <a class="btn-dangnhap active" href="dang-nhap.html">Đăng nhập</a>
-      <a class="btn-dangky" href="dang-ky.html">Đăng ký</a>
+      <a class="nut-dang-nhap active" href="dang-nhap.html">Đăng nhập</a>
+      <a class="nut-dang-ky" href="dang-ky.html">Đăng ký</a>
       <span class="avatar-khach an">?</span>
       <span class="ten-khach an">Khách</span>
-      <a class="btn-hoso an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so an" href="../khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat an" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -60,42 +60,42 @@
             <!--thanh bước: vạch .on là bước đang làm. [JS] .vach-buoc-1 / .vach-buoc-2 đổi màu khi sang bước 2-->
             <div class="thanh-buoc"><span class="buoc on vach-buoc-1"></span><span class="buoc vach-buoc-2"></span></div>
 
-            <!--Bước 1: nhập email. [JS] .buoc-nhap-email: script gửi mã rồi ẩn form này (.d-none)-->
+            <!--Bước 1: nhập email. [JS] .buoc-nhap-email: script gửi mã rồi ẩn form này (.an)-->
             <form class="buoc-nhap-email" novalidate>
-              <h1 class="mb-1">Quên mật khẩu</h1>
-              <p class="text-muted mb-4">Nhập email bạn dùng khi đăng ký tài khoản.</p>
-              <div class="mb-4">
-                <label class="form-label" for="email-quen">Email</label>
-                <input type="email" class="form-control form-control-lg fs-6" id="email-quen" name="Email" placeholder="ban@email.com" required autocomplete="email">
-                <div class="invalid-feedback">Nhập email hợp lệ.</div>
+              <h1 class="cach-duoi-nho">Quên mật khẩu</h1>
+              <p class="chu-mo cach-duoi-lon">Nhập email bạn dùng khi đăng ký tài khoản.</p>
+              <div class="cach-duoi-lon">
+                <label class="nhan-o" for="email-quen">Email</label>
+                <input type="email" class="o-nhap o-nhap-lon co-thuong" id="email-quen" name="Email" placeholder="ban@email.com" required autocomplete="email">
+                <div class="loi-nhap">Nhập email hợp lệ.</div>
               </div>
-              <button class="btn btn-primary btn-lg w-100 fs-6">Gửi mã xác nhận</button>
-              <p class="text-center mt-4 mb-0 fs-sm"><a href="dang-nhap.html"><i class="ic ic-arrow-left me-1"></i>Quay lại đăng nhập</a></p>
+              <button class="nut nut-chinh nut-lon rong-het co-thuong">Gửi mã xác nhận</button>
+              <p class="chu-giua cach-tren-lon cach-duoi-khong co-nho"><a href="dang-nhap.html"><i class="ic ic-arrow-left cach-phai-nho"></i>Quay lại đăng nhập</a></p>
             </form>
 
-            <!--Bước 2: nhập mã + mật khẩu mới. [JS] .buoc-nhap-ma: hiện sau khi gửi mã (bỏ .d-none)-->
-            <form class="buoc-nhap-ma d-none" novalidate>
-              <h1 class="mb-1">Nhập mã xác nhận</h1>
+            <!--Bước 2: nhập mã + mật khẩu mới. [JS] .buoc-nhap-ma: hiện sau khi gửi mã (bỏ .an)-->
+            <form class="buoc-nhap-ma an" novalidate>
+              <h1 class="cach-duoi-nho">Nhập mã xác nhận</h1>
               <!--[JS] .email-da-gui, .dem-nguoc: script điền email và đếm ngược 5 phút-->
-              <p class="text-muted mb-3">Mã đã gửi tới <b class="email-da-gui"></b>. Hết hạn sau <b class="text-danger dem-nguoc">05:00</b>.</p>
+              <p class="chu-mo cach-duoi-trung">Mã đã gửi tới <b class="email-da-gui"></b>. Hết hạn sau <b class="chu-do dem-nguoc">05:00</b>.</p>
               <!--[JS] .ma-demo: bản demo hiện mã ngay trên màn hình thay cho email thật-->
-              <div class="alert alert-warning py-2 fs-sm"><i class="ic ic-cone-striped me-1"></i>Bản demo không gửi email thật. Mã của bạn: <b class="mono fs-6 ma-demo"></b></div>
-              <div class="mb-3">
-                <label class="form-label" for="ma-xac-nhan">Mã xác nhận (6 số)</label>
-                <input class="form-control form-control-lg text-center mono fs-4 o-ma-xac-nhan" id="ma-xac-nhan" name="MaXacNhan" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required autocomplete="one-time-code">
+              <div class="canh-bao canh-bao-vang dem-doc-vua co-nho"><i class="ic ic-cone-striped cach-phai-nho"></i>Bản demo không gửi email thật. Mã của bạn: <b class="mono co-thuong ma-demo"></b></div>
+              <div class="cach-duoi-trung">
+                <label class="nhan-o" for="ma-xac-nhan">Mã xác nhận (6 số)</label>
+                <input class="o-nhap o-nhap-lon chu-giua mono co-to-hon o-ma-xac-nhan" id="ma-xac-nhan" name="MaXacNhan" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required autocomplete="one-time-code">
               </div>
-              <div class="mb-3">
-                <label class="form-label" for="mat-khau-moi">Mật khẩu mới</label>
-                <input type="password" class="form-control" id="mat-khau-moi" name="MatKhauMoi" minlength="6" required autocomplete="new-password">
-                <div class="form-text">Tối thiểu 6 ký tự.</div>
+              <div class="cach-duoi-trung">
+                <label class="nhan-o" for="mat-khau-moi">Mật khẩu mới</label>
+                <input type="password" class="o-nhap" id="mat-khau-moi" name="MatKhauMoi" minlength="6" required autocomplete="new-password">
+                <div class="chu-goi-y">Tối thiểu 6 ký tự.</div>
               </div>
-              <div class="mb-4">
-                <label class="form-label" for="nhap-lai-mk-moi">Nhập lại mật khẩu mới</label>
-                <input type="password" class="form-control" id="nhap-lai-mk-moi" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password">
+              <div class="cach-duoi-lon">
+                <label class="nhan-o" for="nhap-lai-mk-moi">Nhập lại mật khẩu mới</label>
+                <input type="password" class="o-nhap" id="nhap-lai-mk-moi" name="XacNhanMatKhau" minlength="6" required autocomplete="new-password">
               </div>
-              <button class="btn btn-primary btn-lg w-100 fs-6">Đặt lại mật khẩu</button>
+              <button class="nut nut-chinh nut-lon rong-het co-thuong">Đặt lại mật khẩu</button>
               <!--[JS] .nut-gui-lai: gửi lại mã (mã cũ hết hiệu lực)-->
-              <p class="text-center mt-3 mb-0 fs-sm">Chưa nhận được mã? <a href="#" class="nut-gui-lai">Gửi lại</a></p>
+              <p class="chu-giua cach-tren-trung cach-duoi-khong co-nho">Chưa nhận được mã? <a href="#" class="nut-gui-lai">Gửi lại</a></p>
             </form>
           </div>
         </div>
@@ -162,8 +162,8 @@ UI.page(() => {
   UI.form(buoc1, d => {
     email = d.Email;
     gui();
-    buoc1.classList.add('d-none');
-    buoc2.classList.remove('d-none');
+    buoc1.classList.add('an');
+    buoc2.classList.remove('an');
     $('.vach-buoc-2').classList.add('on');
     buoc2.elements.MaXacNhan.focus();
     return 'Đã gửi mã xác nhận';
