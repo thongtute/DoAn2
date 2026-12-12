@@ -28,13 +28,13 @@
     <!--khu tài khoản bên phải-->
     <div class="hosokhach">
       <!--[JS] khung-khach.js: hai nút này hiện khi CHƯA đăng nhập, bị ẩn (.an) khi đã đăng nhập-->
-      <a class="btn-dangnhap" href="html/cong-khai/dang-nhap.html">Đăng nhập</a>
-      <a class="btn-dangky" href="html/cong-khai/dang-ky.html">Đăng ký</a>
+      <a class="nut-dang-nhap" href="html/cong-khai/dang-nhap.html">Đăng nhập</a>
+      <a class="nut-dang-ky" href="html/cong-khai/dang-ky.html">Đăng ký</a>
       <!--[JS] khung-khach.js: 4 phần dưới đây mặc định ẩn (.an), hiện khi ĐÃ đăng nhập-->
       <span class="avatar-khach an">?</span>
       <span class="ten-khach an">Khách</span>
-      <a class="btn-hoso an" href="html/khach/thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat an" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so an" href="html/khach/thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat an" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -51,13 +51,13 @@
         <div class="o-tu-khoa">
           <i class="ic ic-search"></i>
           <!--[JS] .o-tu-khoa-nhap: gõ là lọc lại danh sách (sự kiện input)-->
-          <input class="form-control o-tu-khoa-nhap" name="TuKhoa" placeholder="Tên phòng, đường, phường…">
+          <input class="o-nhap o-tu-khoa-nhap" name="TuKhoa" placeholder="Tên phòng, đường, phường…">
         </div>
         <!--[JS] .chon-day: JS đổ tên các dãy trọ vào đây-->
-        <select class="form-select chon-day" name="MaDayTro" aria-label="Dãy trọ"></select>
+        <select class="o-chon chon-day" name="MaDayTro" aria-label="Dãy trọ"></select>
         <!--[JS] .chon-loai: JS đổ các loại phòng vào đây-->
-        <select class="form-select chon-loai" name="MaLoaiPhong" aria-label="Loại phòng"></select>
-        <button class="btn btn-primary"><i class="ic ic-search me-1"></i>Tìm phòng</button>
+        <select class="o-chon chon-loai" name="MaLoaiPhong" aria-label="Loại phòng"></select>
+        <button class="nut nut-chinh"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng</button>
       </form>
       <!--[JS] .thong-ke-nhanh: số phòng trống, số dãy trọ, khuyến mãi thuê dài hạn (do JS vẽ)-->
       <div class="thong-ke-nhanh"></div>
@@ -76,42 +76,42 @@
             <!--lọc theo khoảng giá-->
             <div class="muc-loc">
               <div class="tieu-de-loc">Khoảng giá (đ/tháng)</div>
-              <div class="d-flex gap-2 align-items-center">
-                <input type="number" class="form-control form-control-sm" name="GiaTu" placeholder="Từ" step="any" min="0">
-                <span class="text-muted">–</span>
-                <input type="number" class="form-control form-control-sm" name="GiaDen" placeholder="Đến" step="any" min="0">
+              <div class="xep-hang khoang-vua can-giua-doc">
+                <input type="number" class="o-nhap o-nhap-nho" name="GiaTu" placeholder="Từ" step="any" min="0">
+                <span class="chu-mo">–</span>
+                <input type="number" class="o-nhap o-nhap-nho" name="GiaDen" placeholder="Đến" step="any" min="0">
               </div>
-              <!--[JS] .btn-gia: bấm để điền khoảng giá sẵn có (data-gia) – index.js-->
-              <div class="d-flex flex-wrap gap-1 mt-2">
-                <button type="button" class="btn btn-light btn-xs btn-gia" data-gia="0-2000000">Dưới 2 triệu</button>
-                <button type="button" class="btn btn-light btn-xs btn-gia" data-gia="2000000-3000000">2 – 3 triệu</button>
-                <button type="button" class="btn btn-light btn-xs btn-gia" data-gia="3000000-">Trên 3 triệu</button>
+              <!--[JS] .nut-gia: bấm để điền khoảng giá sẵn có (data-gia) – index.js-->
+              <div class="xep-hang xuong-dong khoang-nho cach-tren-vua">
+                <button type="button" class="nut nut-nhat nut-rat-nho nut-gia" data-gia="0-2000000">Dưới 2 triệu</button>
+                <button type="button" class="nut nut-nhat nut-rat-nho nut-gia" data-gia="2000000-3000000">2 – 3 triệu</button>
+                <button type="button" class="nut nut-nhat nut-rat-nho nut-gia" data-gia="3000000-">Trên 3 triệu</button>
               </div>
             </div>
             <!--lọc theo diện tích (chọn một)-->
             <div class="muc-loc">
               <div class="tieu-de-loc">Diện tích</div>
-              <div class="d-grid gap-1">
-                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="" checked><span class="form-check-label">Tất cả</span></label>
-                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="0-20"><span class="form-check-label">Dưới 20 m²</span></label>
-                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="20-30"><span class="form-check-label">20 – 30 m²</span></label>
-                <label class="form-check"><input class="form-check-input" type="radio" name="DienTich" value="30-"><span class="form-check-label">Trên 30 m²</span></label>
+              <div class="xep-luoi khoang-nho">
+                <label class="o-tick"><input class="o-tick-nut" type="radio" name="DienTich" value="" checked><span class="o-tick-nhan">Tất cả</span></label>
+                <label class="o-tick"><input class="o-tick-nut" type="radio" name="DienTich" value="0-20"><span class="o-tick-nhan">Dưới 20 m²</span></label>
+                <label class="o-tick"><input class="o-tick-nut" type="radio" name="DienTich" value="20-30"><span class="o-tick-nhan">20 – 30 m²</span></label>
+                <label class="o-tick"><input class="o-tick-nut" type="radio" name="DienTich" value="30-"><span class="o-tick-nhan">Trên 30 m²</span></label>
               </div>
             </div>
             <!--lọc theo số người ở-->
             <div class="muc-loc">
               <div class="tieu-de-loc">Số người ở</div>
-              <select class="form-select form-select-sm" name="SoNguoi" aria-label="Số người ở">
+              <select class="o-chon o-chon-nho" name="SoNguoi" aria-label="Số người ở">
                 <option value="">Không yêu cầu</option><option value="2">Từ 2 người</option><option value="3">Từ 3 người</option><option value="4">Từ 4 người</option>
               </select>
             </div>
             <!--[JS] .danh-sach-tien-nghi: index.js đổ danh sách ô chọn tiện nghi lấy từ DB.TIEN_NGHI-->
             <div class="muc-loc">
               <div class="tieu-de-loc">Tiện nghi</div>
-              <div class="d-grid gap-1 danh-sach-tien-nghi"></div>
+              <div class="xep-luoi khoang-nho danh-sach-tien-nghi"></div>
             </div>
-            <div class="muc-loc d-flex gap-2">
-              <button type="reset" class="btn btn-light flex-fill">Xóa lọc</button>
+            <div class="muc-loc xep-hang khoang-vua">
+              <button type="reset" class="nut nut-nhat gian-deu">Xóa lọc</button>
             </div>
           </form>
         </div>
@@ -121,42 +121,42 @@
       <div class="cot-doc">
         <!--khu kết quả: tiêu đề có số phòng, sắp xếp, lưới phòng-->
         <div class="o-khung khu-ket-qua">
-          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+          <div class="xep-hang xuong-dong khoang-vua can-giua-doc dan-hai-dau cach-duoi-trung">
             <div>
               <!--[JS] .tieu-de-ket-qua: index.js ghi "N phòng đang trống" (có "phù hợp" khi đang lọc)-->
-              <h2 class="h5 fw-bold mb-0 tieu-de-ket-qua">Phòng đang trống</h2>
-              <small class="text-muted">Phòng đã thuê hoặc đang sửa chữa không hiển thị ở đây.</small>
+              <h2 class="h5 dam cach-duoi-khong tieu-de-ket-qua">Phòng đang trống</h2>
+              <small class="chu-mo">Phòng đã thuê hoặc đang sửa chữa không hiển thị ở đây.</small>
             </div>
             <!--[JS] .chon-sap-xep: đổi thứ tự hiển thị (giá tăng/giảm, diện tích)-->
-            <select class="form-select w-auto chon-sap-xep" aria-label="Sắp xếp">
+            <select class="o-chon rong-tu-dong chon-sap-xep" aria-label="Sắp xếp">
               <option value="gia-tang">Giá thuê tăng dần</option>
               <option value="gia-giam">Giá thuê giảm dần</option>
               <option value="dien-tich">Diện tích lớn nhất</option>
             </select>
           </div>
           <!--[JS] .luoi-phong: index.js vẽ các thẻ phòng (.the-phong) vào đây-->
-          <div class="row g-3 luoi-phong"></div>
+          <div class="hang hang-cach-trung luoi-phong"></div>
           <!--[JS] .khong-co-ket-qua: index.js bỏ .an khi không có phòng nào khớp bộ lọc-->
           <div class="khong-co-ket-qua an">
-            <div class="empty"><i class="ic ic-house-x"></i><div class="fw-semibold text-body">Không có phòng phù hợp</div><div>Thử nới khoảng giá hoặc bỏ bớt tiện nghi.</div>
-              <!--[JS] .btn-xoa-loc-tat-ca: xóa toàn bộ bộ lọc và ô tìm-->
-              <button class="btn btn-light btn-sm mt-3 btn-xoa-loc-tat-ca">Xóa toàn bộ bộ lọc</button></div>
+            <div class="empty"><i class="ic ic-house-x"></i><div class="dam-vua chu-thuong">Không có phòng phù hợp</div><div>Thử nới khoảng giá hoặc bỏ bớt tiện nghi.</div>
+              <!--[JS] .nut-xoa-loc-tat-ca: xóa toàn bộ bộ lọc và ô tìm-->
+              <button class="nut nut-nhat nut-nho cach-tren-trung nut-xoa-loc-tat-ca">Xóa toàn bộ bộ lọc</button></div>
           </div>
         </div>
 
         <!--khối liên hệ chủ trọ (neo #lien-he của menu)-->
         <div class="o-khung khu-lien-he" id="lien-he">
-          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+          <div class="xep-hang xuong-dong khoang-trung can-giua-doc dan-hai-dau">
             <div>
-              <div class="fw-bold">Cần tư vấn thêm?</div>
+              <div class="dam">Cần tư vấn thêm?</div>
               <!--[JS] .ten-chu-tro: index.js điền họ tên chủ trọ-->
-              <div class="text-muted fs-sm">Gọi chủ trọ <span class="ten-chu-tro"></span> hoặc đăng ký tài khoản để gửi yêu cầu thuê và hẹn giờ xem phòng.</div>
+              <div class="chu-mo co-nho">Gọi chủ trọ <span class="ten-chu-tro"></span> hoặc đăng ký tài khoản để gửi yêu cầu thuê và hẹn giờ xem phòng.</div>
             </div>
-            <div class="d-flex gap-2">
+            <div class="xep-hang khoang-vua">
               <!--[JS] .nut-goi-chu-tro: index.js đặt số điện thoại chủ trọ vào href và nhãn-->
-              <a class="btn btn-light nut-goi-chu-tro" href="#"><i class="ic ic-telephone me-1"></i><span></span></a>
+              <a class="nut nut-nhat nut-goi-chu-tro" href="#"><i class="ic ic-telephone cach-phai-nho"></i><span></span></a>
               <!--[JS] .nut-dang-ky-khach: index.js xóa nút này khi đã đăng nhập-->
-              <a class="btn btn-primary nut-dang-ky-khach" href="html/cong-khai/dang-ky.html">Đăng ký tài khoản</a>
+              <a class="nut nut-chinh nut-dang-ky-khach" href="html/cong-khai/dang-ky.html">Đăng ký tài khoản</a>
             </div>
           </div>
         </div>
@@ -206,7 +206,7 @@ UI.page(() => {
 
   $('.chon-day').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => d.TenDayTro, null, 'Tất cả dãy trọ');
   $('.chon-loai').innerHTML = UI.options(DB.all('LoaiPhong'), l => l.MaLoaiPhong, l => l.TenLoaiPhong, null, 'Tất cả loại phòng');
-  $('.danh-sach-tien-nghi').innerHTML = DB.TIEN_NGHI.map(t => `<label class="form-check"><input class="form-check-input" type="checkbox" name="TienNghi" value="${e(t)}"><span class="form-check-label">${e(t === 'Giường tủ' ? 'Giường, tủ' : t)}</span></label>`).join('');
+  $('.danh-sach-tien-nghi').innerHTML = DB.TIEN_NGHI.map(t => `<label class="o-tick"><input class="o-tick-nut" type="checkbox" name="TienNghi" value="${e(t)}"><span class="o-tick-nhan">${e(t === 'Giường tủ' ? 'Giường, tủ' : t)}</span></label>`).join('');
 
   const chu = DB.find('TaiKhoan', t => t.MaVaiTro === DB.ROLE.CHU_TRO);
   if (chu) { $('.ten-chu-tro').textContent = chu.HoTen; $('.nut-goi-chu-tro').href = 'tel:' + chu.SoDienThoai; $('.nut-goi-chu-tro span').textContent = UI.fmtPhone(chu.SoDienThoai); }
@@ -245,31 +245,31 @@ UI.page(() => {
       const d = DB.get('DayTro', p.MaDayTro), loai = DB.get('LoaiPhong', p.MaLoaiPhong);
       const anh = DB.find('AnhPhong', a => a.MaPhong === p.MaPhong);
       const ychd = DB.where('YeuCauThue', y => y.MaPhong === p.MaPhong && y.TrangThai === 'Chờ duyệt').length;
-      return `<div class="col-sm-6 col-xl-4">
+      return `<div class="cot-1-2-sm cot-1-3-xl">
         <a class="the-phong" href="html/cong-khai/phong-chi-tiet.html?id=${p.MaPhong}">
           ${UI.ph(anh && anh.DuongDan, p.MaPhong).replace('</div>', `<span class="nhan-loai-phong">${e(loai.TenLoaiPhong)}</span></div>`)}
           <div class="than-the-phong">
             <div class="ten-phong">Phòng ${e(p.TenPhong)}</div>
-            <div class="dia-chi-phong"><i class="ic ic-geo-alt me-1"></i>${e(DB.tenDay(d.MaDayTro))} · ${e(d.SoNha + ' ' + d.Duong + ', ' + d.PhuongXa.replace('Phường', 'P.'))}</div>
-            <div class="thong-tin-phong"><span><i class="ic ic-arrows-angle-expand me-1"></i>${p.DienTich} m²</span><span><i class="ic ic-people me-1"></i>Tối đa ${p.SoNguoiToiDa}</span>${p.Tang != null ? `<span><i class="ic ic-layers me-1"></i>Tầng ${p.Tang}</span>` : ''}</div>
+            <div class="dia-chi-phong"><i class="ic ic-geo-alt cach-phai-nho"></i>${e(DB.tenDay(d.MaDayTro))} · ${e(d.SoNha + ' ' + d.Duong + ', ' + d.PhuongXa.replace('Phường', 'P.'))}</div>
+            <div class="thong-tin-phong"><span><i class="ic ic-arrows-angle-expand cach-phai-nho"></i>${p.DienTich} m²</span><span><i class="ic ic-people cach-phai-nho"></i>Tối đa ${p.SoNguoiToiDa}</span>${p.Tang != null ? `<span><i class="ic ic-layers cach-phai-nho"></i>Tầng ${p.Tang}</span>` : ''}</div>
             <div class="thong-tin-phong">${DB.tienNghi(p).slice(0, 3).map(t => `<span class="tag">${e(t)}</span>`).join('')}</div>
-            <div class="d-flex justify-content-between align-items-end">
+            <div class="xep-hang dan-hai-dau can-duoi">
               <div class="gia-phong">${UI.num(p.GiaThue)} đ <small>/tháng</small></div>
-              ${ychd ? `<small class="text-muted"><i class="ic ic-fire text-danger"></i> ${ychd} người hỏi</small>` : ''}
+              ${ychd ? `<small class="chu-mo"><i class="ic ic-fire chu-do"></i> ${ychd} người hỏi</small>` : ''}
             </div>
           </div>
         </a>
       </div>`;
     }).join('');
 
-    frmLoc.querySelectorAll('.btn-gia').forEach(b => b.classList.toggle('btn-soft', b.dataset.gia === `${loc.GiaTu === '' ? 0 : loc.GiaTu}-${loc.GiaDen}`));
+    frmLoc.querySelectorAll('.nut-gia').forEach(b => b.classList.toggle('nut-nhe', b.dataset.gia === `${loc.GiaTu === '' ? 0 : loc.GiaTu}-${loc.GiaDen}`));
   }
 
   function heroFacts() {
     const trong = DB.where('PhongTro', p => p.TrangThai === 'Trống').length;
     const km = DB.kmHopLe(999)[0];
     $('.thong-ke-nhanh').innerHTML = `<span><b>${trong}</b> phòng đang trống</span><span><b>${DB.all('DayTro').length}</b> dãy trọ tại Hưng Yên</span>` +
-      (km ? `<span><i class="ic ic-percent me-1"></i>Thuê từ ${km.ThoiHanToiThieu} tháng giảm <b>${km.PhanTramGiam}%</b> tiền phòng</span>` : '');
+      (km ? `<span><i class="ic ic-percent cach-phai-nho"></i>Thuê từ ${km.ThoiHanToiThieu} tháng giảm <b>${km.PhanTramGiam}%</b> tiền phòng</span>` : '');
   }
 
   frmTim.addEventListener('submit', ev => {
@@ -286,13 +286,13 @@ UI.page(() => {
   frmLoc.addEventListener('input', render);
   frmLoc.addEventListener('change', render);
   frmLoc.addEventListener('reset', () => setTimeout(render));
-  frmLoc.querySelectorAll('.btn-gia').forEach(b => b.addEventListener('click', () => {
+  frmLoc.querySelectorAll('.nut-gia').forEach(b => b.addEventListener('click', () => {
     const [a, c] = b.dataset.gia.split('-');
     frmLoc.elements.GiaTu.value = a === '0' ? '' : a; frmLoc.elements.GiaDen.value = c;
     render();
   }));
   $('.chon-sap-xep').addEventListener('change', render);
-  $('.btn-xoa-loc-tat-ca').addEventListener('click', () => { frmLoc.reset(); frmTim.reset(); history.replaceState(null, '', location.pathname); render(); });
+  $('.nut-xoa-loc-tat-ca').addEventListener('click', () => { frmLoc.reset(); frmTim.reset(); history.replaceState(null, '', location.pathname); render(); });
 
   heroFacts(); render();
   UI.onChange(() => { heroFacts(); render(); });
