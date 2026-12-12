@@ -30,8 +30,8 @@
     <div class="hosokhach">
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Khách</span>
-      <a class="btn-hoso" href="thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so" href="thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -49,14 +49,14 @@
           <div class="nhom-menu">Phòng đang thuê</div>
           <a class="menu-item" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng của tôi</a>
           <a class="menu-item active" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem badge rounded-pill text-bg-danger d-none" data-dem="hoa-don"></span></a>
+          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
           <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố</a>
         </div>
         <!--[JS] .chi-khach-chua-thue: dòng gợi ý; bị xóa khi khách đã đứng tên hợp đồng-->
-        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle me-1"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
+        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle cach-phai-nho"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
         <div class="chan-menu-trai">
-          <a href="../../index.html"><i class="ic ic-search me-1"></i>Tìm phòng trống</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng trống</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -71,7 +71,7 @@
               <h2 class="tieu-de-hop-dong"></h2>
               <p class="phu-de-hop-dong"></p>
             </div>
-            <div class="actions"><a class="btn btn-light nut-in-hop-dong" href="#" target="_blank"><i class="ic ic-printer me-1"></i>In hợp đồng</a></div>
+            <div class="actions"><a class="nut nut-nhat nut-in-hop-dong" href="#" target="_blank"><i class="ic ic-printer cach-phai-nho"></i>In hợp đồng</a></div>
           </div>
         </div>
 
@@ -81,23 +81,23 @@
           <dl class="kv bang-thong-tin-hop-dong"></dl>
         </div>
 
-        <!--khu điều khoản: nút bật/tắt phần nội dung (data-target=".dieu-khoan" là lớp của khối collapse bên dưới)-->
+        <!--khu điều khoản: nút bật/tắt phần nội dung (data-dich=".dieu-khoan" là lớp của khối collapse bên dưới)-->
         <div class="o-khung khu-dieu-khoan">
           <div class="tieu-de-khu">
             <i class="ic ic-journal-text"></i>Điều khoản
-            <button class="btn btn-sm btn-light ms-auto" data-toggle="collapse" data-target=".dieu-khoan">Xem / thu gọn</button>
+            <button class="nut nut-nho nut-nhat cach-trai-tu-dong" data-mo="thu-gon" data-dich=".dieu-khoan">Xem / thu gọn</button>
           </div>
           <!--[JS] .noi-dung-dieu-khoan: ghi nội dung điều khoản riêng của hợp đồng (xuống dòng theo CSS)-->
-          <div class="collapse dieu-khoan">
-            <div class="fs-sm noi-dung-dieu-khoan"></div>
+          <div class="thu-gon dieu-khoan">
+            <div class="co-nho noi-dung-dieu-khoan"></div>
           </div>
         </div>
 
         <!--khu phụ lục. [JS] .so-phu-luc: số phụ lục; .than-bang-phu-luc: mỗi phụ lục một dòng, có nút in-->
         <div class="o-khung khu-phu-luc">
-          <div class="tieu-de-khu"><i class="ic ic-files"></i>Phụ lục hợp đồng <span class="ms-auto text-muted fs-sm so-phu-luc"></span></div>
-          <div class="table-responsive">
-            <table class="table table-hover">
+          <div class="tieu-de-khu"><i class="ic ic-files"></i>Phụ lục hợp đồng <span class="cach-trai-tu-dong chu-mo co-nho so-phu-luc"></span></div>
+          <div class="bang-cuon">
+            <table class="bang bang-di-chuot">
               <thead><tr><th>Số</th><th>Loại thay đổi</th><th>Nội dung cũ</th><th>Nội dung mới</th><th>Hiệu lực</th><th class="actions-col"></th></tr></thead>
               <tbody class="than-bang-phu-luc"></tbody>
             </table>
@@ -158,19 +158,19 @@ UI.page(() => {
       <div><dt>Người đại diện</dt><dd>${e(dd.HoTen)}</dd></div>
       <div><dt>Ngày bắt đầu</dt><dd>${UI.date(hd.NgayBatDau)}</dd></div>
       <div><dt>Thời hạn</dt><dd>${hd.ThoiHanThang} tháng</dd></div>
-      <div><dt>Ngày kết thúc</dt><dd>${UI.date(hd.NgayKetThuc)} <small class="text-muted fw-normal">(${UI.daysText(DB.hdConLai(hd))})</small></dd></div>
+      <div><dt>Ngày kết thúc</dt><dd>${UI.date(hd.NgayKetThuc)} <small class="chu-mo khong-dam">(${UI.daysText(DB.hdConLai(hd))})</small></dd></div>
       <div><dt>Giá thuê</dt><dd>${UI.money(hd.GiaThue)}/tháng</dd></div>
       <div><dt>Khuyến mãi</dt><dd>${hd.PhanTramGiam ? `${e(km ? km.TenKM : 'Khuyến mãi')} · −${hd.PhanTramGiam}%` : 'Không'}</dd></div>
-      <div><dt>Tiền cọc</dt><dd>${UI.money(hd.TienCoc)} ${hd.NgayThuCoc ? `<small class="text-muted fw-normal">· ${e((hd.HinhThucThuCoc || '').toLowerCase())} ${UI.date(hd.NgayThuCoc)}</small>` : ''}</dd></div>
+      <div><dt>Tiền cọc</dt><dd>${UI.money(hd.TienCoc)} ${hd.NgayThuCoc ? `<small class="chu-mo khong-dam">· ${e((hd.HinhThucThuCoc || '').toLowerCase())} ${UI.date(hd.NgayThuCoc)}</small>` : ''}</dd></div>
       <div><dt>Thanh toán hằng tháng</dt><dd>Trước ngày ${hd.NgayThanhToanHangThang}</dd></div>`;
     $('.noi-dung-dieu-khoan').textContent = hd.DieuKhoan || 'Không có điều khoản riêng.';
 
     const pl = DB.where('PhuLucHopDong', x => x.MaHopDong === hd.MaHopDong).sort((a, b) => b.SoPhuLuc - a.SoPhuLuc);
     $('.so-phu-luc').textContent = pl.length + ' phụ lục';
     $('.than-bang-phu-luc').innerHTML = pl.map(x => `<tr>
-      <td class="fw-600">${DB.ma.pl(x.SoPhuLuc)}</td><td><span class="tag">${e(x.LoaiThayDoi)}</span></td>
-      <td class="fs-sm text-muted">${e(x.NoiDungCu || '–')}</td><td class="fs-sm">${e(x.NoiDungMoi)}</td><td>${UI.date(x.NgayHieuLuc)}</td>
-      <td class="actions-col"><a class="btn btn-sm btn-light" href="../in/hop-dong.html?id=${hd.MaHopDong}&pl=${x.MaPhuLuc}" target="_blank" title="In phụ lục"><i class="ic ic-printer"></i></a></td></tr>`).join('') || UI.emptyRow(6, 'Hợp đồng chưa có phụ lục.');
+      <td class="dam-vua">${DB.ma.pl(x.SoPhuLuc)}</td><td><span class="tag">${e(x.LoaiThayDoi)}</span></td>
+      <td class="co-nho chu-mo">${e(x.NoiDungCu || '–')}</td><td class="co-nho">${e(x.NoiDungMoi)}</td><td>${UI.date(x.NgayHieuLuc)}</td>
+      <td class="actions-col"><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${hd.MaHopDong}&pl=${x.MaPhuLuc}" target="_blank" title="In phụ lục"><i class="ic ic-printer"></i></a></td></tr>`).join('') || UI.emptyRow(6, 'Hợp đồng chưa có phụ lục.');
   }
 
   render();
