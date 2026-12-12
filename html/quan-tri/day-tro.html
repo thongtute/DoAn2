@@ -213,7 +213,7 @@ UI.page(() => {
           <div class="co-nho chu-mo cach-duoi-vua"><i class="ic ic-geo-alt cach-phai-nho"></i>${e(DB.diaChi(d))}</div>
           ${d.MoTa ? `<div class="co-rat-nho chu-mo cach-duoi-trung">${e(d.MoTa)}</div>` : ''}
           <div class="xep-hang xuong-dong khoang-vua cach-duoi-trung">
-            ${thue ? `<span class="trang-thai trang-thai-xanh-duong">${thue} đã thuê</span>` : ''}${n('Trống') ? `<span class="trang-thai trang-thai-xanh">${n('Trống')} trống</span>` : ''}${n('Đang sửa chữa') ? `<span class="trang-thai trang-thai-vang">${n('Đang sửa chữa')} sửa chữa</span>` : ''}
+            ${thue ? `<span class="trang-thai trang-thai-xanh-duong">${thue} đã thuê</span>` : ''}${n('Trống') ? `<span class="trang-thai trang-thai-xanh-la">${n('Trống')} trống</span>` : ''}${n('Đang sửa chữa') ? `<span class="trang-thai trang-thai-vang">${n('Đang sửa chữa')} sửa chữa</span>` : ''}
             ${!ps.length ? '<span class="trang-thai trang-thai-xam">Chưa có phòng</span>' : ''}
           </div>
           <div class="xep-hang dan-hai-dau can-giua-doc">
