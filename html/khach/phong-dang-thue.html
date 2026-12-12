@@ -31,8 +31,8 @@
     <div class="hosokhach">
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Khách</span>
-      <a class="btn-hoso" href="thong-tin-ca-nhan.html">Hồ sơ</a>
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <a class="nut-ho-so" href="thong-tin-ca-nhan.html">Hồ sơ</a>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -50,14 +50,14 @@
           <div class="nhom-menu">Phòng đang thuê</div>
           <a class="menu-item active" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng của tôi</a>
           <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem badge rounded-pill text-bg-danger d-none" data-dem="hoa-don"></span></a>
+          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
           <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố</a>
         </div>
         <!--[JS] .chi-khach-chua-thue: dòng gợi ý; bị xóa khi khách đã đứng tên hợp đồng-->
-        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle me-1"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
+        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle cach-phai-nho"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
         <div class="chan-menu-trai">
-          <a href="../../index.html"><i class="ic ic-search me-1"></i>Tìm phòng trống</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng trống</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -70,13 +70,13 @@
             <!--[JS] .anh-phong-dang-thue: script vẽ ảnh phòng (hoặc ô thay thế)-->
             <div class="anh-phong-dang-thue"></div>
             <div class="khu-chu-thich-phong">
-              <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+              <div class="xep-hang xuong-dong khoang-vua can-giua-doc cach-duoi-nho">
                 <!--[JS] .ten-phong-dang-thue: "Phòng …"; .trang-thai-hop-dong: nhãn trạng thái hợp đồng-->
-                <h2 class="h4 fw-bold m-0 ten-phong-dang-thue"></h2>
+                <h2 class="h4 dam cach-khong ten-phong-dang-thue"></h2>
                 <span class="trang-thai-hop-dong"></span>
               </div>
               <!--[JS] .dia-chi-dang-thue: dãy trọ và địa chỉ-->
-              <div class="text-muted mb-3"><i class="ic ic-geo-alt me-1"></i><span class="dia-chi-dang-thue"></span></div>
+              <div class="chu-mo cach-duoi-trung"><i class="ic ic-geo-alt cach-phai-nho"></i><span class="dia-chi-dang-thue"></span></div>
               <!--[JS] .bang-thong-tin-dang-thue: loại phòng, giá thuê, hạn thanh toán, ngày hết hạn hợp đồng-->
               <dl class="kv bang-thong-tin-dang-thue"></dl>
             </div>
@@ -84,29 +84,29 @@
         </div>
 
         <!--[JS] .thong-bao-hop-dong: cảnh báo hợp đồng đã hết hạn hoặc sắp hết hạn (đổi lớp màu theo tình trạng)-->
-        <div class="alert d-none thong-bao-hop-dong"></div>
+        <div class="canh-bao an thong-bao-hop-dong"></div>
 
-        <div class="row g-3">
+        <div class="hang hang-cach-trung">
           <!--khu người ở. [JS] .so-nguoi-o: số người / sức chứa; .danh-sach-nguoi-o: danh sách người ở-->
-          <div class="col-lg-5">
+          <div class="cot-5-12-lg">
             <div class="o-khung khu-nguoi-o">
-              <div class="tieu-de-khu"><i class="ic ic-people"></i>Người ở <span class="ms-auto text-muted fs-sm so-nguoi-o"></span></div>
-              <ul class="list-group list-group-flush danh-sach-nguoi-o"></ul>
+              <div class="tieu-de-khu"><i class="ic ic-people"></i>Người ở <span class="cach-trai-tu-dong chu-mo co-nho so-nguoi-o"></span></div>
+              <ul class="ds-muc ds-muc-phang danh-sach-nguoi-o"></ul>
             </div>
           </div>
 
           <!--khu dịch vụ đăng ký. [JS] .than-bang-dich-vu-dang-ky: các dịch vụ cố định; .tong-dich-vu: tổng tiền/tháng-->
-          <div class="col-lg-7">
+          <div class="cot-7-12-lg">
             <div class="o-khung khu-dich-vu-dang-ky">
               <div class="tieu-de-khu"><i class="ic ic-plug"></i>Dịch vụ đã đăng ký</div>
-              <div class="table-responsive">
-                <table class="table">
-                  <thead><tr><th>Dịch vụ</th><th class="text-end">SL</th><th class="text-end">Đơn giá</th><th class="text-end">Tiền/tháng</th></tr></thead>
+              <div class="bang-cuon">
+                <table class="bang">
+                  <thead><tr><th>Dịch vụ</th><th class="chu-phai">SL</th><th class="chu-phai">Đơn giá</th><th class="chu-phai">Tiền/tháng</th></tr></thead>
                   <tbody class="than-bang-dich-vu-dang-ky"></tbody>
-                  <tfoot><tr><td colspan="3" class="fw-600">Cố định mỗi tháng (chưa gồm điện, nước)</td><td class="text-end fw-bold money tong-dich-vu"></td></tr></tfoot>
+                  <tfoot><tr><td colspan="3" class="dam-vua">Cố định mỗi tháng (chưa gồm điện, nước)</td><td class="chu-phai dam money tong-dich-vu"></td></tr></tfoot>
                 </table>
               </div>
-              <div class="fs-xs text-muted">Muốn thêm/bớt dịch vụ hoặc người ở, vui lòng liên hệ nhân viên để lập phụ lục hợp đồng.</div>
+              <div class="co-rat-nho chu-mo">Muốn thêm/bớt dịch vụ hoặc người ở, vui lòng liên hệ nhân viên để lập phụ lục hợp đồng.</div>
             </div>
           </div>
         </div>
@@ -114,10 +114,10 @@
         <!--khu chỉ số điện nước. [JS] .than-bang-chi-so: mỗi kỳ một dòng (thanh tiêu thụ điện vẽ bằng lớp do-dai-N); .ghi-chu-chi-so: chỉ số lúc nhận phòng-->
         <div class="o-khung khu-chi-so">
           <div class="tieu-de-khu"><i class="ic ic-speedometer2"></i>Chỉ số điện nước theo tháng</div>
-          <div class="table-responsive">
-            <table class="table table-hover">
+          <div class="bang-cuon">
+            <table class="bang bang-di-chuot">
               <thead>
-                <tr><th>Kỳ</th><th class="text-end">Điện cũ → mới</th><th>Tiêu thụ điện</th><th class="text-end">Nước cũ → mới</th><th class="text-end">Tiêu thụ nước</th><th>Ngày ghi</th></tr>
+                <tr><th>Kỳ</th><th class="chu-phai">Điện cũ → mới</th><th>Tiêu thụ điện</th><th class="chu-phai">Nước cũ → mới</th><th class="chu-phai">Tiêu thụ nước</th><th>Ngày ghi</th></tr>
               </thead>
               <tbody class="than-bang-chi-so"></tbody>
             </table>
@@ -179,34 +179,34 @@ UI.page(() => {
     const left = DB.hdConLai(hd);
     $('.bang-thong-tin-dang-thue').innerHTML = `
       <div><dt>Loại phòng</dt><dd>${e(loai.TenLoaiPhong)} · ${p.DienTich} m²</dd></div>
-      <div><dt>Giá thuê</dt><dd>${UI.money(hd.GiaThue)} ${hd.PhanTramGiam ? `<span class="tag ms-1">−${hd.PhanTramGiam}%</span>` : ''}</dd></div>
+      <div><dt>Giá thuê</dt><dd>${UI.money(hd.GiaThue)} ${hd.PhanTramGiam ? `<span class="tag cach-trai-nho">−${hd.PhanTramGiam}%</span>` : ''}</dd></div>
       <div><dt>Hạn thanh toán</dt><dd>Ngày ${hd.NgayThanhToanHangThang} hằng tháng</dd></div>
-      <div><dt>Hợp đồng đến</dt><dd>${UI.date(hd.NgayKetThuc)} <small class="fw-normal ${left < 0 ? 'text-danger' : 'text-muted'}">(${UI.daysText(left)})</small></dd></div>`;
+      <div><dt>Hợp đồng đến</dt><dd>${UI.date(hd.NgayKetThuc)} <small class="khong-dam ${left < 0 ? 'chu-do' : 'chu-mo'}">(${UI.daysText(left)})</small></dd></div>`;
 
     // Cảnh báo: đổi lớp màu theo tình trạng hợp đồng
     const cb = $('.thong-bao-hop-dong');
-    cb.className = 'alert d-none thong-bao-hop-dong';
-    if (left < 0) { cb.className = 'alert alert-danger thong-bao-hop-dong'; cb.innerHTML = '<i class="ic ic-exclamation-triangle me-1"></i>Hợp đồng đã hết hạn. Vui lòng liên hệ nhân viên để gia hạn hoặc làm thủ tục trả phòng.'; }
-    else if (left <= 30) { cb.className = 'alert alert-warning thong-bao-hop-dong'; cb.innerHTML = `<i class="ic ic-calendar-x me-1"></i>Hợp đồng sắp hết hạn (${UI.daysText(left)}). Liên hệ nhân viên nếu muốn gia hạn.`; }
+    cb.className = 'canh-bao an thong-bao-hop-dong';
+    if (left < 0) { cb.className = 'canh-bao canh-bao-do thong-bao-hop-dong'; cb.innerHTML = '<i class="ic ic-exclamation-triangle cach-phai-nho"></i>Hợp đồng đã hết hạn. Vui lòng liên hệ nhân viên để gia hạn hoặc làm thủ tục trả phòng.'; }
+    else if (left <= 30) { cb.className = 'canh-bao canh-bao-vang thong-bao-hop-dong'; cb.innerHTML = `<i class="ic ic-calendar-x cach-phai-nho"></i>Hợp đồng sắp hết hạn (${UI.daysText(left)}). Liên hệ nhân viên nếu muốn gia hạn.`; }
 
     const no = DB.nguoiO(hd);
     $('.so-nguoi-o').textContent = `${no.length} / ${p.SoNguoiToiDa} người`;
     $('.danh-sach-nguoi-o').innerHTML = no.map(n => {
       const k = DB.get('KhachThue', n.MaKhachThue);
-      return `<li class="list-group-item d-flex align-items-center gap-2 py-3">
+      return `<li class="ds-muc-dong xep-hang can-giua-doc khoang-vua dem-doc-trung">
         <span class="anh-dai-dien">${e(UI.initials(k.HoTen))}</span>
-        <div class="lh-sm flex-grow-1"><div class="fw-semibold">${e(k.HoTen)} ${k.MaKhachThue === hd.MaDaiDien ? '<span class="tag ms-1">Đại diện</span>' : ''}</div>
-        <small class="text-muted">Vào ở từ ${UI.date(n.NgayVao)}${n.GhiChu ? ' · ' + e(n.GhiChu.replace('Theo', 'theo phụ lục')) : ''}</small></div>
+        <div class="dong-gian gian-het"><div class="dam-vua">${e(k.HoTen)} ${k.MaKhachThue === hd.MaDaiDien ? '<span class="tag cach-trai-nho">Đại diện</span>' : ''}</div>
+        <small class="chu-mo">Vào ở từ ${UI.date(n.NgayVao)}${n.GhiChu ? ' · ' + e(n.GhiChu.replace('Theo', 'theo phụ lục')) : ''}</small></div>
       </li>`;
-    }).join('') || '<li class="list-group-item text-muted fs-sm">Chưa có người ở.</li>';
-    if (!no.some(n => n.MaKhachThue === hd.MaDaiDien)) $('.danh-sach-nguoi-o').insertAdjacentHTML('beforeend', `<li class="list-group-item fs-sm text-muted">Người đại diện ${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)} không ở trong phòng.</li>`);
+    }).join('') || '<li class="ds-muc-dong chu-mo co-nho">Chưa có người ở.</li>';
+    if (!no.some(n => n.MaKhachThue === hd.MaDaiDien)) $('.danh-sach-nguoi-o').insertAdjacentHTML('beforeend', `<li class="ds-muc-dong co-nho chu-mo">Người đại diện ${e(DB.get('KhachThue', hd.MaDaiDien).HoTen)} không ở trong phòng.</li>`);
 
     let tong = 0;
     $('.than-bang-dich-vu-dang-ky').innerHTML = DB.dvHopDong(hd).map(r => {
       const dv = DB.get('DichVu', r.MaDV);
-      if (dv.LoaiDichVu === 'Theo chỉ số') return `<tr><td>${e(dv.TenDV)}</td><td class="text-end text-muted">theo số</td><td class="text-end money">${UI.num(dv.DonGia)} đ/${e(dv.DonViTinh)}</td><td class="text-end text-muted">–</td></tr>`;
+      if (dv.LoaiDichVu === 'Theo chỉ số') return `<tr><td>${e(dv.TenDV)}</td><td class="chu-phai chu-mo">theo số</td><td class="chu-phai money">${UI.num(dv.DonGia)} đ/${e(dv.DonViTinh)}</td><td class="chu-phai chu-mo">–</td></tr>`;
       tong += r.SoLuong * dv.DonGia;
-      return `<tr><td>${e(dv.TenDV)}</td><td class="text-end">${r.SoLuong} ${e(dv.DonViTinh.split('/')[0])}</td><td class="text-end money">${UI.num(dv.DonGia)} đ</td><td class="text-end money">${UI.num(r.SoLuong * dv.DonGia)} đ</td></tr>`;
+      return `<tr><td>${e(dv.TenDV)}</td><td class="chu-phai">${r.SoLuong} ${e(dv.DonViTinh.split('/')[0])}</td><td class="chu-phai money">${UI.num(dv.DonGia)} đ</td><td class="chu-phai money">${UI.num(r.SoLuong * dv.DonGia)} đ</td></tr>`;
     }).join('');
     $('.tong-dich-vu').textContent = UI.money(tong);
 
@@ -216,9 +216,9 @@ UI.page(() => {
       const kwh = c.ChiSoDienMoi - c.ChiSoDienCu;
       // Độ dài thanh làm tròn tới bội số 5% → lớp do-dai-0 … do-dai-100 (xem css/chung.css)
       const bac = Math.round(kwh / max * 20) * 5;
-      return `<tr><td class="fw-600">${UI.ky(c.Thang, c.Nam)}</td><td class="text-end num">${UI.num(c.ChiSoDienCu)} → ${UI.num(c.ChiSoDienMoi)}</td>
-        <td><div class="d-flex align-items-center gap-2"><span class="num fw-600 do-rong-nhan">${kwh} kWh</span><div class="bar flex-grow-1"><span class="do-dai-${bac}"></span></div></div></td>
-        <td class="text-end num">${UI.num(c.ChiSoNuocCu)} → ${UI.num(c.ChiSoNuocMoi)}</td><td class="text-end num fw-600">${c.ChiSoNuocMoi - c.ChiSoNuocCu} m³</td><td>${UI.date(c.NgayGhi)}</td></tr>`;
+      return `<tr><td class="dam-vua">${UI.ky(c.Thang, c.Nam)}</td><td class="chu-phai num">${UI.num(c.ChiSoDienCu)} → ${UI.num(c.ChiSoDienMoi)}</td>
+        <td><div class="xep-hang can-giua-doc khoang-vua"><span class="num dam-vua do-rong-nhan">${kwh} kWh</span><div class="bar gian-het"><span class="do-dai-${bac}"></span></div></div></td>
+        <td class="chu-phai num">${UI.num(c.ChiSoNuocCu)} → ${UI.num(c.ChiSoNuocMoi)}</td><td class="chu-phai num dam-vua">${c.ChiSoNuocMoi - c.ChiSoNuocCu} m³</td><td>${UI.date(c.NgayGhi)}</td></tr>`;
     }).join('') || UI.emptyRow(6, 'Chưa có kỳ ghi chỉ số nào.');
     $('.ghi-chu-chi-so').innerHTML = `<span>Chỉ số lúc nhận phòng: điện ${UI.num(hd.ChiSoDienBanDau)} kWh · nước ${UI.num(hd.ChiSoNuocBanDau)} m³</span>`;
   }
