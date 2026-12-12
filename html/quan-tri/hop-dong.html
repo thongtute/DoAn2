@@ -32,10 +32,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -56,12 +56,12 @@
       <!--menu trái: các trang trong nhóm Cho thuê-->
       <div class="menu-trai">
         <div class="nhom-menu">Cho thuê</div>
-        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem badge rounded-pill text-bg-primary d-none" data-dem="yeu-cau-thue"></span></a>
+        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
         <a class="menu-item active" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
         <a class="menu-item" href="khach-thue.html"><i class="ic ic-people"></i>Khách thuê</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -77,28 +77,28 @@
               <p>Hợp đồng đã ký không sửa trực tiếp – mọi thay đổi lập bằng phụ lục.</p>
             </div>
             <div class="actions">
-              <a class="btn btn-primary nut-lap-hop-dong" href="hop-dong-lap.html"><i class="ic ic-file-earmark-plus me-1"></i>Lập hợp đồng</a>
+              <a class="nut nut-chinh nut-lap-hop-dong" href="hop-dong-lap.html"><i class="ic ic-file-earmark-plus cach-phai-nho"></i>Lập hợp đồng</a>
             </div>
           </div>
         </div>
 
         <!--khu danh sách: tab trạng thái, bộ lọc, bảng, phân trang-->
         <div class="o-khung khu-danh-sach">
-          <div class="card table-card">
+          <div class="the the-bang">
             <!--[JS] .thanh-tab-hop-dong: tab Chưa thanh lý / Sắp hết hạn / Hết hạn / Đã thanh lý, kèm số đếm-->
-            <ul class="nav tabs-line thanh-tab-hop-dong"></ul>
-            <div class="card-body py-2 border-bottom">
+            <ul class="tab-thanh tab-gach-chan thanh-tab-hop-dong"></ul>
+            <div class="the-than dem-doc-vua vien-duoi">
               <div class="filter-bar">
                 <!--[JS] .o-tim-hop-dong: gõ là lọc theo mã HĐ, phòng, người đại diện-->
-                <div class="search-box"><i class="ic ic-search"></i><input class="form-control o-tim-hop-dong" placeholder="Mã hợp đồng, phòng, người đại diện…"></div>
+                <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-hop-dong" placeholder="Mã hợp đồng, phòng, người đại diện…"></div>
                 <!--[JS] .chon-day-hop-dong: JS đổ danh sách dãy trọ-->
-                <select class="form-select chon-day-hop-dong" aria-label="Dãy trọ"></select>
+                <select class="o-chon chon-day-hop-dong" aria-label="Dãy trọ"></select>
               </div>
             </div>
-            <div class="table-responsive">
-              <table class="table table-hover">
+            <div class="bang-cuon">
+              <table class="bang bang-di-chuot">
                 <thead>
-                  <tr><th>Mã HĐ</th><th>Phòng</th><th>Người đại diện</th><th>Thời hạn</th><th>Kết thúc</th><th class="text-end">Giá thuê</th><th>KM</th><th>Trạng thái</th><th class="actions-col"></th></tr>
+                  <tr><th>Mã HĐ</th><th>Phòng</th><th>Người đại diện</th><th>Thời hạn</th><th>Kết thúc</th><th class="chu-phai">Giá thuê</th><th>KM</th><th>Trạng thái</th><th class="actions-col"></th></tr>
                 </thead>
                 <!--[JS] .than-bang-hop-dong: mỗi hợp đồng một dòng; nút thao tác đổi theo trạng thái (gia hạn, thanh lý, in)-->
                 <tbody class="than-bang-hop-dong"></tbody>
@@ -166,20 +166,20 @@ UI.page(() => {
     $('.than-bang-hop-dong').innerHTML = rows.map(h => {
       const p = DB.get('PhongTro', h.MaPhong), tt = DB.hdTrangThai(h), left = DB.hdConLai(h);
       let act;
-      if (tt === 'Đã thanh lý') act = `<a class="btn btn-sm btn-light" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a><a class="btn btn-sm btn-light" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="ic ic-printer"></i></a>`;
-      else if (tt === 'Hết hạn') act = `<a class="btn btn-sm btn-light" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="btn btn-sm btn-soft" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}">Thanh lý</a>`;
-      else if (tt === 'Sắp hết hạn') act = `<a class="btn btn-sm btn-light" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="btn btn-sm btn-light" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a>`;
-      else act = `<a class="btn btn-sm btn-light" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a><a class="btn btn-sm btn-light" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="ic ic-printer"></i></a>
-        <div class="dropdown d-inline-block"><button class="btn btn-sm btn-light" data-toggle="dropdown"><i class="ic ic-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
-        <li><a class="dropdown-item" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=1"><i class="ic ic-file-earmark-plus me-2"></i>Lập phụ lục</a></li>
-        <li><a class="dropdown-item text-danger" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}"><i class="ic ic-box-arrow-right me-2"></i>Thanh lý (trả phòng)</a></li></ul></div>`;
+      if (tt === 'Đã thanh lý') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="ic ic-printer"></i></a>`;
+      else if (tt === 'Hết hạn') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="nut nut-nho nut-nhe" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}">Thanh lý</a>`;
+      else if (tt === 'Sắp hết hạn') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a>`;
+      else act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="ic ic-printer"></i></a>
+        <div class="menu-tha trong-dong-khoi"><button class="nut nut-nho nut-nhat" data-mo="menu-tha"><i class="ic ic-three-dots"></i></button><ul class="menu-tha-noi-dung menu-tha-phai">
+        <li><a class="menu-tha-muc" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=1"><i class="ic ic-file-earmark-plus cach-phai-vua"></i>Lập phụ lục</a></li>
+        <li><a class="menu-tha-muc chu-do" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}"><i class="ic ic-box-arrow-right cach-phai-vua"></i>Thanh lý (trả phòng)</a></li></ul></div>`;
       return `<tr class="${tt === 'Đã thanh lý' ? 'row-muted' : tt === 'Hết hạn' ? 'row-urgent' : ''}">
         <td><a class="cell-main" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}">${DB.ma.hd(h.MaHopDong)}</a></td>
-        <td><div class="cell-main text-body">${e(p.TenPhong)}</div><div class="cell-sub">${e(DB.tenDay(p.MaDayTro))}</div></td>
+        <td><div class="cell-main chu-thuong">${e(p.TenPhong)}</div><div class="cell-sub">${e(DB.tenDay(p.MaDayTro))}</div></td>
         <td>${e(DB.get('KhachThue', h.MaDaiDien).HoTen)}<div class="cell-sub">${DB.nguoiO(h).length} người ở</div></td>
         <td>${h.ThoiHanThang} tháng<div class="cell-sub">từ ${UI.date(h.NgayBatDau)}</div></td>
-        <td>${UI.date(h.NgayKetThuc)}<div class="cell-sub ${tt === 'Hết hạn' ? 'text-danger' : tt === 'Sắp hết hạn' ? 'text-warning-emphasis' : ''}">${tt === 'Đã thanh lý' ? 'thanh lý ' + UI.date(h.NgayThanhLy) : UI.daysText(left)}</div></td>
-        <td class="text-end money">${UI.num(h.GiaThue)}</td><td>${h.PhanTramGiam ? '−' + h.PhanTramGiam + '%' : '–'}</td>
+        <td>${UI.date(h.NgayKetThuc)}<div class="cell-sub ${tt === 'Hết hạn' ? 'chu-do' : tt === 'Sắp hết hạn' ? 'chu-vang-dam' : ''}">${tt === 'Đã thanh lý' ? 'thanh lý ' + UI.date(h.NgayThanhLy) : UI.daysText(left)}</div></td>
+        <td class="chu-phai money">${UI.num(h.GiaThue)}</td><td>${h.PhanTramGiam ? '−' + h.PhanTramGiam + '%' : '–'}</td>
         <td>${UI.st(tt)}</td>
         <td class="actions-col">${act}</td></tr>`;
     }).join('') || UI.emptyRow(9, 'Không có hợp đồng phù hợp.');
