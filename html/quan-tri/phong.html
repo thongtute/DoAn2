@@ -259,7 +259,7 @@ UI.page(() => {
         ? `<li><span class="menu-tha-muc disabled"><i class="ic ic-trash cach-phai-vua"></i>Xóa (${p.TrangThai === 'Đã thuê' ? 'đang cho thuê' : 'đã có lịch sử hợp đồng'})</span></li>`
         : `<li><a class="menu-tha-muc chu-do" href="#" data-xoa="${p.MaPhong}"><i class="ic ic-trash cach-phai-vua"></i>Xóa</a></li>`);
       return `<tr>
-        <td><div class="xep-hang can-giua-doc khoang-vua">${UI.ph(anh && anh.DuongDan, p.MaPhong, '', 'image', 'ph-sm rounded-2 anh-phong-nho')}<span class="cell-main">${e(p.TenPhong)}</span></div></td>
+        <td><div class="xep-hang can-giua-doc khoang-vua">${UI.ph(anh && anh.DuongDan, p.MaPhong, '', 'image', 'ph-sm bo-goc-nho anh-phong-nho')}<span class="cell-main">${e(p.TenPhong)}</span></div></td>
         <td>${e(DB.tenDay(p.MaDayTro))}</td><td>${e(DB.get('LoaiPhong', p.MaLoaiPhong).TenLoaiPhong)}</td>
         <td class="chu-phai">${p.Tang ?? '–'}</td><td class="chu-phai">${p.DienTich} m²</td><td class="chu-phai money">${UI.num(p.GiaThue)}</td>
         <td class="chu-phai ${hd ? '' : 'chu-mo'}">${hd ? so : p.TrangThai === 'Trống' ? 0 : '–'}/${p.SoNguoiToiDa}</td>
