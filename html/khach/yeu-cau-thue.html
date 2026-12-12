@@ -139,7 +139,7 @@ UI.page(() => {
       if (y.TrangThai === 'Từ chối') ketQua = `<div class="canh-bao canh-bao-do dem-doc-vua dem-ngang-trung co-nho cach-tren-vua cach-duoi-khong"><b>Lý do từ chối:</b> ${e(y.LyDoTuChoi)}</div>`;
       if (y.TrangThai === 'Chờ duyệt' && p.TrangThai !== 'Trống') ketQua = `<div class="canh-bao canh-bao-vang dem-doc-vua dem-ngang-trung co-nho cach-tren-vua cach-duoi-khong">Phòng hiện không còn trống – yêu cầu có thể bị từ chối.</div>`;
       return `<div class="o-khung the-yeu-cau"><div class="xep-hang xuong-dong khoang-trung">
-        <a href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}" class="khong-co">${UI.ph(anh && anh.DuongDan, p.MaPhong, '', 'image', 'anh-yeu-cau rounded-3')}</a>
+        <a href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}" class="khong-co">${UI.ph(anh && anh.DuongDan, p.MaPhong, '', 'image', 'anh-yeu-cau bo-goc-vua')}</a>
         <div class="gian-het">
           <div class="xep-hang xuong-dong khoang-vua can-giua-doc cach-duoi-nho">
             <a class="dam chu-thuong" href="../cong-khai/phong-chi-tiet.html?id=${p.MaPhong}">Phòng ${e(p.TenPhong)} · ${e(d.TenDayTro)}</a>
