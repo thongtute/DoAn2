@@ -25,8 +25,8 @@
       <span class="menu-item active"><i class="ic ic-printer"></i>Bản in</span>
     </div>
     <div class="hosokhach">
-      <button class="btn-dangky nut-in-trang" type="button"><i class="ic ic-printer me-1"></i>In / lưu PDF</button>
-      <button class="btn-dangnhap nut-quay-lai" type="button">Quay lại</button>
+      <button class="nut-dang-ky nut-in-trang" type="button"><i class="ic ic-printer cach-phai-nho"></i>In / lưu PDF</button>
+      <button class="nut-dang-nhap nut-quay-lai" type="button">Quay lại</button>
     </div>
   </header>
 
@@ -95,11 +95,11 @@ UI.page(() => {
     const [d2, m2, y2] = UI.date(pl.NgayLap).split('/');
     document.title = `In ${DB.ma.pl(pl.SoPhuLuc)} – ${DB.ma.hd(hd.MaHopDong)} - Nhà Trọ An Cư`;
     giay.innerHTML = `${quocHieu}
-      <h1 class="can-giua mt-4 mb-1 tieu-de-in">PHỤ LỤC HỢP ĐỒNG THUÊ PHÒNG TRỌ</h1>
-      <div class="can-giua mb-4"><i>Số: ${DB.ma.pl(pl.SoPhuLuc)} – kèm theo hợp đồng ${DB.ma.hd(hd.MaHopDong)} · Hưng Yên, ngày ${d2} tháng ${m2} năm ${y2}</i></div>
+      <h1 class="can-giua cach-tren-lon cach-duoi-nho tieu-de-in">PHỤ LỤC HỢP ĐỒNG THUÊ PHÒNG TRỌ</h1>
+      <div class="can-giua cach-duoi-lon"><i>Số: ${DB.ma.pl(pl.SoPhuLuc)} – kèm theo hợp đồng ${DB.ma.hd(hd.MaHopDong)} · Hưng Yên, ngày ${d2} tháng ${m2} năm ${y2}</i></div>
       ${benA}${benB}
       <p>Hai bên thống nhất lập phụ lục hợp đồng thuê phòng <b>${e(p.TenPhong)}</b> với nội dung sau:</p>
-      <table class="bang-luoi mb-3">
+      <table class="bang-luoi cach-duoi-trung">
         <tr><td class="cot-nhan">Loại thay đổi</td><td>${e(pl.LoaiThayDoi)}</td></tr>
         <tr><td>Nội dung cũ</td><td>${e(pl.NoiDungCu || '–')}</td></tr>
         <tr><td>Nội dung mới</td><td>${e(pl.NoiDungMoi)}</td></tr>
@@ -115,11 +115,11 @@ UI.page(() => {
   const pls = DB.where('PhuLucHopDong', x => x.MaHopDong === hd.MaHopDong);
   document.title = `In hợp đồng ${DB.ma.hd(hd.MaHopDong)} - Nhà Trọ An Cư`;
   giay.innerHTML = `${quocHieu}
-    <h1 class="can-giua mt-4 mb-1 tieu-de-in">HỢP ĐỒNG THUÊ PHÒNG TRỌ</h1>
-    <div class="can-giua mb-4"><i>Số: ${DB.ma.hd(hd.MaHopDong)} · Hưng Yên, ngày ${dd} tháng ${mm} năm ${yy}</i></div>
+    <h1 class="can-giua cach-tren-lon cach-duoi-nho tieu-de-in">HỢP ĐỒNG THUÊ PHÒNG TRỌ</h1>
+    <div class="can-giua cach-duoi-lon"><i>Số: ${DB.ma.hd(hd.MaHopDong)} · Hưng Yên, ngày ${dd} tháng ${mm} năm ${yy}</i></div>
     ${benA}${benB}
     <p>Hai bên thống nhất ký hợp đồng thuê phòng với các nội dung sau:</p>
-    <table class="bang-luoi mb-3">
+    <table class="bang-luoi cach-duoi-trung">
       <tr><td class="cot-nhan-rong">Phòng</td><td>${e(p.TenPhong)} – ${e(loai.TenLoaiPhong)}, ${p.DienTich} m²${p.Tang != null ? ', tầng ' + p.Tang : ''}</td></tr>
       <tr><td>Người ở khi nhận phòng</td><td>${e(nguoi.join(', ') || '–')} (tối đa ${p.SoNguoiToiDa} người)</td></tr>
       <tr><td>Thời hạn thuê</td><td>${hd.ThoiHanThang} tháng, từ ${UI.date(hd.NgayBatDau)} đến ${UI.date(hd.NgayKetThuc)}</td></tr>
