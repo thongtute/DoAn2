@@ -33,10 +33,10 @@
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
-      <div class="dropdown">
-        <button class="chuong-thong-bao" type="button" data-toggle="dropdown" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot d-none"></span></button>
-        <div class="dropdown-menu dropdown-menu-end shadow-sm p-0 khung-chuong-thong-bao">
-          <div class="px-3 py-2 border-bottom fw-semibold">Việc cần xử lý</div>
+      <div class="menu-tha">
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
+          <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
         </div>
       </div>
@@ -44,9 +44,9 @@
       <span class="avatar-khach">?</span>
       <span class="ten-khach">Đang tải…</span>
       <!--[JS] khoi-dong.js: hộp thoại đổi mật khẩu dùng chung (lớp .md-doi-mat-khau)-->
-      <button class="btn-hoso" type="button" data-toggle="modal" data-target=".md-doi-mat-khau">Đổi mật khẩu</button>
+      <button class="nut-ho-so" type="button" data-mo="hop-thoai" data-dich=".md-doi-mat-khau">Đổi mật khẩu</button>
       <!--[JS] khoi-dong.js: data-logout xóa phiên rồi về trang đăng nhập-->
-      <button class="btn-dangxuat" type="button" data-logout>Đăng xuất</button>
+      <button class="nut-dang-xuat" type="button" data-logout>Đăng xuất</button>
     </div>
   </header>
 
@@ -62,8 +62,8 @@
         <a class="menu-item" href="phong.html"><i class="ic ic-door-open"></i>Phòng trọ</a>
         <a class="menu-item active" href="dich-vu.html"><i class="ic ic-plug"></i>Dịch vụ &amp; đơn giá</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 me-1"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
+          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
           <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
         </div>
       </div>
@@ -78,46 +78,46 @@
               <h2>Dịch vụ &amp; đơn giá</h2>
               <p>Giá mới áp dụng từ kỳ hóa đơn tiếp theo; hóa đơn đã lập giữ nguyên số tiền.</p>
             </div>
-            <div class="actions"><button class="btn btn-primary nut-them-dv"><i class="ic ic-plus-lg me-1"></i>Thêm dịch vụ</button></div>
+            <div class="actions"><button class="nut nut-chinh nut-them-dv"><i class="ic ic-plus-lg cach-phai-nho"></i>Thêm dịch vụ</button></div>
           </div>
         </div>
 
         <!--[JS] .luoi-don-gia-chi-so: hai thẻ đơn giá điện và nước (dịch vụ theo chỉ số)-->
-        <div class="row g-3 luoi-don-gia-chi-so"></div>
+        <div class="hang hang-cach-trung luoi-don-gia-chi-so"></div>
 
-        <!--khu bảng và tab: danh mục dịch vụ / dịch vụ theo phòng (data-target là lớp của khung tab)-->
+        <!--khu bảng và tab: danh mục dịch vụ / dịch vụ theo phòng (data-dich là lớp của khung tab)-->
         <div class="o-khung khu-bang-dv">
-          <div class="card table-card">
-            <ul class="nav tabs-line thanh-tab-dv" role="tablist">
-              <li class="nav-item"><button class="nav-link active" data-toggle="tab" data-target=".tab-danh-muc" type="button">Danh mục dịch vụ</button></li>
-              <li class="nav-item"><button class="nav-link" data-toggle="tab" data-target=".tab-theo-phong" type="button">Dịch vụ theo phòng</button></li>
+          <div class="the the-bang">
+            <ul class="tab-thanh tab-gach-chan thanh-tab-dv" role="tablist">
+              <li class="tab-muc"><button class="tab-nut active" data-mo="tab" data-dich=".tab-danh-muc" type="button">Danh mục dịch vụ</button></li>
+              <li class="tab-muc"><button class="tab-nut" data-mo="tab" data-dich=".tab-theo-phong" type="button">Dịch vụ theo phòng</button></li>
             </ul>
-            <div class="tab-content">
+            <div class="tab-noi-dung">
               <!--tab danh mục. [JS] .than-bang-dich-vu: mỗi dịch vụ một dòng; nút Sửa (data-sua), Ngừng/Áp dụng lại (data-tt)-->
-              <div class="tab-pane fade show active tab-danh-muc">
-                <div class="table-responsive">
-                  <table class="table table-hover">
-                    <thead><tr><th>Dịch vụ</th><th>Loại</th><th class="text-end">Đơn giá</th><th>Đơn vị tính</th><th class="text-end">Phòng đang dùng</th><th>Trạng thái</th><th class="actions-col"></th></tr></thead>
+              <div class="tab-khung mo-dan hien active tab-danh-muc">
+                <div class="bang-cuon">
+                  <table class="bang bang-di-chuot">
+                    <thead><tr><th>Dịch vụ</th><th>Loại</th><th class="chu-phai">Đơn giá</th><th>Đơn vị tính</th><th class="chu-phai">Phòng đang dùng</th><th>Trạng thái</th><th class="actions-col"></th></tr></thead>
                     <tbody class="than-bang-dich-vu"></tbody>
                   </table>
                 </div>
               </div>
 
               <!--tab theo phòng. [JS] .chon-hop-dong-dv: chọn phòng đang thuê; .than-bang-dv-phong: dịch vụ của hợp đồng đó; .nut-lap-pl-dv: mở lập phụ lục-->
-              <div class="tab-pane fade tab-theo-phong">
-                <div class="card-body border-bottom py-2">
+              <div class="tab-khung mo-dan tab-theo-phong">
+                <div class="the-than vien-duoi dem-doc-vua">
                   <div class="filter-bar">
-                    <select class="form-select chon-hop-dong-dv" aria-label="Phòng đang thuê"></select>
-                    <span class="fs-sm text-muted ms-auto"><i class="ic ic-info-circle me-1"></i>Phòng đang thuê: đăng ký / hủy dịch vụ phải lập phụ lục hợp đồng.</span>
+                    <select class="o-chon chon-hop-dong-dv" aria-label="Phòng đang thuê"></select>
+                    <span class="co-nho chu-mo cach-trai-tu-dong"><i class="ic ic-info-circle cach-phai-nho"></i>Phòng đang thuê: đăng ký / hủy dịch vụ phải lập phụ lục hợp đồng.</span>
                   </div>
                 </div>
-                <div class="table-responsive">
-                  <table class="table">
-                    <thead><tr><th>Dịch vụ</th><th class="text-end">Số lượng</th><th class="text-end">Tiền/tháng</th><th>Từ ngày</th><th>Đến ngày</th><th>Ghi chú</th></tr></thead>
+                <div class="bang-cuon">
+                  <table class="bang">
+                    <thead><tr><th>Dịch vụ</th><th class="chu-phai">Số lượng</th><th class="chu-phai">Tiền/tháng</th><th>Từ ngày</th><th>Đến ngày</th><th>Ghi chú</th></tr></thead>
                     <tbody class="than-bang-dv-phong"></tbody>
                   </table>
                 </div>
-                <div class="card-body text-end pt-2"><a class="btn btn-sm btn-soft nut-lap-pl-dv"><i class="ic ic-file-earmark-plus me-1"></i>Lập phụ lục thay đổi dịch vụ</a></div>
+                <div class="the-than chu-phai dem-tren-vua"><a class="nut nut-nho nut-nhe nut-lap-pl-dv"><i class="ic ic-file-earmark-plus cach-phai-nho"></i>Lập phụ lục thay đổi dịch vụ</a></div>
               </div>
             </div>
           </div>
@@ -127,35 +127,35 @@
     </div>
   </div>
 
-  <!--Hộp thoại thêm / sửa dịch vụ. [JS] .form-dv: UI.form() lưu; .canh-bao-gia-dv: số phòng đang dùng khi sửa giá-->
-  <div class="modal fade md-dv" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form class="modal-content form-dv" novalidate>
-        <div class="modal-header"><h5 class="modal-title">Thêm dịch vụ</h5><button type="button" class="btn-close" data-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <div class="mb-3"><label class="form-label">Tên dịch vụ <span class="req">*</span></label><input class="form-control" name="TenDV" maxlength="100" placeholder="VD: Thang máy" required></div>
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <label class="form-label">Loại dịch vụ <span class="req">*</span></label>
-              <select class="form-select" name="LoaiDichVu" required><option>Cố định</option><option>Theo chỉ số</option></select>
+  <!--Hộp thoại thêm / sửa dịch vụ. [JS] .bieu-mau-dv: UI.form() lưu; .canh-bao-gia-dv: số phòng đang dùng khi sửa giá-->
+  <div class="hop-thoai mo-dan md-dv" tabindex="-1" aria-hidden="true">
+    <div class="hop-thoai-khung">
+      <form class="hop-thoai-noi-dung bieu-mau-dv" novalidate>
+        <div class="hop-thoai-dau"><h5 class="hop-thoai-tieu-de">Thêm dịch vụ</h5><button type="button" class="nut-dong" data-dong="hop-thoai"></button></div>
+        <div class="hop-thoai-than">
+          <div class="cach-duoi-trung"><label class="nhan-o">Tên dịch vụ <span class="req">*</span></label><input class="o-nhap" name="TenDV" maxlength="100" placeholder="VD: Thang máy" required></div>
+          <div class="hang hang-cach-trung">
+            <div class="cot-1-2-sm">
+              <label class="nhan-o">Loại dịch vụ <span class="req">*</span></label>
+              <select class="o-chon" name="LoaiDichVu" required><option>Cố định</option><option>Theo chỉ số</option></select>
             </div>
-            <div class="col-sm-6">
-              <label class="form-label">Đơn vị tính <span class="req">*</span></label>
-              <select class="form-select" name="DonViTinh" required><option>phòng/tháng</option><option>người/tháng</option><option>xe/tháng</option><option>kWh</option><option>m³</option></select>
+            <div class="cot-1-2-sm">
+              <label class="nhan-o">Đơn vị tính <span class="req">*</span></label>
+              <select class="o-chon" name="DonViTinh" required><option>phòng/tháng</option><option>người/tháng</option><option>xe/tháng</option><option>kWh</option><option>m³</option></select>
             </div>
-            <div class="col-sm-6">
-              <label class="form-label">Đơn giá <span class="req">*</span></label>
-              <div class="input-group"><input type="number" class="form-control" name="DonGia" min="0" step="any" required><span class="input-group-text">đ</span></div>
+            <div class="cot-1-2-sm">
+              <label class="nhan-o">Đơn giá <span class="req">*</span></label>
+              <div class="nhom-nhap"><input type="number" class="o-nhap" name="DonGia" min="0" step="any" required><span class="nhan-nhom-nhap">đ</span></div>
             </div>
-            <div class="col-sm-6">
-              <label class="form-label">Trạng thái</label>
-              <select class="form-select" name="TrangThai"><option>Đang áp dụng</option><option>Ngừng áp dụng</option></select>
+            <div class="cot-1-2-sm">
+              <label class="nhan-o">Trạng thái</label>
+              <select class="o-chon" name="TrangThai"><option>Đang áp dụng</option><option>Ngừng áp dụng</option></select>
             </div>
           </div>
-          <div class="form-text mt-3"><i class="ic ic-calculator me-1"></i>Khi lập hóa đơn: theo người → nhân số người ở; theo xe → nhân số xe đăng ký; theo chỉ số → số tiêu thụ × đơn giá.</div>
-          <div class="alert alert-warning py-2 fs-sm mt-3 mb-0 d-none canh-bao-gia-dv"></div>
+          <div class="chu-goi-y cach-tren-trung"><i class="ic ic-calculator cach-phai-nho"></i>Khi lập hóa đơn: theo người → nhân số người ở; theo xe → nhân số xe đăng ký; theo chỉ số → số tiêu thụ × đơn giá.</div>
+          <div class="canh-bao canh-bao-vang dem-doc-vua co-nho cach-tren-trung cach-duoi-khong an canh-bao-gia-dv"></div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu</button></div>
+        <div class="hop-thoai-chan"><button type="button" class="nut nut-nhat" data-dong="hop-thoai">Hủy</button><button class="nut nut-chinh">Lưu</button></div>
       </form>
     </div>
   </div>
@@ -194,24 +194,24 @@
 UI.page(() => {
   const $ = sel => document.querySelector(sel);
   const e = UI.esc;
-  const f = $('.form-dv');
+  const f = $('.bieu-mau-dv');
   let suaId = null;
   const dangDung = maDV => new Set(DB.where('PhongDichVu', x => x.MaDV === maDV && !x.NgayKetThuc && DB.hdDangThue(DB.get('HopDong', x.MaHopDong))).map(x => x.MaPhong)).size;
 
   function render() {
     $('.luoi-don-gia-chi-so').innerHTML = DB.where('DichVu', x => x.LoaiDichVu === 'Theo chỉ số').map(x => `
-      <div class="col-md-6"><div class="o-khung"><div class="stat">
-        <div class="stat-icon ${x.DonViTinh === 'kWh' ? 'amber' : ''}"><i class="ic ic-${x.DonViTinh === 'kWh' ? 'lightning-charge-fill' : 'droplet-fill'}"></i></div>
-        <div class="flex-grow-1"><div class="stat-label">Đơn giá ${e(x.TenDV.toLowerCase())}</div><div class="stat-value">${UI.num(x.DonGia)} <small class="fs-6 text-muted fw-normal">đ/${e(x.DonViTinh)}</small></div></div>
-        <button class="btn btn-sm btn-light" data-sua="${x.MaDV}"><i class="ic ic-pencil me-1"></i>Sửa</button>
+      <div class="cot-1-2-md"><div class="o-khung"><div class="so-lieu-the">
+        <div class="so-lieu-bieu-tuong ${x.DonViTinh === 'kWh' ? 'amber' : ''}"><i class="ic ic-${x.DonViTinh === 'kWh' ? 'lightning-charge-fill' : 'droplet-fill'}"></i></div>
+        <div class="gian-het"><div class="so-lieu-nhan">Đơn giá ${e(x.TenDV.toLowerCase())}</div><div class="so-lieu-gia-tri">${UI.num(x.DonGia)} <small class="co-thuong chu-mo khong-dam">đ/${e(x.DonViTinh)}</small></div></div>
+        <button class="nut nut-nho nut-nhat" data-sua="${x.MaDV}"><i class="ic ic-pencil cach-phai-nho"></i>Sửa</button>
       </div></div></div>`).join('');
 
     $('.than-bang-dich-vu').innerHTML = DB.all('DichVu').slice().sort((a, b) => (a.LoaiDichVu === 'Theo chỉ số' ? 0 : 1) - (b.LoaiDichVu === 'Theo chỉ số' ? 0 : 1) || (a.TrangThai === 'Đang áp dụng' ? 0 : 1) - (b.TrangThai === 'Đang áp dụng' ? 0 : 1)).map(x => {
       const ngung = x.TrangThai !== 'Đang áp dụng';
-      return `<tr class="${ngung ? 'row-muted' : ''}"><td class="cell-main ${ngung ? '' : 'text-body'}">${e(x.TenDV)}</td><td><span class="tag">${e(x.LoaiDichVu)}</span></td><td class="text-end money">${UI.num(x.DonGia)}</td><td>${e(x.DonViTinh)}</td>
-        <td class="text-end">${dangDung(x.MaDV)}</td><td>${UI.st(x.TrangThai)}</td>
-        <td class="actions-col"><button class="btn btn-sm btn-light" data-sua="${x.MaDV}" title="Sửa"><i class="ic ic-pencil"></i></button>
-        ${x.LoaiDichVu === 'Cố định' ? `<button class="btn btn-sm btn-light" data-tt="${x.MaDV}" title="${ngung ? 'Áp dụng lại' : 'Ngừng áp dụng'}"><i class="ic ic-${ngung ? 'play' : 'pause'}-circle"></i></button>` : ''}</td></tr>`;
+      return `<tr class="${ngung ? 'row-muted' : ''}"><td class="cell-main ${ngung ? '' : 'chu-thuong'}">${e(x.TenDV)}</td><td><span class="tag">${e(x.LoaiDichVu)}</span></td><td class="chu-phai money">${UI.num(x.DonGia)}</td><td>${e(x.DonViTinh)}</td>
+        <td class="chu-phai">${dangDung(x.MaDV)}</td><td>${UI.st(x.TrangThai)}</td>
+        <td class="actions-col"><button class="nut nut-nho nut-nhat" data-sua="${x.MaDV}" title="Sửa"><i class="ic ic-pencil"></i></button>
+        ${x.LoaiDichVu === 'Cố định' ? `<button class="nut nut-nho nut-nhat" data-tt="${x.MaDV}" title="${ngung ? 'Áp dụng lại' : 'Ngừng áp dụng'}"><i class="ic ic-${ngung ? 'play' : 'pause'}-circle"></i></button>` : ''}</td></tr>`;
     }).join('');
 
     const ds = DB.where('HopDong', DB.hdDangThue).map(h => ({ h, p: DB.get('PhongTro', h.MaPhong) })).sort((a, b) => DB.byTen(a.p, b.p));
@@ -225,8 +225,8 @@ UI.page(() => {
     $('.nut-lap-pl-dv').href = `hop-dong-chi-tiet.html?id=${hd.MaHopDong}&phuluc=Thay đổi dịch vụ`;
     $('.than-bang-dv-phong').innerHTML = DB.where('PhongDichVu', x => x.MaHopDong === hd.MaHopDong).sort((a, b) => (!!a.NgayKetThuc) - (!!b.NgayKetThuc) || a.MaDV - b.MaDV).map(x => {
       const dv = DB.get('DichVu', x.MaDV), chiSo = dv.LoaiDichVu === 'Theo chỉ số';
-      return `<tr class="${x.NgayKetThuc ? 'row-muted' : ''}"><td>${e(dv.TenDV)}</td><td class="text-end">${chiSo ? '<span class="text-muted">theo chỉ số</span>' : x.SoLuong}</td><td class="text-end money">${chiSo ? '–' : UI.num(x.SoLuong * dv.DonGia)}</td>
-        <td>${UI.date(x.NgayBatDau)}</td><td class="text-muted">${x.NgayKetThuc ? UI.date(x.NgayKetThuc) : 'đang dùng'}</td><td class="fs-sm text-muted">${e(x.GhiChu || '')}</td></tr>`;
+      return `<tr class="${x.NgayKetThuc ? 'row-muted' : ''}"><td>${e(dv.TenDV)}</td><td class="chu-phai">${chiSo ? '<span class="chu-mo">theo chỉ số</span>' : x.SoLuong}</td><td class="chu-phai money">${chiSo ? '–' : UI.num(x.SoLuong * dv.DonGia)}</td>
+        <td>${UI.date(x.NgayBatDau)}</td><td class="chu-mo">${x.NgayKetThuc ? UI.date(x.NgayKetThuc) : 'đang dùng'}</td><td class="co-nho chu-mo">${e(x.GhiChu || '')}</td></tr>`;
     }).join('');
   }
 
@@ -234,14 +234,14 @@ UI.page(() => {
     suaId = id || null;
     UI.resetForm(f);
     const x = id ? DB.get('DichVu', id) : null;
-    f.querySelector('.modal-title').textContent = x ? (x.LoaiDichVu === 'Theo chỉ số' ? 'Sửa đơn giá ' + x.TenDV.toLowerCase() : 'Sửa dịch vụ ' + x.TenDV) : 'Thêm dịch vụ';
+    f.querySelector('.hop-thoai-tieu-de').textContent = x ? (x.LoaiDichVu === 'Theo chỉ số' ? 'Sửa đơn giá ' + x.TenDV.toLowerCase() : 'Sửa dịch vụ ' + x.TenDV) : 'Thêm dịch vụ';
     if (x) UI.fill(f, x);
     const khoa = x && x.LoaiDichVu === 'Theo chỉ số';
     ['LoaiDichVu', 'DonViTinh', 'TrangThai', 'TenDV'].forEach(k => { f.elements[k].disabled = khoa; });
     f.elements.LoaiDichVu.disabled = true; // chỉ có 2 dịch vụ theo chỉ số cố định
     if (!x) f.elements.LoaiDichVu.value = 'Cố định';
-    $('.canh-bao-gia-dv').classList.toggle('d-none', !x);
-    if (x) $('.canh-bao-gia-dv').innerHTML = `<i class="ic ic-info-circle me-1"></i>Đang có <b>${dangDung(x.MaDV)}</b> phòng dùng. Giá mới áp dụng cho các hóa đơn lập từ nay; hóa đơn đã lập không đổi.`;
+    $('.canh-bao-gia-dv').classList.toggle('an', !x);
+    if (x) $('.canh-bao-gia-dv').innerHTML = `<i class="ic ic-info-circle cach-phai-nho"></i>Đang có <b>${dangDung(x.MaDV)}</b> phòng dùng. Giá mới áp dụng cho các hóa đơn lập từ nay; hóa đơn đã lập không đổi.`;
     UI.modal('.md-dv').show();
   }
   UI.form(f, d => {
