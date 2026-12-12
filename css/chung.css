@@ -1288,7 +1288,7 @@ body.khoa-cuon { overflow: hidden; }
 
 /* ---------- Thẻ số liệu ---------- */
 .so-lieu-the { display: flex; gap: .9rem; align-items: center; padding: 1rem 1.1rem; height: 100%; }
-.hang > [class*="col"] > .the:has(> .so-lieu-the) { height: 100%; }
+.hang > [class*="cot-"] > .the:has(> .so-lieu-the) { height: 100%; }
 .so-lieu-bieu-tuong {
   width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
   font-size: 1.25rem; background: var(--brand-soft); color: var(--brand); flex-shrink: 0;
