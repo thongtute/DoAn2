@@ -3,10 +3,10 @@
    Khung đã có sẵn trong HTML (div.baoquat > header.tieudetrang, div.menu-trai, div.chan-trang).
    File này chỉ ĐIỀN DỮ LIỆU và ẨN/HIỆN theo trạng thái đăng nhập:
 
-     [JS] .btn-dangnhap, .btn-dangky     khách vãng lai: hiện; đã đăng nhập: thêm .an (ẩn)
+     [JS] .nut-dang-nhap, .nut-dang-ky     khách vãng lai: hiện; đã đăng nhập: thêm .an (ẩn)
      [JS] .avatar-khach, .ten-khach,
-          .btn-hoso, .btn-dangxuat        đã đăng nhập: bỏ .an (hiện); chưa: thêm .an
-                                          .btn-hoso đổi đích: Nhân viên → trang quản trị,
+          .nut-ho-so, .nut-dang-xuat        đã đăng nhập: bỏ .an (hiện); chưa: thêm .an
+                                          .nut-ho-so đổi đích: Nhân viên → trang quản trị,
                                           khách → thông tin cá nhân
      [JS] .chi-khach-thue                khách CHƯA đứng tên hợp đồng: bị xóa khỏi menu trái
      [JS] .chi-khach-chua-thue           khách ĐÃ thuê: bị xóa dòng gợi ý
@@ -29,12 +29,12 @@
   function fillHeader() {
     const s = DB.session();
     const hien = (sel, on) => document.querySelectorAll(sel).forEach(el => el.classList.toggle('an', !on));
-    hien('.btn-dangnhap, .btn-dangky', !s);
-    hien('.avatar-khach, .ten-khach, .btn-hoso, .btn-dangxuat', !!s);
+    hien('.nut-dang-nhap, .nut-dang-ky', !s);
+    hien('.avatar-khach, .ten-khach, .nut-ho-so, .nut-dang-xuat', !!s);
     if (!s) return;
     $('.avatar-khach').textContent = initials(s.tk.HoTen);
     $('.ten-khach').textContent = s.tk.HoTen;
-    const hoso = $('.btn-hoso');
+    const hoso = $('.nut-ho-so');
     if (s.isStaff) {
       hoso.setAttribute('href', root + 'html/quan-tri/index.html');
       hoso.textContent = 'Trang quản trị';
@@ -53,7 +53,7 @@
       const nut = $('.so-dem[data-dem="hoa-don"]');
       if (nut) {
         nut.textContent = no;
-        nut.className = `so-dem badge rounded-pill text-bg-danger${no ? '' : ' d-none'}`;
+        nut.className = `so-dem huy-hieu bo-goc-tron huy-hieu-do${no ? '' : ' an'}`;
       }
     }
     if (dangThue) document.querySelectorAll('.chi-khach-chua-thue').forEach(el => el.remove());
@@ -80,9 +80,9 @@
     $('.cot-doc').innerHTML = `
       <div class="o-khung bi-chan">
         <div class="icon-tron"><i class="ic ic-house-lock"></i></div>
-        <h5 class="fw-bold">Bạn chưa đứng tên hợp đồng nào</h5>
-        <p class="text-muted mb-3">Mục “${esc(title)}” chỉ dành cho khách thuê đang đứng tên hợp đồng còn hiệu lực. Bạn vẫn có thể tìm phòng và gửi yêu cầu thuê.</p>
-        <a class="btn btn-primary" href="${root}index.html">Tìm phòng trống</a>
+        <h5 class="dam">Bạn chưa đứng tên hợp đồng nào</h5>
+        <p class="chu-mo cach-duoi-trung">Mục “${esc(title)}” chỉ dành cho khách thuê đang đứng tên hợp đồng còn hiệu lực. Bạn vẫn có thể tìm phòng và gửi yêu cầu thuê.</p>
+        <a class="nut nut-chinh" href="${root}index.html">Tìm phòng trống</a>
       </div>`;
   }
 
