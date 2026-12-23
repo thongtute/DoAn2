@@ -120,5 +120,37 @@
     ul.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); onChange(a.dataset.tab); }));
   }
 
-  Object.assign(UI, { toast, modal, offcanvas, go, formData, fill, resetForm, form, run, pager, tabs });
+  /* ---------------- Thẻ số liệu, mục việc (icon Font Awesome: truyền tên sau fa-, vd 'receipt') ---------------- */
+  // Thẻ số liệu: icon, tông màu ('' | green | amber | red | gray), giá trị, nhãn
+  function statCard(icon, tone, value, label, cot = 'cot-1-2-sm cot-1-4-xl') {
+    return `
+      <div class="${cot}">
+        <div class="the">
+          <div class="so-lieu-the">
+            <div class="so-lieu-bieu-tuong ${tone}">
+              <i class="fa-solid fa-${icon}"></i>
+            </div>
+            <div>
+              <div class="so-lieu-gia-tri">${value}</div>
+              <div class="so-lieu-nhan">${label}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  // Mục việc cần làm: icon có thể bỏ trống
+  function todoItem(href, icon, tone, t, d) {
+    return `
+      <a class="todo" href="${href}">
+        <span class="so-lieu-bieu-tuong ${tone}">
+          ${icon ? `<i class="fa-solid fa-${icon}"></i>` : ''}
+        </span>
+        <div>
+          <div class="t">${t}</div>
+          <div class="d">${d}</div>
+        </div>
+      </a>`;
+  }
+
+  Object.assign(UI, { toast, modal, offcanvas, go, formData, fill, resetForm, form, run, pager, tabs, statCard, todoItem });
 })();

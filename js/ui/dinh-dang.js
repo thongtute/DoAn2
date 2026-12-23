@@ -54,7 +54,7 @@
   const options = (list, val, text, selected, first) =>
     (first != null ? `<option value="">${esc(first)}</option>` : '') +
     list.map(x => `<option value="${esc(val(x))}"${String(val(x)) === String(selected ?? '') ? ' selected' : ''}>${esc(text(x))}</option>`).join('');
-  const emptyRow = (cols, text) => `<tr><td colspan="${cols}"><div class="empty dem-doc-lon"><i class="ic ic-inbox"></i><div>${esc(text || 'Không có dữ liệu phù hợp.')}</div></div></td></tr>`;
+  const emptyRow = (cols, text) => `<tr><td colspan="${cols}"><div class="empty dem-doc-lon"><div>${esc(text || 'Không có dữ liệu phù hợp.')}</div></div></td></tr>`;
 
   /* ---------------- Đọc số tiền bằng chữ (in hóa đơn, phiếu thu) ---------------- */
   function docSo(n) {

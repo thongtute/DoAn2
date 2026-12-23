@@ -64,7 +64,7 @@
     const items = notifItems();
     nut.querySelector('.dot').classList.toggle('an', !items.length);
     $('.danh-sach-thong-bao').innerHTML = items.length
-      ? items.map(n => `<a class="menu-tha-muc muc-thong-bao dem-doc-vua" href="${n.href}"><i class="ic ic-${n.icon} cach-phai-nho"></i>${n.html}<small>${relTime(n.at)}</small></a>`).join('')
+      ? items.map(n => `<a class="menu-tha-muc muc-thong-bao dem-doc-vua" href="${n.href}">${n.html}<small>${relTime(n.at)}</small></a>`).join('')
       : '<div class="dem-ngang-trung dem-doc-trung co-nho chu-mo">Không có việc mới.</div>';
   }
 
@@ -76,7 +76,7 @@
       trang.denied = true;
       $('.cot-doc').innerHTML = `
         <div class="o-khung bi-chan">
-          <div class="icon-tron"><i class="ic ic-shield-lock"></i></div>
+          <div class="icon-tron"></div>
           <h5 class="dam">Chức năng dành cho Chủ trọ</h5>
           <p class="chu-mo cach-duoi-trung">Tài khoản Nhân viên không có quyền dùng trang “${esc(title)}”. Trên thanh menu, nhóm <b>Chủ trọ</b> cũng được ẩn đi.</p>
           <a class="nut nut-chinh" href="index.html">Về bảng điều khiển</a>

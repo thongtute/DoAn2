@@ -11,8 +11,12 @@
   /* ---------------- Khối ảnh ---------------- */
   const hue = id => 150 + ((+id || 0) * 37) % 130;
   const isImg = src => typeof src === 'string' && /^(data:image|https?:|\.\.?\/)/.test(src);
+  // Ảnh tĩnh trong thư mục anh/ được lưu dạng "anh/ten.jpg": thêm tiền tố đúng với độ sâu của trang đang mở
+  const anhTinh = src => typeof src === 'string' && /^anh\//.test(src);
+  const tienToAnh = () => { const i = location.pathname.lastIndexOf('/html/'); return i < 0 ? './' : '../'.repeat(location.pathname.slice(i + 6).split('/').length); };
+  const urlAnh = src => (anhTinh(src) ? tienToAnh() + src : src);
   const ph = (src, id, style = '', icon = 'image', cls = '') =>
-    `<div class="ph ${cls}" style="--h:${hue(id)};${style}">${isImg(src) ? `<img class="ph-img" src="${esc(src)}" alt="">` : `<i class="ic ic-${icon}"></i>`}</div>`;
+    `<div class="ph ${cls}" style="--h:${hue(id)};${style}">${isImg(src) || anhTinh(src) ? `<img class="ph-img" src="${esc(urlAnh(src))}" alt="" onerror="this.remove()">` : ``}</div>`;
 
   /* ---------------- Đọc ảnh tải lên ---------------- */
   function readImage(file, max = 1000, q = 0.75) {

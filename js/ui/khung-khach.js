@@ -67,7 +67,7 @@
     const days = DB.all('DayTro');
     const chu = DB.find('TaiKhoan', t => t.MaVaiTro === DB.ROLE.CHU_TRO) || { HoTen: '', SoDienThoai: '', Email: '' };
     el.innerHTML = `
-      <div><b>An Cư – Phòng trọ Hưng Yên</b> · Liên hệ chủ trọ: ${esc(chu.HoTen)} · <i class="ic ic-telephone"></i> ${esc(fmtPhone(chu.SoDienThoai))} · <i class="ic ic-envelope"></i> ${esc(chu.Email)}</div>
+      <div><b>An Cư – Phòng trọ Hưng Yên</b> · Liên hệ chủ trọ: ${esc(chu.HoTen)} ·  ${esc(fmtPhone(chu.SoDienThoai))} ·  ${esc(chu.Email)}</div>
       <div>Dãy trọ: ${days.map(d => `${esc(DB.tenDay(d.MaDayTro))} (${esc(d.SoNha + ' ' + d.Duong + ', ' + d.PhuongXa)})`).join(' · ')}</div>`;
   }
 
@@ -79,7 +79,7 @@
     trang.denied = true;
     $('.cot-doc').innerHTML = `
       <div class="o-khung bi-chan">
-        <div class="icon-tron"><i class="ic ic-house-lock"></i></div>
+        <div class="icon-tron"></div>
         <h5 class="dam">Bạn chưa đứng tên hợp đồng nào</h5>
         <p class="chu-mo cach-duoi-trung">Mục “${esc(title)}” chỉ dành cho khách thuê đang đứng tên hợp đồng còn hiệu lực. Bạn vẫn có thể tìm phòng và gửi yêu cầu thuê.</p>
         <a class="nut nut-chinh" href="${root}index.html">Tìm phòng trống</a>
