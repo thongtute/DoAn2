@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/cong-khai/quen-mat-khau.css">
 </head>
 <!-- UC-01 luồng con Quên mật khẩu: mã xác nhận dùng 1 lần, hết hạn sau 5 phút (BR-02).
@@ -19,10 +20,10 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="../../index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+      <a class="menu-item" href="../../index.html"><i class="fa-solid fa-magnifying-glass"></i>Tìm phòng trống</a>
     </div>
     <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
     <div class="hosokhach">
@@ -45,8 +46,8 @@
           <div class="thong-tin-gioi-thieu">
             <h2>Lấy lại mật khẩu<br>qua email đã đăng ký.</h2>
             <ul>
-              <li><i class="ic ic-envelope"></i>Mã xác nhận gồm 6 chữ số được gửi tới email</li>
-              <li><i class="ic ic-hourglass-split"></i>Mã chỉ dùng một lần và hết hạn sau 5 phút</li>
+              <li>Mã xác nhận gồm 6 chữ số được gửi tới email</li>
+              <li>Mã chỉ dùng một lần và hết hạn sau 5 phút</li>
             </ul>
           </div>
           <small class="chan-gioi-thieu">Không nhận được mã? Kiểm tra thư rác hoặc gửi lại.</small>
@@ -70,7 +71,7 @@
                 <div class="loi-nhap">Nhập email hợp lệ.</div>
               </div>
               <button class="nut nut-chinh nut-lon rong-het co-thuong">Gửi mã xác nhận</button>
-              <p class="chu-giua cach-tren-lon cach-duoi-khong co-nho"><a href="dang-nhap.html"><i class="ic ic-arrow-left cach-phai-nho"></i>Quay lại đăng nhập</a></p>
+              <p class="chu-giua cach-tren-lon cach-duoi-khong co-nho"><a href="dang-nhap.html">Quay lại đăng nhập</a></p>
             </form>
 
             <!--Bước 2: nhập mã + mật khẩu mới. [JS] .buoc-nhap-ma: hiện sau khi gửi mã (bỏ .an)-->
@@ -79,7 +80,7 @@
               <!--[JS] .email-da-gui, .dem-nguoc: script điền email và đếm ngược 5 phút-->
               <p class="chu-mo cach-duoi-trung">Mã đã gửi tới <b class="email-da-gui"></b>. Hết hạn sau <b class="chu-do dem-nguoc">05:00</b>.</p>
               <!--[JS] .ma-demo: bản demo hiện mã ngay trên màn hình thay cho email thật-->
-              <div class="canh-bao canh-bao-vang dem-doc-vua co-nho"><i class="ic ic-cone-striped cach-phai-nho"></i>Bản demo không gửi email thật. Mã của bạn: <b class="mono co-thuong ma-demo"></b></div>
+              <div class="canh-bao canh-bao-vang dem-doc-vua co-nho">Bản demo không gửi email thật. Mã của bạn: <b class="mono co-thuong ma-demo"></b></div>
               <div class="cach-duoi-trung">
                 <label class="nhan-o" for="ma-xac-nhan">Mã xác nhận (6 số)</label>
                 <input class="o-nhap o-nhap-lon chu-giua mono co-to-hon o-ma-xac-nhan" id="ma-xac-nhan" name="MaXacNhan" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required autocomplete="one-time-code">
@@ -107,7 +108,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 

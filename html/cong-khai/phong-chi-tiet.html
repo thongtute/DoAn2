@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/cong-khai/phong-chi-tiet.css">
 </head>
 <!-- UC-04 Xem chi tiết phòng + UC-05 Gửi yêu cầu thuê (YeuCauThue). Địa chỉ: html/cong-khai/phong-chi-tiet.html?id=MaPhong -->
@@ -18,11 +19,11 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="../../index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item active" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
-      <a class="menu-item" href="../../index.html#lien-he"><i class="ic ic-telephone"></i>Liên hệ</a>
+      <a class="menu-item active" href="../../index.html"><i class="fa-solid fa-magnifying-glass"></i>Tìm phòng trống</a>
+      <a class="menu-item" href="../../index.html#lien-he"><i class="fa-solid fa-phone"></i>Liên hệ</a>
     </div>
     <!--[JS] khung-khach.js: khách vãng lai thấy hai nút đầu; đã đăng nhập thì thấy phần tài khoản-->
     <div class="hosokhach">
@@ -61,12 +62,12 @@
         <!--khu tiêu đề và thông tin cơ bản-->
         <div class="o-khung khu-thong-tin">
           <!--[JS] .thong-bao-khong-trong: hiện khi phòng đã thuê / đang sửa (không nhận yêu cầu)-->
-          <div class="canh-bao canh-bao-vang an thong-bao-khong-trong"><i class="ic ic-exclamation-triangle cach-phai-nho"></i>Phòng này hiện <b>không còn trống</b> nên không nhận yêu cầu thuê. Mời bạn xem các phòng khác.</div>
+          <div class="canh-bao canh-bao-vang an thong-bao-khong-trong">Phòng này hiện <b>không còn trống</b> nên không nhận yêu cầu thuê. Mời bạn xem các phòng khác.</div>
           <!--[JS] .nhan-phong: trạng thái phòng và loại phòng (vẽ bằng UI.st)-->
           <div class="xep-hang xuong-dong khoang-vua can-giua-doc cach-duoi-nho nhan-phong"></div>
           <!--[JS] .ten-phong-chi-tiet: ghi "Phòng … – tên dãy"-->
           <h1 class="h3 dam cach-duoi-nho ten-phong-chi-tiet"></h1>
-          <p class="chu-mo cach-duoi-trung"><i class="ic ic-geo-alt cach-phai-nho"></i><span class="dia-chi-phong-chi-tiet"></span></p>
+          <p class="chu-mo cach-duoi-trung"><span class="dia-chi-phong-chi-tiet"></span></p>
           <!--[JS] .bang-thong-tin: diện tích, tầng, số người tối đa, giá thuê-->
           <dl class="kv bang-thong-tin"></dl>
         </div>
@@ -96,7 +97,7 @@
 
         <!--khu ưu đãi thuê dài hạn. [JS] .khu-khuyen-mai: ẩn (.an) khi không có khuyến mãi nào; .luoi-khuyen-mai được script vẽ-->
         <div class="o-khung khu-khuyen-mai">
-          <div class="tieu-de-khu"><i class="ic ic-percent chu-thuong-hieu"></i>Ưu đãi thuê dài hạn <small class="chu-mo khong-dam">– giảm trên tiền phòng mỗi tháng</small></div>
+          <div class="tieu-de-khu">Ưu đãi thuê dài hạn <small class="chu-mo khong-dam">– giảm trên tiền phòng mỗi tháng</small></div>
           <div class="hang hang-cach-vua chu-giua luoi-khuyen-mai"></div>
           <p class="co-rat-nho chu-mo cach-tren-vua cach-duoi-khong">Trả phòng trước hạn sẽ phải hoàn lại toàn bộ số tiền đã được giảm.</p>
         </div>
@@ -116,7 +117,7 @@
           </ul>
           <div class="khu-gui-yeu-cau"></div>
           <!--[JS] .nut-goi-chu-tro-phong: đặt số điện thoại chủ trọ vào href và nhãn-->
-          <a class="nut nut-nhat rong-het nut-goi-chu-tro-phong" href="#"><i class="ic ic-telephone cach-phai-nho"></i><span></span></a>
+          <a class="nut nut-nhat rong-het nut-goi-chu-tro-phong" href="#"><span></span></a>
           <hr>
           <!--[JS] .chu-tro-avatar, .chu-tro-ten, .chu-tro-email: thông tin chủ trọ-->
           <div class="xep-hang can-giua-doc khoang-vua">
@@ -145,7 +146,7 @@
         </div>
         <div class="hop-thoai-than">
           <!--[JS] .yc-ten, .yc-sdt: họ tên và số điện thoại của người đang đăng nhập-->
-          <div class="canh-bao canh-bao-xanh dem-doc-vua co-nho"><i class="ic ic-person-check cach-phai-nho"></i>Bạn đang đăng nhập với tài khoản <b class="yc-ten"></b>. Nhân viên sẽ gọi lại số <b class="yc-sdt"></b> để hẹn xem phòng.</div>
+          <div class="canh-bao canh-bao-xanh dem-doc-vua co-nho">Bạn đang đăng nhập với tài khoản <b class="yc-ten"></b>. Nhân viên sẽ gọi lại số <b class="yc-sdt"></b> để hẹn xem phòng.</div>
           <div class="hang hang-cach-trung">
             <div class="cot-1-2-sm">
               <label class="nhan-o" for="ngay-du-kien-vao">Ngày dự kiến vào ở <span class="req">*</span></label>
@@ -181,8 +182,6 @@
   <div class="chan-trang">
     <!--[JS] .thong-tin-chu-tro: khung-khach.js điền liên hệ chủ trọ và các dãy trọ-->
     <div class="thong-tin-chu-tro"></div>
-    <!--[JS] data-reset: khoi-dong.js khôi phục dữ liệu mẫu khi bấm-->
-    <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
   </div>
 </div>
 
@@ -217,7 +216,7 @@ UI.page(() => {
   const ICON = { 'Điều hòa': 'snow', 'Nóng lạnh': 'droplet-half', 'WC riêng': 'badge-wc', 'Gác xép': 'ladder', 'Ban công': 'brightness-alt-high', 'Máy giặt': 'water', 'Tủ lạnh': 'box', 'Giường tủ': 'lamp', 'Wifi': 'wifi', 'Chỗ để xe': 'bicycle' };
 
   if (!DB.get('PhongTro', id)) {
-    $('.khung-trang').innerHTML = `<div class="o-khung bi-chan"><div class="icon-tron"><i class="ic ic-house-x"></i></div>
+    $('.khung-trang').innerHTML = `<div class="o-khung bi-chan"><div class="icon-tron"></div>
       <h5 class="dam">Không tìm thấy phòng</h5><p class="chu-mo">Phòng có thể đã bị xóa hoặc đường dẫn không đúng.</p>
       <a class="nut nut-chinh" href="../../index.html">Xem phòng đang trống</a></div>`;
     return;
@@ -252,12 +251,12 @@ UI.page(() => {
     if (dvCo.some(x => /wifi/i.test(x.TenDV))) them.push('Wifi');
     if (dvCo.some(x => /xe/i.test(x.TenDV))) them.push('Chỗ để xe');
     const tn = DB.tienNghi(p).concat(them);
-    $('.tien-nghi-phong').innerHTML = tn.length ? tn.map(t => `<span class="tien-nghi"><i class="ic ic-${ICON[t] || 'check2'}"></i>${e(t === 'Giường tủ' ? 'Giường, tủ quần áo' : t)}</span>`).join('') : '<span class="chu-mo co-nho">Chưa cập nhật.</span>';
+    $('.tien-nghi-phong').innerHTML = tn.length ? tn.map(t => `<span class="tien-nghi">${e(t === 'Giường tủ' ? 'Giường, tủ quần áo' : t)}</span>`).join('') : '<span class="chu-mo co-nho">Chưa cập nhật.</span>';
     $('.mo-ta-phong').textContent = [p.MoTa, d.MoTa].filter(Boolean).join('\n') || 'Chưa có mô tả.';
 
     $('.than-bang-dich-vu').innerHTML = DB.where('DichVu', x => x.TrangThai === 'Đang áp dụng').map(x => {
       const cach = x.LoaiDichVu === 'Theo chỉ số' ? (x.DonViTinh === 'kWh' ? 'Theo chỉ số công tơ' : 'Theo chỉ số đồng hồ') : 'Theo ' + x.DonViTinh.replace('/tháng', '') + '/tháng';
-      const icon = x.DonViTinh === 'kWh' ? '<i class="ic ic-lightning-charge chu-vang cach-phai-nho"></i>' : x.DonViTinh === 'm³' ? '<i class="ic ic-droplet chu-xanh-nhat cach-phai-nho"></i>' : '';
+      const icon = x.DonViTinh === 'kWh' ? '' : x.DonViTinh === 'm³' ? '' : '';
       return `<tr><td>${icon}${e(x.TenDV)}</td><td>${e(cach)}</td><td class="chu-phai money">${UI.num(x.DonGia)} đ${x.LoaiDichVu === 'Theo chỉ số' ? '/' + e(x.DonViTinh) : ''}</td></tr>`;
     }).join('');
 
@@ -273,15 +272,15 @@ UI.page(() => {
     // Nút gửi yêu cầu tùy người đang xem
     let html;
     if (!trong) html = `<button class="nut nut-xam rong-het cach-duoi-vua" disabled>Phòng không còn trống</button>`;
-    else if (!me) html = `<a class="nut nut-chinh rong-het cach-duoi-vua" href="dang-nhap.html?next=${encodeURIComponent('html/cong-khai/phong-chi-tiet.html?id=' + id)}"><i class="ic ic-send cach-phai-nho"></i>Đăng nhập để gửi yêu cầu</a>
+    else if (!me) html = `<a class="nut nut-chinh rong-het cach-duoi-vua" href="dang-nhap.html?next=${encodeURIComponent('html/cong-khai/phong-chi-tiet.html?id=' + id)}">Đăng nhập để gửi yêu cầu</a>
       <div class="co-rat-nho chu-mo chu-giua cach-duoi-vua">Chưa có tài khoản? <a href="dang-ky.html">Đăng ký</a> trong 1 phút.</div>`;
-    else if (me.isStaff) html = `<a class="nut nut-chinh rong-het cach-duoi-vua" href="${UI.root}html/quan-tri/hop-dong-lap.html?phong=${id}"><i class="ic ic-file-earmark-plus cach-phai-nho"></i>Lập hợp đồng cho phòng này</a>
+    else if (me.isStaff) html = `<a class="nut nut-chinh rong-het cach-duoi-vua" href="${UI.root}html/quan-tri/hop-dong-lap.html?phong=${id}">Lập hợp đồng cho phòng này</a>
       <div class="co-rat-nho chu-mo chu-giua cach-duoi-vua">Bạn đang đăng nhập bằng tài khoản quản trị.</div>`;
     else {
       const dangCho = DB.find('YeuCauThue', y => y.MaTaiKhoan === me.tk.MaTaiKhoan && y.MaPhong === id && y.TrangThai === 'Chờ duyệt');
       html = dangCho
-        ? `<a class="nut nut-nhe rong-het cach-duoi-vua" href="${UI.root}html/khach/yeu-cau-thue.html"><i class="ic ic-hourglass-split cach-phai-nho"></i>Đã gửi yêu cầu – xem trạng thái</a>`
-        : `<button class="nut nut-chinh rong-het cach-duoi-vua" data-mo="hop-thoai" data-dich=".md-yeu-cau"><i class="ic ic-send cach-phai-nho"></i>Gửi yêu cầu thuê</button>`;
+        ? `<a class="nut nut-nhe rong-het cach-duoi-vua" href="${UI.root}html/khach/yeu-cau-thue.html">Đã gửi yêu cầu – xem trạng thái</a>`
+        : `<button class="nut nut-chinh rong-het cach-duoi-vua" data-mo="hop-thoai" data-dich=".md-yeu-cau">Gửi yêu cầu thuê</button>`;
     }
     $('.khu-gui-yeu-cau').innerHTML = html;
 

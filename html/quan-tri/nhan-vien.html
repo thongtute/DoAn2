@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/nhan-vien.css">
 </head>
 <!-- UC-21 Quản lý nhân viên (NhanVien) – chỉ Chủ trọ. Cho nghỉ việc = TrangThai 'Đã nghỉ' + khóa tài khoản; không xóa hẳn.
@@ -19,21 +20,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -55,17 +56,16 @@
 
       <!--menu trái: các trang trong nhóm Chủ trọ-->
       <div class="menu-trai chi-chu-tro">
-        <div class="nhom-menu"><i class="ic ic-star-fill"></i>Chủ trọ</div>
-        <a class="menu-item" href="bao-cao.html"><i class="ic ic-bar-chart-line"></i>Thống kê – báo cáo</a>
-        <a class="menu-item" href="khuyen-mai.html"><i class="ic ic-percent"></i>Khuyến mãi</a>
-        <a class="menu-item" href="mau-hop-dong.html"><i class="ic ic-file-earmark-ruled"></i>Mẫu hợp đồng</a>
-        <a class="menu-item" href="thong-tin-nhan-tien.html"><i class="ic ic-bank"></i>Thông tin nhận tiền</a>
-        <a class="menu-item active" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
-        <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
+        <div class="nhom-menu"><i class="fa-solid fa-star"></i>Chủ trọ</div>
+        <a class="menu-item" href="bao-cao.html"><i class="fa-solid fa-chart-column"></i>Thống kê – báo cáo</a>
+        <a class="menu-item" href="khuyen-mai.html"><i class="fa-solid fa-percent"></i>Khuyến mãi</a>
+        <a class="menu-item" href="mau-hop-dong.html"><i class="fa-solid fa-file-contract"></i>Mẫu hợp đồng</a>
+        <a class="menu-item" href="thong-tin-nhan-tien.html"><i class="fa-solid fa-building-columns"></i>Thông tin nhận tiền</a>
+        <a class="menu-item active" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Nhân viên</a>
+        <a class="menu-item" href="tai-khoan.html"><i class="fa-solid fa-user-lock"></i>Tài khoản</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
+          <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -80,8 +80,8 @@
               <p>Nhân viên nghỉ việc được giữ lại để tra cứu hợp đồng đã lập, sự cố đã xử lý.</p>
             </div>
             <div class="actions">
-              <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-nv" placeholder="Mã, họ tên, số điện thoại…"></div>
-              <button class="nut nut-chinh nut-them-nv"><i class="ic ic-person-plus cach-phai-nho"></i>Thêm nhân viên</button>
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="o-nhap o-tim-nv" placeholder="Mã, họ tên, số điện thoại…"></div>
+              <button class="nut nut-chinh nut-them-nv">Thêm nhân viên</button>
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@
           </div>
           <hr>
           <div class="khu-tk-moi-nv">
-            <div class="dam-vua cach-duoi-vua"><i class="ic ic-person-lock cach-phai-nho chu-thuong-hieu"></i>Tài khoản đăng nhập</div>
+            <div class="dam-vua cach-duoi-vua">Tài khoản đăng nhập</div>
             <div class="xep-hang khoang-trung cach-duoi-vua">
               <label class="o-tick"><input class="o-tick-nut" type="radio" name="KieuTK" value="moi" checked><span class="o-tick-nhan">Tạo mới (vai trò Nhân viên)</span></label>
               <label class="o-tick"><input class="o-tick-nut" type="radio" name="KieuTK" value="co"><span class="o-tick-nhan">Gắn tài khoản có sẵn</span></label>
@@ -143,7 +143,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -194,8 +193,8 @@ UI.page(() => {
         <td>${UI.st(tk.TrangThai)}<div class="cell-sub">${e(tk.SoDienThoai)}</div></td>
         <td>${UI.st(n.TrangThai)}</td>
         <td class="actions-col">
-          <button class="nut nut-nho nut-nhat" data-sua="${n.MaNhanVien}" title="Sửa"><i class="ic ic-pencil"></i></button>
-          <button class="nut nut-nho nut-nhat ${nghi ? 'chu-xanh-la' : 'chu-do'}" data-tt="${n.MaNhanVien}" title="${nghi ? 'Cho đi làm lại' : 'Cho nghỉ việc'}"><i class="ic ic-person-${nghi ? 'check' : 'dash'}"></i></button>
+          <button class="nut nut-nho nut-nhat" data-sua="${n.MaNhanVien}" title="Sửa"><i class="fa-solid fa-pen"></i></button>
+          <button class="nut nut-nho nut-nhat ${nghi ? 'chu-xanh-la' : 'chu-do'}" data-tt="${n.MaNhanVien}" title="${nghi ? 'Cho đi làm lại' : 'Cho nghỉ việc'}"><i class="fa-solid fa-${nghi ? 'user-check' : 'user-slash'}"></i></button>
         </td></tr>`;
     }).join('') || UI.emptyRow(8, 'Không có nhân viên phù hợp.');
   }
@@ -216,7 +215,7 @@ UI.page(() => {
     if (n) {
       UI.fill(f, n);
       const tk = DB.get('TaiKhoan', n.MaTaiKhoan);
-      $('.khu-tk-sua-nv').innerHTML = `<i class="ic ic-person-lock cach-phai-nho chu-thuong-hieu"></i>Tài khoản đăng nhập: <b>${e(tk.SoDienThoai)}</b> · ${e(tk.Email)} · ${UI.st(tk.TrangThai)}. Số điện thoại, email sửa ở đây sẽ cập nhật luôn tài khoản. Đặt lại mật khẩu ở trang <a href="tai-khoan.html">Tài khoản</a>.`;
+      $('.khu-tk-sua-nv').innerHTML = `Tài khoản đăng nhập: <b>${e(tk.SoDienThoai)}</b> · ${e(tk.Email)} · ${UI.st(tk.TrangThai)}. Số điện thoại, email sửa ở đây sẽ cập nhật luôn tài khoản. Đặt lại mật khẩu ở trang <a href="tai-khoan.html">Tài khoản</a>.`;
     } else f.elements.NgayVaoLam.value = DB.today();
     doiKieu();
     UI.modal('.md-nv').show();
@@ -224,7 +223,7 @@ UI.page(() => {
   f.querySelectorAll('[name="KieuTK"]').forEach(r => r.addEventListener('change', doiKieu));
   $('.o-tk-co').addEventListener('input', () => {
     const tk = DB.timTaiKhoan($('.o-tk-co').value);
-    $('.goi-y-tk-nv').innerHTML = tk ? `<i class="ic ic-person-check chu-xanh-la cach-phai-nho"></i>${e(tk.HoTen)} · vai trò hiện tại: ${tk.MaVaiTro === 1 ? 'Khách' : tk.MaVaiTro === 2 ? 'Nhân viên' : 'Chủ trọ'}` : 'Tài khoản sẽ được chuyển sang vai trò Nhân viên.';
+    $('.goi-y-tk-nv').innerHTML = tk ? `${e(tk.HoTen)} · vai trò hiện tại: ${tk.MaVaiTro === 1 ? 'Khách' : tk.MaVaiTro === 2 ? 'Nhân viên' : 'Chủ trọ'}` : 'Tài khoản sẽ được chuyển sang vai trò Nhân viên.';
   });
   UI.form(f, d => {
     const n = DB.luuNhanVien(d, suaId);

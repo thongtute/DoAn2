@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="css/cong-khai/index.css">
 </head>
 <!-- UC-04 Xem, tìm kiếm phòng trống (không cần đăng nhập). Chỉ hiển thị PhongTro.TrangThai = 'Trống' -->
@@ -19,11 +20,11 @@
     <div class="bentraitieude">
       <!--logo + tên website, bấm về trang chủ-->
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item active" href="index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
-      <a class="menu-item" href="#lien-he"><i class="ic ic-telephone"></i>Liên hệ</a>
+      <a class="menu-item active" href="index.html"><i class="fa-solid fa-magnifying-glass"></i>Tìm phòng trống</a>
+      <a class="menu-item" href="#lien-he"><i class="fa-solid fa-phone"></i>Liên hệ</a>
     </div>
     <!--khu tài khoản bên phải-->
     <div class="hosokhach">
@@ -49,15 +50,15 @@
       <!--ô tìm phòng: từ khóa + dãy trọ + loại phòng.  [JS] index.js (script cuối trang): đọc giá trị khi bấm Tìm; .chon-day và .chon-loai được JS đổ danh sách <option>-->
       <form class="o-tim-phong">
         <div class="o-tu-khoa">
-          <i class="ic ic-search"></i>
+          
           <!--[JS] .o-tu-khoa-nhap: gõ là lọc lại danh sách (sự kiện input)-->
-          <input class="o-nhap o-tu-khoa-nhap" name="TuKhoa" placeholder="Tên phòng, đường, phường…">
+          <i class="fa-solid fa-magnifying-glass"></i><input class="o-nhap o-tu-khoa-nhap" name="TuKhoa" placeholder="Tên phòng, đường, phường…">
         </div>
         <!--[JS] .chon-day: JS đổ tên các dãy trọ vào đây-->
         <select class="o-chon chon-day" name="MaDayTro" aria-label="Dãy trọ"></select>
         <!--[JS] .chon-loai: JS đổ các loại phòng vào đây-->
         <select class="o-chon chon-loai" name="MaLoaiPhong" aria-label="Loại phòng"></select>
-        <button class="nut nut-chinh"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng</button>
+        <button class="nut nut-chinh">Tìm phòng</button>
       </form>
       <!--[JS] .thong-ke-nhanh: số phòng trống, số dãy trọ, khuyến mãi thuê dài hạn (do JS vẽ)-->
       <div class="thong-ke-nhanh"></div>
@@ -138,7 +139,7 @@
           <div class="hang hang-cach-trung luoi-phong"></div>
           <!--[JS] .khong-co-ket-qua: index.js bỏ .an khi không có phòng nào khớp bộ lọc-->
           <div class="khong-co-ket-qua an">
-            <div class="empty"><i class="ic ic-house-x"></i><div class="dam-vua chu-thuong">Không có phòng phù hợp</div><div>Thử nới khoảng giá hoặc bỏ bớt tiện nghi.</div>
+            <div class="empty"><div class="dam-vua chu-thuong">Không có phòng phù hợp</div><div>Thử nới khoảng giá hoặc bỏ bớt tiện nghi.</div>
               <!--[JS] .nut-xoa-loc-tat-ca: xóa toàn bộ bộ lọc và ô tìm-->
               <button class="nut nut-nhat nut-nho cach-tren-trung nut-xoa-loc-tat-ca">Xóa toàn bộ bộ lọc</button></div>
           </div>
@@ -154,7 +155,7 @@
             </div>
             <div class="xep-hang khoang-vua">
               <!--[JS] .nut-goi-chu-tro: index.js đặt số điện thoại chủ trọ vào href và nhãn-->
-              <a class="nut nut-nhat nut-goi-chu-tro" href="#"><i class="ic ic-telephone cach-phai-nho"></i><span></span></a>
+              <a class="nut nut-nhat nut-goi-chu-tro" href="#"><span></span></a>
               <!--[JS] .nut-dang-ky-khach: index.js xóa nút này khi đã đăng nhập-->
               <a class="nut nut-chinh nut-dang-ky-khach" href="html/cong-khai/dang-ky.html">Đăng ký tài khoản</a>
             </div>
@@ -169,8 +170,6 @@
   <div class="chan-trang">
     <!--[JS] .thong-tin-chu-tro: khung-khach.js điền liên hệ chủ trọ và các dãy trọ-->
     <div class="thong-tin-chu-tro"></div>
-    <!--[JS] data-reset: khoi-dong.js khôi phục dữ liệu mẫu khi bấm-->
-    <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
   </div>
 </div>
 
@@ -250,12 +249,12 @@ UI.page(() => {
           ${UI.ph(anh && anh.DuongDan, p.MaPhong).replace('</div>', `<span class="nhan-loai-phong">${e(loai.TenLoaiPhong)}</span></div>`)}
           <div class="than-the-phong">
             <div class="ten-phong">Phòng ${e(p.TenPhong)}</div>
-            <div class="dia-chi-phong"><i class="ic ic-geo-alt cach-phai-nho"></i>${e(DB.tenDay(d.MaDayTro))} · ${e(d.SoNha + ' ' + d.Duong + ', ' + d.PhuongXa.replace('Phường', 'P.'))}</div>
-            <div class="thong-tin-phong"><span><i class="ic ic-arrows-angle-expand cach-phai-nho"></i>${p.DienTich} m²</span><span><i class="ic ic-people cach-phai-nho"></i>Tối đa ${p.SoNguoiToiDa}</span>${p.Tang != null ? `<span><i class="ic ic-layers cach-phai-nho"></i>Tầng ${p.Tang}</span>` : ''}</div>
+            <div class="dia-chi-phong">${e(DB.tenDay(d.MaDayTro))} · ${e(d.SoNha + ' ' + d.Duong + ', ' + d.PhuongXa.replace('Phường', 'P.'))}</div>
+            <div class="thong-tin-phong"><span>${p.DienTich} m²</span><span>Tối đa ${p.SoNguoiToiDa}</span>${p.Tang != null ? `<span>Tầng ${p.Tang}</span>` : ''}</div>
             <div class="thong-tin-phong">${DB.tienNghi(p).slice(0, 3).map(t => `<span class="tag">${e(t)}</span>`).join('')}</div>
             <div class="xep-hang dan-hai-dau can-duoi">
               <div class="gia-phong">${UI.num(p.GiaThue)} đ <small>/tháng</small></div>
-              ${ychd ? `<small class="chu-mo"><i class="ic ic-fire chu-do"></i> ${ychd} người hỏi</small>` : ''}
+              ${ychd ? `<small class="chu-mo"> ${ychd} người hỏi</small>` : ''}
             </div>
           </div>
         </a>
@@ -269,7 +268,7 @@ UI.page(() => {
     const trong = DB.where('PhongTro', p => p.TrangThai === 'Trống').length;
     const km = DB.kmHopLe(999)[0];
     $('.thong-ke-nhanh').innerHTML = `<span><b>${trong}</b> phòng đang trống</span><span><b>${DB.all('DayTro').length}</b> dãy trọ tại Hưng Yên</span>` +
-      (km ? `<span><i class="ic ic-percent cach-phai-nho"></i>Thuê từ ${km.ThoiHanToiThieu} tháng giảm <b>${km.PhanTramGiam}%</b> tiền phòng</span>` : '');
+      (km ? `<span>Thuê từ ${km.ThoiHanToiThieu} tháng giảm <b>${km.PhanTramGiam}%</b> tiền phòng</span>` : '');
   }
 
   frmTim.addEventListener('submit', ev => {

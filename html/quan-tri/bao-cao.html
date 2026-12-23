@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/bao-cao.css">
 </head>
 <!-- UC-23 Báo cáo thống kê – chỉ Chủ trọ. Lọc theo dãy trọ và tháng/năm; số liệu tổng hợp tự động từ
@@ -19,21 +20,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -55,17 +56,16 @@
 
       <!--menu trái: các trang trong nhóm Chủ trọ-->
       <div class="menu-trai chi-chu-tro">
-        <div class="nhom-menu"><i class="ic ic-star-fill"></i>Chủ trọ</div>
-        <a class="menu-item active" href="bao-cao.html"><i class="ic ic-bar-chart-line"></i>Thống kê – báo cáo</a>
-        <a class="menu-item" href="khuyen-mai.html"><i class="ic ic-percent"></i>Khuyến mãi</a>
-        <a class="menu-item" href="mau-hop-dong.html"><i class="ic ic-file-earmark-ruled"></i>Mẫu hợp đồng</a>
-        <a class="menu-item" href="thong-tin-nhan-tien.html"><i class="ic ic-bank"></i>Thông tin nhận tiền</a>
-        <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
-        <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
+        <div class="nhom-menu"><i class="fa-solid fa-star"></i>Chủ trọ</div>
+        <a class="menu-item active" href="bao-cao.html"><i class="fa-solid fa-chart-column"></i>Thống kê – báo cáo</a>
+        <a class="menu-item" href="khuyen-mai.html"><i class="fa-solid fa-percent"></i>Khuyến mãi</a>
+        <a class="menu-item" href="mau-hop-dong.html"><i class="fa-solid fa-file-contract"></i>Mẫu hợp đồng</a>
+        <a class="menu-item" href="thong-tin-nhan-tien.html"><i class="fa-solid fa-building-columns"></i>Thông tin nhận tiền</a>
+        <a class="menu-item" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Nhân viên</a>
+        <a class="menu-item" href="tai-khoan.html"><i class="fa-solid fa-user-lock"></i>Tài khoản</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
+          <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -83,7 +83,7 @@
             <div class="actions khong-in">
               <select class="o-chon nhom-ngan chon-day-bc" aria-label="Dãy trọ"></select>
               <div class="nhom-nhap nhom-ngan"><input type="month" class="o-nhap tu-ky-bc" aria-label="Từ kỳ"><span class="nhan-nhom-nhap">→</span><input type="month" class="o-nhap den-ky-bc" aria-label="Đến kỳ"></div>
-              <button class="nut nut-nhat nut-in-bc"><i class="ic ic-printer cach-phai-nho"></i>In báo cáo</button>
+              <button class="nut nut-nhat nut-in-bc">In báo cáo</button>
             </div>
           </div>
         </div>
@@ -183,7 +183,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -223,7 +222,7 @@ UI.page(() => {
   $('.tu-ky-bc').value = ym(t0, n0); $('.den-ky-bc').value = ym(tP, nP);
   $('.den-ky-bc').max = ym(...DB.kyHienTai());
   $('.chon-day-bc').innerHTML = UI.options(DB.all('DayTro'), d => d.MaDayTro, d => d.TenDayTro, null, 'Tất cả dãy trọ');
-  const kpi = (icon, tone, val, lbl) => `<div class="cot-1-2 cot-1-4-xl"><div class="o-khung"><div class="so-lieu-the"><div class="so-lieu-bieu-tuong ${tone}"><i class="ic ic-${icon}"></i></div><div><div class="so-lieu-gia-tri">${val}</div><div class="so-lieu-nhan">${lbl}</div></div></div></div></div>`;
+  const kpi = UI.statCard;
   const trieu = n => f1(n / 1e6) + ' tr';
   // Thanh tỷ lệ: mỗi đoạn một lớp do-dai-N (bội số 5%), không dùng style inline
   const bacPct = (x, tong) => tong ? Math.round(x / tong * 20) * 5 : 0;
@@ -253,10 +252,10 @@ UI.page(() => {
     const thue = phong.filter(p => p.TrangThai === 'Đã thuê').length;
     const sc = DB.where('SuCo', s => (!day || s.MaDayTro === +day));
     const cpThang = sc.filter(s => s.TrangThai === 'Đã xử lý' && s.NgayHoanThanh && s.NgayHoanThanh.slice(0, 7) === ym(tb, nb)).reduce((t, s) => t + (s.ChiPhiSuaChua || 0), 0);
-    $('.luoi-kpi-bc').innerHTML = kpi('cash-stack', 'green', trieu(cuoi.thu), `Đã thu kỳ ${UI.ky(tb, nb)}${truoc ? ` · <span class="${ss < 0 ? 'chu-do' : 'chu-xanh-la'}">${ss >= 0 ? '+' : ''}${f1(ss)}%</span> so với kỳ trước` : ''}`) +
-      kpi('hourglass-split', 'amber', trieu(tongNo), `Công nợ hiện tại · ${no.length} hóa đơn`) +
-      kpi('house-check', '', phong.length ? f1(thue / phong.length * 100) + '%' : '–', `Tỷ lệ lấp đầy · ${thue}/${phong.length} phòng`) +
-      kpi('tools', 'red', trieu(cpThang), `Chi phí sửa chữa tháng ${UI.ky(tb, nb)}`);
+    $('.luoi-kpi-bc').innerHTML = kpi('money-bill-wave', 'green', trieu(cuoi.thu), `Đã thu kỳ ${UI.ky(tb, nb)}${truoc ? ` · <span class="${ss < 0 ? 'chu-do' : 'chu-xanh-la'}">${ss >= 0 ? '+' : ''}${f1(ss)}%</span> so với kỳ trước` : ''}`) +
+      kpi('hourglass-half', 'amber', trieu(tongNo), `Công nợ hiện tại · ${no.length} hóa đơn`) +
+      kpi('house-circle-check', '', phong.length ? f1(thue / phong.length * 100) + '%' : '–', `Tỷ lệ lấp đầy · ${thue}/${phong.length} phòng`) +
+      kpi('screwdriver-wrench', 'red', trieu(cpThang), `Chi phí sửa chữa tháng ${UI.ky(tb, nb)}`);
 
     // ----- Biểu đồ -----
     const nhan = theoKy.map(k => `T${k.t}/${String(k.n).slice(2)}`);

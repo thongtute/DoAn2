@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/khach/phong-dang-thue.css">
 </head>
 <!-- UC-20 Xem phòng đang thuê, người ở, dịch vụ đăng ký và chỉ số điện nước của chính mình.
@@ -19,13 +20,13 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="../../index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-person-circle"></i>Tài khoản</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-circle-user"></i>Tài khoản</a>
       <!--[JS] khung-khach.js: khách chưa đứng tên hợp đồng thì mục này bị xóa-->
-      <a class="menu-item active chi-khach-thue" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng đang thuê</a>
-      <a class="menu-item" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+      <a class="menu-item active chi-khach-thue" href="phong-dang-thue.html"><i class="fa-solid fa-house"></i>Phòng đang thuê</a>
+      <a class="menu-item" href="../../index.html"><i class="fa-solid fa-magnifying-glass"></i>Tìm phòng trống</a>
     </div>
     <!--khu tài khoản: [JS] khung-khach.js điền tên, chữ viết tắt; nút Hồ sơ và Đăng xuất-->
     <div class="hosokhach">
@@ -43,21 +44,20 @@
       <!--menu trái: nhóm Phòng đang thuê (khách đang thuê)-->
       <div class="menu-trai">
         <div class="nhom-menu">Tài khoản</div>
-        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-send"></i>Yêu cầu thuê của tôi</a>
-        <a class="menu-item" href="thong-tin-ca-nhan.html"><i class="ic ic-person"></i>Thông tin cá nhân</a>
+        <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-paper-plane"></i>Yêu cầu thuê của tôi</a>
+        <a class="menu-item" href="thong-tin-ca-nhan.html"><i class="fa-solid fa-user"></i>Thông tin cá nhân</a>
         <!--[JS] .chi-khach-thue: khách chưa thuê thì bị xóa khỏi menu-->
         <div class="chi-khach-thue">
           <div class="nhom-menu">Phòng đang thuê</div>
-          <a class="menu-item active" href="phong-dang-thue.html"><i class="ic ic-house-door"></i>Phòng của tôi</a>
-          <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-          <a class="menu-item" href="hoa-don.html"><i class="ic ic-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
-          <a class="menu-item" href="su-co.html"><i class="ic ic-tools"></i>Sự cố</a>
+          <a class="menu-item active" href="phong-dang-thue.html"><i class="fa-solid fa-house"></i>Phòng của tôi</a>
+          <a class="menu-item" href="hop-dong.html"><i class="fa-solid fa-file-lines"></i>Hợp đồng</a>
+          <a class="menu-item" href="hoa-don.html"><i class="fa-solid fa-receipt"></i>Hóa đơn &amp; thanh toán<span class="so-dem huy-hieu bo-goc-tron huy-hieu-do an" data-dem="hoa-don"></span></a>
+          <a class="menu-item" href="su-co.html"><i class="fa-solid fa-screwdriver-wrench"></i>Sự cố</a>
         </div>
         <!--[JS] .chi-khach-chua-thue: dòng gợi ý; bị xóa khi khách đã đứng tên hợp đồng-->
-        <div class="chi-khach-chua-thue goi-y"><i class="ic ic-info-circle cach-phai-nho"></i>Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
+        <div class="chi-khach-chua-thue goi-y">Khi bạn đứng tên một hợp đồng còn hiệu lực, mục Phòng – Hợp đồng – Hóa đơn – Sự cố sẽ xuất hiện ở đây.</div>
         <div class="chan-menu-trai">
-          <a href="../../index.html"><i class="ic ic-search cach-phai-nho"></i>Tìm phòng trống</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
+          <a href="../../index.html">Tìm phòng trống</a>
         </div>
       </div>
 
@@ -76,7 +76,7 @@
                 <span class="trang-thai-hop-dong"></span>
               </div>
               <!--[JS] .dia-chi-dang-thue: dãy trọ và địa chỉ-->
-              <div class="chu-mo cach-duoi-trung"><i class="ic ic-geo-alt cach-phai-nho"></i><span class="dia-chi-dang-thue"></span></div>
+              <div class="chu-mo cach-duoi-trung"><span class="dia-chi-dang-thue"></span></div>
               <!--[JS] .bang-thong-tin-dang-thue: loại phòng, giá thuê, hạn thanh toán, ngày hết hạn hợp đồng-->
               <dl class="kv bang-thong-tin-dang-thue"></dl>
             </div>
@@ -90,7 +90,7 @@
           <!--khu người ở. [JS] .so-nguoi-o: số người / sức chứa; .danh-sach-nguoi-o: danh sách người ở-->
           <div class="cot-5-12-lg">
             <div class="o-khung khu-nguoi-o">
-              <div class="tieu-de-khu"><i class="ic ic-people"></i>Người ở <span class="cach-trai-tu-dong chu-mo co-nho so-nguoi-o"></span></div>
+              <div class="tieu-de-khu">Người ở <span class="cach-trai-tu-dong chu-mo co-nho so-nguoi-o"></span></div>
               <ul class="ds-muc ds-muc-phang danh-sach-nguoi-o"></ul>
             </div>
           </div>
@@ -98,7 +98,7 @@
           <!--khu dịch vụ đăng ký. [JS] .than-bang-dich-vu-dang-ky: các dịch vụ cố định; .tong-dich-vu: tổng tiền/tháng-->
           <div class="cot-7-12-lg">
             <div class="o-khung khu-dich-vu-dang-ky">
-              <div class="tieu-de-khu"><i class="ic ic-plug"></i>Dịch vụ đã đăng ký</div>
+              <div class="tieu-de-khu">Dịch vụ đã đăng ký</div>
               <div class="bang-cuon">
                 <table class="bang">
                   <thead><tr><th>Dịch vụ</th><th class="chu-phai">SL</th><th class="chu-phai">Đơn giá</th><th class="chu-phai">Tiền/tháng</th></tr></thead>
@@ -113,7 +113,7 @@
 
         <!--khu chỉ số điện nước. [JS] .than-bang-chi-so: mỗi kỳ một dòng (thanh tiêu thụ điện vẽ bằng lớp do-dai-N); .ghi-chu-chi-so: chỉ số lúc nhận phòng-->
         <div class="o-khung khu-chi-so">
-          <div class="tieu-de-khu"><i class="ic ic-speedometer2"></i>Chỉ số điện nước theo tháng</div>
+          <div class="tieu-de-khu">Chỉ số điện nước theo tháng</div>
           <div class="bang-cuon">
             <table class="bang bang-di-chuot">
               <thead>
@@ -133,8 +133,6 @@
   <div class="chan-trang">
     <!--[JS] .thong-tin-chu-tro: khung-khach.js điền liên hệ chủ trọ và các dãy trọ-->
     <div class="thong-tin-chu-tro"></div>
-    <!--[JS] data-reset: khoi-dong.js khôi phục dữ liệu mẫu khi bấm-->
-    <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
   </div>
 </div>
 
@@ -186,8 +184,8 @@ UI.page(() => {
     // Cảnh báo: đổi lớp màu theo tình trạng hợp đồng
     const cb = $('.thong-bao-hop-dong');
     cb.className = 'canh-bao an thong-bao-hop-dong';
-    if (left < 0) { cb.className = 'canh-bao canh-bao-do thong-bao-hop-dong'; cb.innerHTML = '<i class="ic ic-exclamation-triangle cach-phai-nho"></i>Hợp đồng đã hết hạn. Vui lòng liên hệ nhân viên để gia hạn hoặc làm thủ tục trả phòng.'; }
-    else if (left <= 30) { cb.className = 'canh-bao canh-bao-vang thong-bao-hop-dong'; cb.innerHTML = `<i class="ic ic-calendar-x cach-phai-nho"></i>Hợp đồng sắp hết hạn (${UI.daysText(left)}). Liên hệ nhân viên nếu muốn gia hạn.`; }
+    if (left < 0) { cb.className = 'canh-bao canh-bao-do thong-bao-hop-dong'; cb.innerHTML = 'Hợp đồng đã hết hạn. Vui lòng liên hệ nhân viên để gia hạn hoặc làm thủ tục trả phòng.'; }
+    else if (left <= 30) { cb.className = 'canh-bao canh-bao-vang thong-bao-hop-dong'; cb.innerHTML = `Hợp đồng sắp hết hạn (${UI.daysText(left)}). Liên hệ nhân viên nếu muốn gia hạn.`; }
 
     const no = DB.nguoiO(hd);
     $('.so-nguoi-o').textContent = `${no.length} / ${p.SoNguoiToiDa} người`;

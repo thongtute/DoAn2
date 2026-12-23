@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/hop-dong-lap.css">
 </head>
 <!-- UC-11 Lập hợp đồng. Ghi vào: HopDong, NguoiO, PhongDichVu, (KhachThue nếu nhập mới); PhongTro.TrangThai → 'Đã thuê';
@@ -20,21 +21,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item active" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item active" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -57,13 +58,11 @@
       <!--menu trái: các trang trong nhóm Cho thuê-->
       <div class="menu-trai">
         <div class="nhom-menu">Cho thuê</div>
-        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
-        <a class="menu-item active" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-        <a class="menu-item" href="khach-thue.html"><i class="ic ic-people"></i>Khách thuê</a>
+        <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
+        <a class="menu-item active" href="hop-dong.html"><i class="fa-solid fa-file-lines"></i>Hợp đồng</a>
+        <a class="menu-item" href="khach-thue.html"><i class="fa-solid fa-users"></i>Khách thuê</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
         </div>
       </div>
 
@@ -131,7 +130,7 @@
                       <!--[JS] .khu-tai-khoan-dd: ẩn khi khách đã có tài khoản; .o-tai-khoan-dd: SĐT / email tài khoản khách-->
                       <div class="cot-1-2-md khu-tai-khoan-dd">
                         <label class="nhan-o">Tài khoản đăng nhập của khách</label>
-                        <div class="nhom-nhap"><span class="nhan-nhom-nhap"><i class="ic ic-link-45deg"></i></span><input class="o-nhap o-tai-khoan-dd" placeholder="SĐT / email nếu khách đã tự đăng ký"></div>
+                        <div class="nhom-nhap"><span class="nhan-nhom-nhap"></span><input class="o-nhap o-tai-khoan-dd" placeholder="SĐT / email nếu khách đã tự đăng ký"></div>
                       </div>
                       <div class="cot-1-2-md"><label class="o-tick cach-khong"><input class="o-tick-nut chk-dai-dien-o" type="checkbox" checked><span class="o-tick-nhan">Người đại diện cũng ở trong phòng</span></label></div>
                       <!--[JS] .khu-tao-tk: ẩn khi đã có tài khoản; .chk-tao-tk: tạo tài khoản mới cho khách-->
@@ -153,8 +152,8 @@
                       </table>
                     </div>
                     <!--[JS] .nut-them-nguoi: thêm một dòng người ở-->
-                    <button type="button" class="nut nut-nho nut-nhe nut-them-nguoi"><i class="ic ic-plus-lg cach-phai-nho"></i>Thêm người ở</button>
-                    <div class="chu-goi-y cach-tren-vua"><i class="ic ic-info-circle cach-phai-nho"></i>Khách đã có hồ sơ hoặc đã tự đăng ký: gõ <b>SĐT</b> hoặc <b>CCCD</b> để tự điền. Người mới: nhập CCCD + họ tên (CCCD bắt buộc để đăng ký tạm trú, không cần có tài khoản).</div>
+                    <button type="button" class="nut nut-nho nut-nhe nut-them-nguoi">Thêm người ở</button>
+                    <div class="chu-goi-y cach-tren-vua">Khách đã có hồ sơ hoặc đã tự đăng ký: gõ <b>SĐT</b> hoặc <b>CCCD</b> để tự điền. Người mới: nhập CCCD + họ tên (CCCD bắt buộc để đăng ký tạm trú, không cần có tài khoản).</div>
                   </div>
 
                   <!--bước 4: thời hạn, giá thuê và khuyến mãi. [JS] .in-ket-thuc (tự tính), .chon-khuyen-mai (chỉ KM đủ thời hạn)-->
@@ -204,7 +203,7 @@
                     <div class="hang hang-cach-trung">
                       <div class="cot-1-3-md"><label class="nhan-o">Chỉ số điện <span class="req">*</span></label><div class="nhom-nhap"><input type="number" class="o-nhap in-dien-dau" min="0" required><span class="nhan-nhom-nhap">kWh</span></div></div>
                       <div class="cot-1-3-md"><label class="nhan-o">Chỉ số nước <span class="req">*</span></label><div class="nhom-nhap"><input type="number" class="o-nhap in-nuoc-dau" min="0" required><span class="nhan-nhom-nhap">m³</span></div></div>
-                      <div class="cot-1-3-md xep-hang can-duoi"><div class="note-db"><i class="ic ic-database-exclamation cach-phai-nho"></i>Lưu ở cột bổ sung HopDong.ChiSoDienBanDau / ChiSoNuocBanDau (README mục 3).</div></div>
+                      <div class="cot-1-3-md xep-hang can-duoi"><div class="note-db">Lưu ở cột bổ sung HopDong.ChiSoDienBanDau / ChiSoNuocBanDau (README mục 3).</div></div>
                       <div class="cot-het chu-goi-y cach-tren-nho goi-y-chi-so"></div>
                     </div>
                   </div>
@@ -229,7 +228,7 @@
                         <select class="o-chon chon-mau"></select>
                       </div>
                       <div class="cot-1-2-md xep-hang can-duoi khoang-vua">
-                        <div class="chu-goi-y gian-het"><i class="ic ic-info-circle cach-phai-nho"></i>Nội dung được sao chép từ mẫu; sửa ở đây không làm đổi mẫu.</div>
+                        <div class="chu-goi-y gian-het">Nội dung được sao chép từ mẫu; sửa ở đây không làm đổi mẫu.</div>
                         <button type="button" class="nut nut-nho nut-nhat an nut-lay-lai-mau">Lấy lại từ mẫu</button>
                       </div>
                       <div class="cot-het">
@@ -243,7 +242,7 @@
               <!--cột tóm tắt. [JS] .sum-*: các dòng tóm tắt; .canh-bao-tom-tat: lỗi cần sửa trước khi lưu; .mo-ta-sau-luu: thay đổi sẽ xảy ra sau khi lưu-->
               <div class="cot-1-3-xl">
                 <div class="the sticky-side">
-                  <div class="the-dau"><i class="ic ic-clipboard-check chu-thuong-hieu"></i>Tóm tắt hợp đồng</div>
+                  <div class="the-dau"><i class="fa-solid fa-clipboard-check"></i>Tóm tắt hợp đồng</div>
                   <div class="the-than">
                     <ul class="sum-list">
                       <li><span class="chu-mo">Phòng</span><span class="dam-vua sum-phong">–</span></li>
@@ -258,7 +257,7 @@
                     </ul>
                     <div class="canh-bao canh-bao-do co-rat-nho cach-tren-trung cach-duoi-khong an canh-bao-tom-tat"></div>
                     <div class="canh-bao canh-bao-nhat vien co-rat-nho cach-tren-trung cach-duoi-trung mo-ta-sau-luu"></div>
-                    <button class="nut nut-chinh rong-het cach-duoi-vua"><i class="ic ic-check2 cach-phai-nho"></i>Lưu hợp đồng</button>
+                    <button class="nut nut-chinh rong-het cach-duoi-vua">Lưu hợp đồng</button>
                     <a class="nut nut-nhat rong-het" href="hop-dong.html">Hủy</a>
                   </div>
                 </div>
@@ -274,7 +273,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -341,7 +339,7 @@ UI.page(() => {
       <td><input class="o-nhap o-nhap-nho mono no-cccd" maxlength="12" pattern="[0-9]{12}" placeholder="12 chữ số" required value="${e(o.CCCD || '')}" aria-label="CCCD người ở"></td>
       <td><input class="o-nhap o-nhap-nho no-ten" maxlength="100" placeholder="Họ tên" required value="${e(o.HoTen || '')}" aria-label="Họ tên người ở"><div class="chu-goi-y cach-khong no-goiy"></div></td>
       <td><input type="date" class="o-nhap o-nhap-nho no-ngay" value="${$('.in-bat-dau').value}" aria-label="Ngày vào ở"></td>
-      <td class="actions-col"><button type="button" class="nut nut-nho nut-nhat chu-do no-xoa" title="Bỏ"><i class="ic ic-x-lg"></i></button></td>`;
+      <td class="actions-col"><button type="button" class="nut nut-nho nut-nhat chu-do no-xoa" title="Bỏ"></button></td>`;
     $('.than-bang-nguoi-o').appendChild(tr);
     capNhat();
   }
@@ -353,10 +351,10 @@ UI.page(() => {
     if (r && r.kt) {
       cccd.value = r.kt.CCCD; ten.value = r.kt.HoTen; if (r.kt.SoDienThoai && !sdt.value) sdt.value = r.kt.SoDienThoai;
       const o = DB.ktDangO(r.kt.MaKhachThue);
-      goiY = `<i class="ic ic-person-check chu-xanh-la"></i> Đã có hồ sơ ${DB.ma.kt(r.kt.MaKhachThue)}${r.tk ? ' · có tài khoản' : ''}${o ? ` – <span class="chu-do">đang ở phòng ${e(DB.tenPhong(o.MaPhong))}</span>` : ''}`;
+      goiY = ` Đã có hồ sơ ${DB.ma.kt(r.kt.MaKhachThue)}${r.tk ? ' · có tài khoản' : ''}${o ? ` – <span class="chu-do">đang ở phòng ${e(DB.tenPhong(o.MaPhong))}</span>` : ''}`;
     } else if (r && r.tk) {
       if (!ten.value) ten.value = r.tk.HoTen;
-      goiY = `<i class="ic ic-person-check chu-xanh-la"></i> Tài khoản ${e(r.tk.HoTen)} đã đăng ký – nhập CCCD để tạo hồ sơ, sẽ tự gắn với tài khoản này`;
+      goiY = ` Tài khoản ${e(r.tk.HoTen)} đã đăng ký – nhập CCCD để tạo hồ sơ, sẽ tự gắn với tài khoản này`;
     }
     ten.readOnly = !!(r && r.kt);
     tr.querySelector('.no-goiy').innerHTML = goiY;
@@ -379,10 +377,10 @@ UI.page(() => {
     if (r && r.tk) {
       if (!$('.o-tai-khoan-dd').value || $('.o-tai-khoan-dd').value === tkTuDong) { $('.o-tai-khoan-dd').value = tkTuDong = sdt; }
       if (!$('.dd-ho-ten').value) $('.dd-ho-ten').value = r.tk.HoTen;
-      $('.goi-y-sdt-dd').innerHTML = `<i class="ic ic-person-check chu-xanh-la"></i> Số này đã có tài khoản <b>${e(r.tk.HoTen)}</b> – sẽ liên kết, không tạo mới.`;
+      $('.goi-y-sdt-dd').innerHTML = ` Số này đã có tài khoản <b>${e(r.tk.HoTen)}</b> – sẽ liên kết, không tạo mới.`;
     } else {
       if ($('.o-tai-khoan-dd').value === tkTuDong) { $('.o-tai-khoan-dd').value = ''; tkTuDong = ''; }
-      $('.goi-y-sdt-dd').innerHTML = r && r.kt ? `<i class="ic ic-info-circle chu-thuong-hieu"></i> Đã có hồ sơ ${DB.ma.kt(r.kt.MaKhachThue)} – đã điền CCCD.` : '';
+      $('.goi-y-sdt-dd').innerHTML = r && r.kt ? ` Đã có hồ sơ ${DB.ma.kt(r.kt.MaKhachThue)} – đã điền CCCD.` : '';
     }
     capNhat();
   });
@@ -481,11 +479,11 @@ UI.page(() => {
     $('.dd-sdt').required = canSDT;
     $('.dau-sao-sdt').classList.toggle('an', !canSDT);
     $('.goi-y-tk').innerHTML = v
-      ? (tk ? `<i class="ic ic-person-check chu-xanh-la cach-phai-nho"></i>Liên kết tài khoản ${e(tk.HoTen)} · ${e(tk.SoDienThoai)}${tk.MaVaiTro !== DB.ROLE.KHACH ? ' – <span class="chu-do">không phải tài khoản Khách</span>' : ''}` : '<i class="ic ic-question-circle chu-do cach-phai-nho"></i>Không tìm thấy tài khoản này.')
-      : ktChon && ktChon.MaTaiKhoan ? `<i class="ic ic-person-check chu-xanh-la cach-phai-nho"></i>Hồ sơ đã gắn tài khoản ${e(DB.get('TaiKhoan', ktChon.MaTaiKhoan).SoDienThoai)}.`
+      ? (tk ? `Liên kết tài khoản ${e(tk.HoTen)} · ${e(tk.SoDienThoai)}${tk.MaVaiTro !== DB.ROLE.KHACH ? ' – <span class="chu-do">không phải tài khoản Khách</span>' : ''}` : 'Không tìm thấy tài khoản này.')
+      : ktChon && ktChon.MaTaiKhoan ? `Hồ sơ đã gắn tài khoản ${e(DB.get('TaiKhoan', ktChon.MaTaiKhoan).SoDienThoai)}.`
       : $('.chk-tao-tk').checked ? 'Khách có tài khoản thì xem được hóa đơn, thanh toán QR và báo sự cố. Chưa nhập email thì hệ thống dùng tạm email nội bộ, khách tự đổi sau.'
       : '<span class="chu-vang-dam">Không tạo tài khoản: khách sẽ không xem được hóa đơn trên web (có thể tạo sau ở trang Khách thuê).</span>';
-    $('.goi-y-cccd-dd').innerHTML = kCCCD ? `<i class="ic ic-info-circle chu-thuong-hieu"></i> CCCD đã có hồ sơ <b>${e(kCCCD.HoTen)}</b> – hệ thống sẽ dùng lại hồ sơ này.` : '';
+    $('.goi-y-cccd-dd').innerHTML = kCCCD ? ` CCCD đã có hồ sơ <b>${e(kCCCD.HoTen)}</b> – hệ thống sẽ dùng lại hồ sơ này.` : '';
   }
 
   $('.chon-yeu-cau').addEventListener('change', chonYC);

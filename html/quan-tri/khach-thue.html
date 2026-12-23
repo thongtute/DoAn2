@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/khach-thue.css">
 </head>
 <!-- UC-10 Quản lý khách thuê (KhachThue + NguoiO). Không xóa hẳn khách – chỉ ghi ngày rời (NguoiO.NgayRa).
@@ -19,21 +20,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item active" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item active" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -56,13 +57,11 @@
       <!--menu trái: các trang trong nhóm Cho thuê-->
       <div class="menu-trai">
         <div class="nhom-menu">Cho thuê</div>
-        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
-        <a class="menu-item" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-        <a class="menu-item active" href="khach-thue.html"><i class="ic ic-people"></i>Khách thuê</a>
+        <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
+        <a class="menu-item" href="hop-dong.html"><i class="fa-solid fa-file-lines"></i>Hợp đồng</a>
+        <a class="menu-item active" href="khach-thue.html"><i class="fa-solid fa-users"></i>Khách thuê</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
         </div>
       </div>
 
@@ -78,7 +77,7 @@
             </div>
             <div class="actions">
               <!--[JS] .nut-them-khach: mở hộp thoại thêm khách (.md-khach)-->
-              <button class="nut nut-chinh nut-them-khach"><i class="ic ic-person-plus cach-phai-nho"></i>Thêm khách</button>
+              <button class="nut nut-chinh nut-them-khach">Thêm khách</button>
             </div>
           </div>
         </div>
@@ -91,7 +90,7 @@
             <div class="the-than dem-doc-vua vien-duoi">
               <div class="filter-bar">
                 <!--[JS] .o-tim-khach: gõ là lọc theo họ tên, SĐT, CCCD, email, mã khách-->
-                <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-khach" placeholder="Họ tên, số điện thoại, số CCCD…"></div>
+                <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="o-nhap o-tim-khach" placeholder="Họ tên, số điện thoại, số CCCD…"></div>
                 <!--[JS] .chon-day-khach: JS đổ danh sách dãy trọ-->
                 <select class="o-chon chon-day-khach" aria-label="Dãy trọ"></select>
                 <!--[JS] .o-tim-phong-khach: lọc theo tên phòng đang ở-->
@@ -157,7 +156,7 @@
             <div class="cot-het">
               <label class="nhan-o" for="o-tk-lien-ket">Liên kết tài khoản đăng nhập</label>
               <div class="nhom-nhap">
-                <span class="nhan-nhom-nhap"><i class="ic ic-link-45deg"></i></span>
+                <span class="nhan-nhom-nhap"></span>
                 <input class="o-nhap o-tk-lien-ket" id="o-tk-lien-ket" name="TaiKhoanLienKet" placeholder="Số điện thoại hoặc email khách đã đăng ký…">
               </div>
               <!--[JS] .goi-y-tai-khoan: báo đã tìm thấy hay chưa tìm thấy tài khoản-->
@@ -188,7 +187,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -257,8 +255,8 @@ UI.page(() => {
         <td>${t.no ? UI.date(t.no.NgayVao) + (t.no.NgayRa ? `<div class="cell-sub">Rời ${UI.date(t.no.NgayRa)}</div>` : '') : '–'}</td>
         <td>${tk ? `<span class="trang-thai trang-thai-xanh-la" title="${e(tk.SoDienThoai + ' · ' + tk.Email)}">Đã liên kết</span>` : '<span class="trang-thai trang-thai-xam">Chưa có</span>'}</td>
         <td class="actions-col">
-          <button class="nut nut-nho nut-nhat" data-ls="${k.MaKhachThue}" title="Lịch sử thuê"><i class="ic ic-clock-history"></i></button>
-          <button class="nut nut-nho nut-nhat" data-sua="${k.MaKhachThue}" title="Sửa"><i class="ic ic-pencil"></i></button>
+          <button class="nut nut-nho nut-nhat" data-ls="${k.MaKhachThue}" title="Lịch sử thuê"><i class="fa-solid fa-clock-rotate-left"></i></button>
+          <button class="nut nut-nho nut-nhat" data-sua="${k.MaKhachThue}" title="Sửa"><i class="fa-solid fa-pen"></i></button>
         </td></tr>`;
     }).join('') || UI.emptyRow(8, 'Không có khách phù hợp.');
   }
@@ -276,8 +274,8 @@ UI.page(() => {
     const v = $('.o-tk-lien-ket').value.trim();
     const tk = DB.timTaiKhoan(v);
     $('.goi-y-tai-khoan').innerHTML = !v ? 'Không bắt buộc. Người đại diện cần có tài khoản để xem hóa đơn, thanh toán QR và báo sự cố. Xóa trống để bỏ liên kết.'
-      : tk ? `<i class="ic ic-person-check chu-xanh-la cach-phai-nho"></i>Tìm thấy: <b>${e(tk.HoTen)}</b> · ${e(tk.Email)} · vai trò ${tk.MaVaiTro === DB.ROLE.KHACH ? 'Khách' : '<span class="chu-do">không phải Khách</span>'}`
-        : '<i class="ic ic-question-circle chu-do cach-phai-nho"></i>Chưa tìm thấy tài khoản này – bỏ trống ô này và tick “Tạo tài khoản mới” bên dưới.';
+      : tk ? `Tìm thấy: <b>${e(tk.HoTen)}</b> · ${e(tk.Email)} · vai trò ${tk.MaVaiTro === DB.ROLE.KHACH ? 'Khách' : '<span class="chu-do">không phải Khách</span>'}`
+        : 'Chưa tìm thấy tài khoản này – bỏ trống ô này và tick “Tạo tài khoản mới” bên dưới.';
     // Chưa có tài khoản → cho tạo mới bằng SĐT của hồ sơ
     $('.khu-tao-tai-khoan').classList.toggle('an', !!v);
     if (v) f.elements.TaoTaiKhoan.checked = false;

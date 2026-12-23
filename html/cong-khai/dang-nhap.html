@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/cong-khai/dang-nhap.css">
 </head>
 <!-- UC-01 Đăng nhập. Khách → trang khách (html/khach/), Nhân viên & Chủ trọ → trang quản trị (html/quan-tri/).
@@ -19,10 +20,10 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="../../index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+      <a class="menu-item" href="../../index.html"><i class="fa-solid fa-magnifying-glass"></i>Tìm phòng trống</a>
     </div>
     <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
     <div class="hosokhach">
@@ -45,9 +46,9 @@
           <div class="thong-tin-gioi-thieu">
             <h2>Quản lý dãy trọ<br>gọn trong một trang web.</h2>
             <ul>
-              <li><i class="ic ic-check2-circle"></i>Ghi chỉ số điện nước, lập hóa đơn đồng loạt mỗi tháng</li>
-              <li><i class="ic ic-check2-circle"></i>Khách thanh toán qua QR, nhân viên xác nhận</li>
-              <li><i class="ic ic-check2-circle"></i>Theo dõi hợp đồng, phụ lục và sự cố đến khi xử lý xong</li>
+              <li>Ghi chỉ số điện nước, lập hóa đơn đồng loạt mỗi tháng</li>
+              <li>Khách thanh toán qua QR, nhân viên xác nhận</li>
+              <li>Theo dõi hợp đồng, phụ lục và sự cố đến khi xử lý xong</li>
             </ul>
           </div>
           <small class="chan-gioi-thieu">Đồ án 2 · Website quản lý phòng trọ</small>
@@ -65,7 +66,7 @@
             <p class="chu-mo cach-duoi-lon">Dùng số điện thoại hoặc email đã đăng ký.</p>
 
             <!--[JS] .thong-bao-loi: hiện khi sai tài khoản / mật khẩu (nội dung chữ ghi vào span)-->
-            <div class="canh-bao canh-bao-do dem-doc-vua co-nho an thong-bao-loi"><i class="ic ic-exclamation-circle cach-phai-nho"></i><span></span></div>
+            <div class="canh-bao canh-bao-do dem-doc-vua co-nho an thong-bao-loi"><span></span></div>
 
             <!--[JS] .bieu-mau-dang-nhap: UI.form() kiểm tra và gửi; hàm dangNhap() ở script cuối trang-->
             <form class="bieu-mau-dang-nhap" novalidate>
@@ -82,7 +83,7 @@
                 <div class="nhom-nhap co-kiem-tra">
                   <input type="password" class="o-nhap o-nhap-lon co-thuong o-mat-khau" id="mat-khau" name="MatKhau" required autocomplete="current-password">
                   <!--[JS] .nut-hien-mat-khau: bấm để đổi ô mật khẩu giữa ẩn và hiện-->
-                  <button type="button" class="nut nut-nhat vien nut-hien-mat-khau" aria-label="Hiện mật khẩu"><i class="ic ic-eye"></i></button>
+                  <button type="button" class="nut nut-nhat vien nut-hien-mat-khau" aria-label="Hiện mật khẩu"></button>
                   <div class="loi-nhap">Vui lòng nhập mật khẩu.</div>
                 </div>
               </div>
@@ -94,9 +95,9 @@
 
             <!--khối tài khoản dùng thử. [JS] .danh-sach-demo: dang-nhap.html đổ các nút bấm đăng nhập nhanh-->
             <div class="vien bo-goc-vua dem-trung cach-tren-lon nen-sang khoi-demo">
-              <div class="co-rat-nho chu-mo cach-duoi-vua"><i class="ic ic-cone-striped cach-phai-nho"></i>Tài khoản dùng thử (mật khẩu <b class="mono">123456</b>) – bấm để đăng nhập nhanh:</div>
+              <div class="co-rat-nho chu-mo cach-duoi-vua">Tài khoản dùng thử (mật khẩu <b class="mono">123456</b>) – bấm để đăng nhập nhanh:</div>
               <div class="xep-luoi khoang-nho danh-sach-demo"></div>
-              <div class="co-rat-nho chu-mo cach-tren-vua">Dữ liệu lưu trong trình duyệt của bạn. <a href="#" data-reset>Khôi phục dữ liệu mẫu</a></div>
+              <div class="co-rat-nho chu-mo cach-tren-vua">Dữ liệu lưu trong trình duyệt của bạn.</div>
             </div>
           </div>
         </div>
@@ -108,7 +109,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -186,7 +186,7 @@ UI.page(() => {
   $('.danh-sach-demo').innerHTML = DEMO.map(([sdt, vai, icon]) => {
     const tk = DB.find('TaiKhoan', t => t.SoDienThoai === sdt);
     return tk ? `<button type="button" class="nut nut-nho nut-nhat chu-trai xep-hang can-giua-doc khoang-vua" data-sdt="${sdt}">
-      <i class="ic ic-${icon}"></i><span class="gian-het"><b>${UI.esc(tk.HoTen)}</b> · ${vai}</span><span class="mono co-rat-nho chu-mo">${sdt}</span></button>` : '';
+      <span class="gian-het"><b>${UI.esc(tk.HoTen)}</b> · ${vai}</span><span class="mono co-rat-nho chu-mo">${sdt}</span></button>` : '';
   }).join('');
   $('.danh-sach-demo').addEventListener('click', ev => {
     const b = ev.target.closest('[data-sdt]');
@@ -200,7 +200,7 @@ UI.page(() => {
     const pw = $('.o-mat-khau');
     const hien = pw.type === 'password';
     pw.type = hien ? 'text' : 'password';
-    ev.currentTarget.innerHTML = `<i class="ic ic-eye${hien ? '-slash' : ''}"></i>`;
+    ev.currentTarget.innerHTML = ``;
   });
 });
 </script>

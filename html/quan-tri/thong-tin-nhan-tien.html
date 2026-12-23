@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/thong-tin-nhan-tien.css">
 </head>
 <!-- UC-17 Thiết lập thông tin nhận tiền (ThongTinNhanTien) – chỉ Chủ trọ sửa; nhân viên chỉ xem để đối chiếu.
@@ -19,21 +20,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item active chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -55,17 +56,16 @@
 
       <!--menu trái: các trang trong nhóm Chủ trọ-->
       <div class="menu-trai chi-chu-tro">
-        <div class="nhom-menu"><i class="ic ic-star-fill"></i>Chủ trọ</div>
-        <a class="menu-item" href="bao-cao.html"><i class="ic ic-bar-chart-line"></i>Thống kê – báo cáo</a>
-        <a class="menu-item" href="khuyen-mai.html"><i class="ic ic-percent"></i>Khuyến mãi</a>
-        <a class="menu-item" href="mau-hop-dong.html"><i class="ic ic-file-earmark-ruled"></i>Mẫu hợp đồng</a>
-        <a class="menu-item active" href="thong-tin-nhan-tien.html"><i class="ic ic-bank"></i>Thông tin nhận tiền</a>
-        <a class="menu-item" href="nhan-vien.html"><i class="ic ic-person-badge"></i>Nhân viên</a>
-        <a class="menu-item" href="tai-khoan.html"><i class="ic ic-person-lock"></i>Tài khoản</a>
+        <div class="nhom-menu"><i class="fa-solid fa-star"></i>Chủ trọ</div>
+        <a class="menu-item" href="bao-cao.html"><i class="fa-solid fa-chart-column"></i>Thống kê – báo cáo</a>
+        <a class="menu-item" href="khuyen-mai.html"><i class="fa-solid fa-percent"></i>Khuyến mãi</a>
+        <a class="menu-item" href="mau-hop-dong.html"><i class="fa-solid fa-file-contract"></i>Mẫu hợp đồng</a>
+        <a class="menu-item active" href="thong-tin-nhan-tien.html"><i class="fa-solid fa-building-columns"></i>Thông tin nhận tiền</a>
+        <a class="menu-item" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Nhân viên</a>
+        <a class="menu-item" href="tai-khoan.html"><i class="fa-solid fa-user-lock"></i>Tài khoản</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
+          <a href="#" data-reset>Khôi phục dữ liệu mẫu</a>
         </div>
       </div>
 
@@ -87,7 +87,7 @@
           <div class="cot-7-12-xl">
             <div class="o-khung khu-tai-khoan-nhan">
               <form class="the bieu-mau-nhan-tien" novalidate>
-                <div class="the-dau">Tài khoản đang dùng</div>
+                <div class="the-dau"><i class="fa-solid fa-phone"></i>Tài khoản đang dùng</div>
                 <div class="the-than">
                   <div class="hang hang-cach-trung">
                     <div class="cot-1-2-md">
@@ -100,7 +100,7 @@
                       <span class="nhan-o khoi">Ảnh mã QR</span>
                       <div class="xep-hang khoang-trung can-giua-doc">
                         <div class="qr-frame dem-vua qr-nho"></div>
-                        <label class="dropzone gian-het"><i class="ic ic-upload"></i>Tải ảnh QR từ ứng dụng ngân hàng<input type="file" name="AnhQR" accept="image/*" class="an o-anh-qr"></label>
+                        <label class="dropzone gian-het">Tải ảnh QR từ ứng dụng ngân hàng<input type="file" name="AnhQR" accept="image/*" class="an o-anh-qr"></label>
                       </div>
                       <div class="chu-goi-y">Chưa tải ảnh thì hệ thống hiện mã QR minh họa.</div>
                     </div>
@@ -118,7 +118,7 @@
           <div class="cot-5-12-xl">
             <div class="o-khung khu-xem-truoc">
               <div class="the cach-duoi-trung">
-                <div class="the-dau"><i class="ic ic-phone chu-thuong-hieu"></i>Khách sẽ thấy như sau</div>
+                <div class="the-dau">Khách sẽ thấy như sau</div>
                 <div class="the-than chu-giua">
                   <div class="qr-frame cach-duoi-vua qr-lon"></div>
                   <div class="dam xt-chu"></div>
@@ -143,7 +143,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 

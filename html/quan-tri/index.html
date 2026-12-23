@@ -7,8 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/index.css">
 </head>
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <!-- Trang đầu sau khi Nhân viên / Chủ trọ đăng nhập: gom các việc cần làm. Khối doanh thu chỉ Chủ trọ thấy -->
 <body data-area="admin" data-menu="tong-quan" data-title="Bảng điều khiển" data-root="../../">
 <!--khung trang: toàn bộ giao diện nằm trong div.baoquat-->
@@ -18,21 +21,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item active" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item active" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -55,11 +58,9 @@
       <!--menu trái: các trang trong nhóm Tổng quan-->
       <div class="menu-trai">
         <div class="nhom-menu">Tổng quan</div>
-        <a class="menu-item active" href="index.html"><i class="ic ic-grid-1x2"></i>Bảng điều khiển</a>
+        <a class="menu-item active" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Bảng điều khiển</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
         </div>
       </div>
 
@@ -91,7 +92,7 @@
           <div class="cot-7-12-xl">
             <div class="o-khung khu-viec-can-lam">
               <div class="the cao-het">
-                <div class="the-dau"><i class="ic ic-list-check chu-thuong-hieu"></i>Việc cần làm</div>
+                <div class="the-dau"><i class="fa-solid fa-briefcase"></i>Việc cần làm</div>
                 <div class="danh-sach-viec"></div>
               </div>
             </div>
@@ -102,7 +103,7 @@
               <!--khu doanh thu kỳ, chỉ Chủ trọ thấy (lớp chi-chu-tro). [JS] .tieu-de-doanh-thu, .noi-dung-doanh-thu: số đã thu, còn nợ, thanh tiến độ-->
               <div class="o-khung khu-doanh-thu chi-chu-tro">
                 <div class="the">
-                  <div class="the-dau"><i class="ic ic-cash-stack chu-thuong-hieu"></i><span class="tieu-de-doanh-thu"></span><a class="cach-trai-tu-dong co-nho" href="bao-cao.html">Báo cáo chi tiết</a></div>
+                  <div class="the-dau"><span class="tieu-de-doanh-thu"></span><a class="cach-trai-tu-dong co-nho" href="bao-cao.html">Báo cáo chi tiết</a></div>
                   <div class="the-than noi-dung-doanh-thu"></div>
                 </div>
               </div>
@@ -110,7 +111,7 @@
               <!--khu hợp đồng cần chú ý. [JS] .danh-sach-hop-dong-chu-y: hợp đồng sắp hết hạn hoặc đã hết hạn-->
               <div class="o-khung khu-hop-dong-chu-y gian-het">
                 <div class="the gian-het">
-                  <div class="the-dau"><i class="ic ic-calendar-event chu-thuong-hieu"></i>Hợp đồng cần chú ý<a class="cach-trai-tu-dong co-nho" href="hop-dong.html">Tất cả</a></div>
+                  <div class="the-dau"><i class="fa-solid fa-list-check"></i>Hợp đồng cần chú ý<a class="cach-trai-tu-dong co-nho" href="hop-dong.html">Tất cả</a></div>
                   <ul class="ds-muc ds-muc-phang danh-sach-hop-dong-chu-y"></ul>
                 </div>
               </div>
@@ -124,7 +125,7 @@
             <div class="o-khung khu-so-do">
               <div class="the cao-het">
                 <div class="the-dau">
-                  <i class="ic ic-grid-3x3-gap chu-thuong-hieu"></i>Sơ đồ phòng
+                  Sơ đồ phòng
                   <ul class="tab-thanh tab-vien tab-nho cach-trai-tu-dong khoang-nho tab-day"></ul>
                 </div>
                 <div class="the-than so-do-phong"></div>
@@ -136,7 +137,7 @@
           <div class="cot-5-12-xl">
             <div class="o-khung khu-su-co-mo">
               <div class="the the-bang cao-het">
-                <div class="the-dau"><i class="ic ic-tools chu-thuong-hieu"></i>Sự cố chưa xử lý<a class="cach-trai-tu-dong co-nho" href="su-co.html">Tất cả</a></div>
+                <div class="the-dau"><i class="fa-solid fa-money-bill-wave"></i>Sự cố chưa xử lý<a class="cach-trai-tu-dong co-nho" href="su-co.html">Tất cả</a></div>
                 <div class="bang-cuon">
                   <table class="bang bang-di-chuot"><tbody class="bang-su-co-mo"></tbody></table>
                 </div>
@@ -154,7 +155,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -197,8 +197,8 @@ UI.page(() => {
   $('.chon-day-tong-quan').addEventListener('change', () => { UI.store.set('dash.loc', $('.chon-day-tong-quan').value); if ($('.chon-day-tong-quan').value) dayBoard = $('.chon-day-tong-quan').value; render(); });
 
   const tenNgan = s => { const p = s.split(' '); return p.slice(0, -1).map(x => x[0]).join('.') + '.' + p[p.length - 1]; };
-  const stat = (icon, tone, value, label) => `<div class="cot-1-2-sm cot-1-4-xl"><div class="the"><div class="so-lieu-the"><div class="so-lieu-bieu-tuong ${tone}"><i class="ic ic-${icon}"></i></div><div><div class="so-lieu-gia-tri">${value}</div><div class="so-lieu-nhan">${label}</div></div></div></div></div>`;
-  const todo = (href, icon, tone, t, d) => `<a class="todo" href="${href}"><span class="so-lieu-bieu-tuong ${tone}"><i class="ic ic-${icon}"></i></span><div><div class="t">${t}</div><div class="d">${d}</div></div><i class="ic ic-chevron-right"></i></a>`;
+  const stat = UI.statCard;
+  const todo = UI.todoItem;
 
   function render() {
     const loc = $('.chon-day-tong-quan').value;
@@ -208,41 +208,41 @@ UI.page(() => {
     const hoaDon = DB.all('HoaDon').filter(h => theoDay(DB.get('HopDong', h.MaHopDong).MaPhong));
     const no = hoaDon.filter(h => DB.hdnConLai(h) > 0), quaHan = no.filter(h => DB.hdnTrangThai(h) === 'Quá hạn');
     $('.luoi-so-lieu').innerHTML =
-      stat('house-check', '', `${thue}<small class="co-thuong chu-mo khong-dam"> / ${phong.length}</small>`, `Phòng đang thuê · lấp đầy ${phong.length ? (thue / phong.length * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) : 0}%`) +
+      stat('house-circle-check', '', `${thue}<small class="co-thuong chu-mo khong-dam"> / ${phong.length}</small>`, `Phòng đang thuê · lấp đầy ${phong.length ? (thue / phong.length * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) : 0}%`) +
       stat('door-open', 'green', trong, 'Phòng trống, đang hiển thị trên web') +
-      stat('cone-striped', 'amber', sua, 'Phòng đang sửa chữa') +
-      stat('receipt-cutoff', 'red', no.length, `Hóa đơn chưa thu đủ${quaHan.length ? ' · ' + quaHan.length + ' quá hạn' : ''}`);
+      stat('screwdriver-wrench', 'amber', sua, 'Phòng đang sửa chữa') +
+      stat('file-invoice-dollar', 'red', no.length, `Hóa đơn chưa thu đủ${quaHan.length ? ' · ' + quaHan.length + ' quá hạn' : ''}`);
 
     // ----- Việc cần làm -----
     const items = [];
     const scCho = DB.where('SuCo', s => s.TrangThai === 'Chờ tiếp nhận' && (!loc || s.MaDayTro === +loc)).sort((a, b) => (b.MucDo === 'Khẩn cấp') - (a.MucDo === 'Khẩn cấp') || b.ThoiGianBao.localeCompare(a.ThoiGianBao));
     const khan = scCho.filter(s => s.MucDo === 'Khẩn cấp');
-    if (khan.length) items.push(todo('su-co.html', 'exclamation-octagon', 'red', `${khan.length} sự cố khẩn cấp chưa tiếp nhận`, `${e(khan[0].TieuDe)} – ${e(khan[0].MaPhong ? DB.tenPhong(khan[0].MaPhong) : 'khu vực chung ' + DB.tenDay(khan[0].MaDayTro))} · ${UI.relTime(khan[0].ThoiGianBao)}`));
-    if (scCho.length > khan.length) items.push(todo('su-co.html', 'tools', 'amber', `${scCho.length - khan.length} sự cố chờ tiếp nhận`, scCho.filter(s => s.MucDo !== 'Khẩn cấp').slice(0, 3).map(s => e(s.TieuDe)).join(' · ')));
+    if (khan.length) items.push(todo('su-co.html', 'triangle-exclamation', 'red', `${khan.length} sự cố khẩn cấp chưa tiếp nhận`, `${e(khan[0].TieuDe)} – ${e(khan[0].MaPhong ? DB.tenPhong(khan[0].MaPhong) : 'khu vực chung ' + DB.tenDay(khan[0].MaDayTro))} · ${UI.relTime(khan[0].ThoiGianBao)}`));
+    if (scCho.length > khan.length) items.push(todo('su-co.html', 'screwdriver-wrench', 'amber', `${scCho.length - khan.length} sự cố chờ tiếp nhận`, scCho.filter(s => s.MucDo !== 'Khẩn cấp').slice(0, 3).map(s => e(s.TieuDe)).join(' · ')));
     const yc = DB.where('YeuCauThue', y => y.TrangThai === 'Chờ duyệt' && theoDay(y.MaPhong));
     if (yc.length) {
       const dem = {}; yc.forEach(y => { const t = DB.tenPhong(y.MaPhong); dem[t] = (dem[t] || 0) + 1; });
-      items.push(todo('yeu-cau-thue.html', 'inbox', '', `${yc.length} yêu cầu thuê chờ duyệt`, Object.entries(dem).map(([t, n]) => n > 1 ? `${t} (${n} yêu cầu)` : t).join(', ') + ' · cần gọi hẹn xem phòng'));
+      items.push(todo('yeu-cau-thue.html', 'address-card', '', `${yc.length} yêu cầu thuê chờ duyệt`, Object.entries(dem).map(([t, n]) => n > 1 ? `${t} (${n} yêu cầu)` : t).join(', ') + ' · cần gọi hẹn xem phòng'));
     }
     const ycDuyet = DB.where('YeuCauThue', y => y.TrangThai === 'Đã duyệt' && !DB.find('HopDong', h => h.MaYeuCau === y.MaYeuCau) && DB.get('PhongTro', y.MaPhong).TrangThai === 'Trống' && theoDay(y.MaPhong));
-    if (ycDuyet.length) items.push(todo('hop-dong-lap.html?yc=' + ycDuyet[0].MaYeuCau, 'file-earmark-plus', 'green', `${ycDuyet.length} yêu cầu đã duyệt chờ lập hợp đồng`, ycDuyet.map(y => `${DB.tenPhong(y.MaPhong)} – ${e(DB.get('TaiKhoan', y.MaTaiKhoan).HoTen)}`).join(' · ')));
+    if (ycDuyet.length) items.push(todo('hop-dong-lap.html?yc=' + ycDuyet[0].MaYeuCau, 'file-signature', 'green', `${ycDuyet.length} yêu cầu đã duyệt chờ lập hợp đồng`, ycDuyet.map(y => `${DB.tenPhong(y.MaPhong)} – ${e(DB.get('TaiKhoan', y.MaTaiKhoan).HoTen)}`).join(' · ')));
     const ck = DB.where('ThanhToan', x => x.TrangThai === 'Chờ xác nhận' && theoDay(DB.get('HopDong', DB.get('HoaDon', x.MaHoaDon).MaHopDong).MaPhong));
-    if (ck.length) items.push(todo('xac-nhan-thanh-toan.html', 'qr-code', 'amber', `${ck.length} giao dịch chuyển khoản chờ xác nhận`, `Tổng ${UI.money(ck.reduce((t, x) => t + x.SoTien, 0))} · đối chiếu với tài khoản ${e(DB.ttntHienTai().NganHang)}`));
+    if (ck.length) items.push(todo('xac-nhan-thanh-toan.html', 'qrcode', 'amber', `${ck.length} giao dịch chuyển khoản chờ xác nhận`, `Tổng ${UI.money(ck.reduce((t, x) => t + x.SoTien, 0))} · đối chiếu với tài khoản ${e(DB.ttntHienTai().NganHang)}`));
     const ky = DB.hdTrongKy(tP, nP, loc);
     const chuaGhi = ky.filter(x => !DB.chiSo(x.hd.MaHopDong, tP, nP));
     if (chuaGhi.length) {
       const dem = {}; chuaGhi.forEach(x => { const t = DB.tenDay(x.phong.MaDayTro); dem[t] = (dem[t] || 0) + 1; });
-      items.push(todo(`chi-so-dien-nuoc.html?ky=${nP}-${DB.pad(tP)}&day=${chuaGhi[0].phong.MaDayTro}`, 'speedometer2', 'gray', `${chuaGhi.length} phòng chưa ghi chỉ số tháng ${tP}`, Object.entries(dem).map(([t, n]) => `${t}: ${n} phòng`).join(' · ') + ' – chưa thể lập hóa đơn'));
+      items.push(todo(`chi-so-dien-nuoc.html?ky=${nP}-${DB.pad(tP)}&day=${chuaGhi[0].phong.MaDayTro}`, 'gauge-high', 'gray', `${chuaGhi.length} phòng chưa ghi chỉ số tháng ${tP}`, Object.entries(dem).map(([t, n]) => `${t}: ${n} phòng`).join(' · ') + ' – chưa thể lập hóa đơn'));
     }
     const choLap = ky.filter(x => DB.chiSo(x.hd.MaHopDong, tP, nP) && !DB.find('HoaDon', h => h.MaHopDong === x.hd.MaHopDong && h.Thang === tP && h.Nam === nP));
     if (choLap.length) items.push(todo(`hoa-don-lap.html?ky=${nP}-${DB.pad(tP)}&day=${choLap[0].phong.MaDayTro}`, 'receipt', '', `${choLap.length} phòng đã ghi chỉ số, chờ lập hóa đơn tháng ${tP}`, choLap.slice(0, 8).map(x => x.phong.TenPhong).join(', ') + (choLap.length > 8 ? '…' : '')));
-    if (quaHan.length) items.push(todo('hoa-don.html?tab=Quá hạn', 'exclamation-circle', 'red', `${quaHan.length} hóa đơn quá hạn`, quaHan.slice(0, 3).map(h => `${DB.ma.hdn(h.MaHoaDon)} (${DB.tenPhong(DB.get('HopDong', h.MaHopDong).MaPhong)}) ${UI.money(DB.hdnConLai(h))}`).join(' · ')));
+    if (quaHan.length) items.push(todo('hoa-don.html?tab=Quá hạn', 'circle-exclamation', 'red', `${quaHan.length} hóa đơn quá hạn`, quaHan.slice(0, 3).map(h => `${DB.ma.hdn(h.MaHoaDon)} (${DB.tenPhong(DB.get('HopDong', h.MaHopDong).MaPhong)}) ${UI.money(DB.hdnConLai(h))}`).join(' · ')));
     const hdCY = DB.where('HopDong', h => DB.hdDangThue(h) && DB.hdConLai(h) <= 30 && theoDay(h.MaPhong)).sort((a, b) => DB.hdConLai(a) - DB.hdConLai(b));
     if (hdCY.length) {
       const het = hdCY.filter(h => DB.hdConLai(h) < 0).length;
-      items.push(todo('hop-dong.html?tab=Sắp hết hạn', 'calendar-x', 'amber', `${hdCY.length - het} hợp đồng sắp hết hạn${het ? `, ${het} đã hết hạn` : ''}`, hdCY.slice(0, 2).map(h => `${DB.ma.hd(h.MaHopDong)} (${DB.tenPhong(h.MaPhong)}) ${UI.daysText(DB.hdConLai(h))}`).join(' · ')));
+      items.push(todo('hop-dong.html?tab=Sắp hết hạn', 'calendar-xmark', 'amber', `${hdCY.length - het} hợp đồng sắp hết hạn${het ? `, ${het} đã hết hạn` : ''}`, hdCY.slice(0, 2).map(h => `${DB.ma.hd(h.MaHopDong)} (${DB.tenPhong(h.MaPhong)}) ${UI.daysText(DB.hdConLai(h))}`).join(' · ')));
     }
-    $('.danh-sach-viec').innerHTML = items.join('') || '<div class="empty"><i class="ic ic-emoji-sunglasses"></i><div class="dam-vua chu-thuong">Không còn việc tồn đọng</div></div>';
+    $('.danh-sach-viec').innerHTML = items.join('') || '<div class="empty"><div class="dam-vua chu-thuong">Không còn việc tồn đọng</div></div>';
 
     // ----- Doanh thu kỳ (chủ trọ) -----
     if (isOwner && $('.khu-doanh-thu')) {

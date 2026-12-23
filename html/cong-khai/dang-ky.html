@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/cong-khai/dang-ky.css">
 </head>
 <!-- UC-02 Đăng ký tài khoản → bảng TaiKhoan, vai trò Khách. SĐT và Email là duy nhất -->
@@ -18,10 +19,10 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="../../index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="../../index.html"><i class="ic ic-search"></i>Tìm phòng trống</a>
+      <a class="menu-item" href="../../index.html"><i class="fa-solid fa-magnifying-glass"></i>Tìm phòng trống</a>
     </div>
     <!--[JS] khung-khach.js: đã đăng nhập thì ẩn hai nút này, hiện phần tài khoản-->
     <div class="hosokhach">
@@ -44,9 +45,9 @@
           <div class="thong-tin-gioi-thieu">
             <h2>Tạo tài khoản để<br>gửi yêu cầu thuê phòng.</h2>
             <ul>
-              <li><i class="ic ic-1-circle"></i>Chọn phòng trống, gửi yêu cầu và hẹn giờ xem phòng</li>
-              <li><i class="ic ic-2-circle"></i>Theo dõi yêu cầu: Chờ duyệt, Đã duyệt hoặc Từ chối</li>
-              <li><i class="ic ic-3-circle"></i>Khi ký hợp đồng, cùng tài khoản này xem hóa đơn và báo sự cố</li>
+              <li>Chọn phòng trống, gửi yêu cầu và hẹn giờ xem phòng</li>
+              <li>Theo dõi yêu cầu: Chờ duyệt, Đã duyệt hoặc Từ chối</li>
+              <li>Khi ký hợp đồng, cùng tài khoản này xem hóa đơn và báo sự cố</li>
             </ul>
           </div>
           <small class="chan-gioi-thieu">Tài khoản nhân viên do chủ trọ cấp, không tự đăng ký.</small>
@@ -61,7 +62,7 @@
             <p class="chu-mo cach-duoi-lon">Miễn phí, chỉ mất một phút.</p>
 
             <!--[JS] .thong-bao-loi: hiện khi đăng ký bị từ chối (SĐT / email trùng, dữ liệu sai)-->
-            <div class="canh-bao canh-bao-do dem-doc-vua co-nho an thong-bao-loi"><i class="ic ic-exclamation-circle cach-phai-nho"></i><span></span></div>
+            <div class="canh-bao canh-bao-do dem-doc-vua co-nho an thong-bao-loi"><span></span></div>
 
             <!--[JS] .bieu-mau-dang-ky: UI.form() kiểm tra; mã trong script cuối trang gọi DB.dangKy() và đăng nhập luôn-->
             <form class="bieu-mau-dang-ky" novalidate>
@@ -119,7 +120,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 

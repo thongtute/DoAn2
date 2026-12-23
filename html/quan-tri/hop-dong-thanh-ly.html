@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/hop-dong-thanh-ly.css">
 </head>
 <!-- UC-11 Kết thúc hợp đồng khi trả phòng (quyết toán, hoàn cọc).
@@ -21,21 +22,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item active" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item active" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -58,13 +59,11 @@
       <!--menu trái: các trang trong nhóm Cho thuê-->
       <div class="menu-trai">
         <div class="nhom-menu">Cho thuê</div>
-        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
-        <a class="menu-item active" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-        <a class="menu-item" href="khach-thue.html"><i class="ic ic-people"></i>Khách thuê</a>
+        <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
+        <a class="menu-item active" href="hop-dong.html"><i class="fa-solid fa-file-lines"></i>Hợp đồng</a>
+        <a class="menu-item" href="khach-thue.html"><i class="fa-solid fa-users"></i>Khách thuê</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
         </div>
       </div>
 
@@ -154,13 +153,13 @@
               <div class="cot-1-3-xl">
                 <!--cột quyết toán cọc. [JS] .bang-quyet-toan: các dòng cọc, nợ, hóa đơn cuối, hoàn/thu thêm; .canh-bao-thieu-coc; .canh-bao-loi-tl; .mo-ta-sau-khi-tl-->
                 <div class="the sticky-side">
-                  <div class="the-dau"><i class="ic ic-calculator chu-thuong-hieu"></i>Quyết toán tiền cọc</div>
+                  <div class="the-dau"><i class="fa-solid fa-calculator"></i>Quyết toán tiền cọc</div>
                   <div class="the-than">
                     <ul class="sum-list bang-quyet-toan"></ul>
                     <div class="canh-bao canh-bao-do co-rat-nho cach-tren-vua an canh-bao-thieu-coc">Cọc không đủ: phần còn thiếu nằm lại trên hóa đơn cuối để khách thanh toán.</div>
                     <div class="canh-bao canh-bao-do co-rat-nho cach-tren-vua an canh-bao-loi-tl"></div>
                     <div class="co-rat-nho chu-mo cach-doc-trung mo-ta-sau-khi-tl"></div>
-                    <button class="nut nut-do rong-het cach-duoi-vua"><i class="ic ic-check2-square cach-phai-nho"></i>Xác nhận thanh lý</button>
+                    <button class="nut nut-do rong-het cach-duoi-vua">Xác nhận thanh lý</button>
                     <!--[JS] .nut-huy-thanh-ly: đặt đường dẫn về chi tiết hợp đồng-->
                     <a class="nut nut-nhat rong-het nut-huy-thanh-ly" href="#">Hủy</a>
                   </div>
@@ -177,7 +176,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -212,7 +210,7 @@ UI.page(() => {
   const id = +UI.param('id');
   const hd0 = DB.get('HopDong', id);
   if (!hd0 || !DB.hdDangThue(hd0)) {
-    $('.cot-doc').innerHTML = `<div class="o-khung bi-chan"><div class="icon-tron"><i class="ic ic-file-earmark-x"></i></div><h5 class="dam">${hd0 ? 'Hợp đồng đã được thanh lý' : 'Không tìm thấy hợp đồng'}</h5>
+    $('.cot-doc').innerHTML = `<div class="o-khung bi-chan"><div class="icon-tron"></div><h5 class="dam">${hd0 ? 'Hợp đồng đã được thanh lý' : 'Không tìm thấy hợp đồng'}</h5>
       <a class="nut nut-chinh" href="${hd0 ? 'hop-dong-chi-tiet.html?id=' + id : 'hop-dong.html'}">${hd0 ? 'Xem hợp đồng' : 'Về danh sách hợp đồng'}</a></div>`;
     return;
   }
@@ -246,9 +244,9 @@ UI.page(() => {
 
     const left = DB.diffDays(hd0.NgayKetThuc, k.ngay);
     $('.canh-bao-thanh-ly').innerHTML = k.truocHan && k.thuHoi > 0
-      ? `<div class="o-khung"><div class="canh-bao canh-bao-vang xep-hang khoang-vua co-nho cach-duoi-khong"><i class="ic ic-exclamation-triangle"></i><div><b>Trả phòng trước hạn</b> (còn ${left} ngày) trong khi đang hưởng khuyến mãi → thu hồi toàn bộ số tiền đã được giảm (${UI.money(k.thuHoi)}).</div></div></div>`
+      ? `<div class="o-khung"><div class="canh-bao canh-bao-vang xep-hang khoang-vua co-nho cach-duoi-khong"><div><b>Trả phòng trước hạn</b> (còn ${left} ngày) trong khi đang hưởng khuyến mãi → thu hồi toàn bộ số tiền đã được giảm (${UI.money(k.thuHoi)}).</div></div></div>`
       : k.truocHan ? `<div class="o-khung"><div class="canh-bao canh-bao-xanh co-nho cach-duoi-khong">Trả phòng trước hạn ${left} ngày – hợp đồng không có khuyến mãi nên không phải thu hồi.</div></div>`
-      : `<div class="o-khung"><div class="canh-bao canh-bao-xanh-la co-nho cach-duoi-khong"><i class="ic ic-check2-circle cach-phai-nho"></i>Trả phòng đúng hoặc sau hạn – không thu hồi khuyến mãi.</div></div>`;
+      : `<div class="o-khung"><div class="canh-bao canh-bao-xanh-la co-nho cach-duoi-khong">Trả phòng đúng hoặc sau hạn – không thu hồi khuyến mãi.</div></div>`;
 
     $('.than-bang-dong-cuoi').innerHTML = k.lines.map(l => `<tr><td>${e(l.LoaiKhoan)}</td><td>${e(l.NoiDung)}${l.SoLuong > 1 && l.LoaiKhoan !== 'Phụ thu' ? ` · ${UI.num(l.SoLuong)} × ${UI.num(l.DonGia)}` : ''}</td><td class="chu-phai money">${UI.num(l.ThanhTien)}</td></tr>`).join('');
     $('.tong-cuoi').textContent = UI.num(k.tongCuoi);

@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/hop-dong.css">
 </head>
 <!-- UC-11 Quản lý hợp đồng: tra cứu theo mã, phòng, người đại diện.
@@ -19,21 +20,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item active" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item active" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -56,13 +57,11 @@
       <!--menu trái: các trang trong nhóm Cho thuê-->
       <div class="menu-trai">
         <div class="nhom-menu">Cho thuê</div>
-        <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
-        <a class="menu-item active" href="hop-dong.html"><i class="ic ic-file-earmark-text"></i>Hợp đồng</a>
-        <a class="menu-item" href="khach-thue.html"><i class="ic ic-people"></i>Khách thuê</a>
+        <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Yêu cầu thuê<span class="so-dem huy-hieu bo-goc-tron huy-hieu-xanh an" data-dem="yeu-cau-thue"></span></a>
+        <a class="menu-item active" href="hop-dong.html"><i class="fa-solid fa-file-lines"></i>Hợp đồng</a>
+        <a class="menu-item" href="khach-thue.html"><i class="fa-solid fa-users"></i>Khách thuê</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
         </div>
       </div>
 
@@ -77,7 +76,7 @@
               <p>Hợp đồng đã ký không sửa trực tiếp – mọi thay đổi lập bằng phụ lục.</p>
             </div>
             <div class="actions">
-              <a class="nut nut-chinh nut-lap-hop-dong" href="hop-dong-lap.html"><i class="ic ic-file-earmark-plus cach-phai-nho"></i>Lập hợp đồng</a>
+              <a class="nut nut-chinh nut-lap-hop-dong" href="hop-dong-lap.html">Lập hợp đồng</a>
             </div>
           </div>
         </div>
@@ -90,7 +89,7 @@
             <div class="the-than dem-doc-vua vien-duoi">
               <div class="filter-bar">
                 <!--[JS] .o-tim-hop-dong: gõ là lọc theo mã HĐ, phòng, người đại diện-->
-                <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-hop-dong" placeholder="Mã hợp đồng, phòng, người đại diện…"></div>
+                <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="o-nhap o-tim-hop-dong" placeholder="Mã hợp đồng, phòng, người đại diện…"></div>
                 <!--[JS] .chon-day-hop-dong: JS đổ danh sách dãy trọ-->
                 <select class="o-chon chon-day-hop-dong" aria-label="Dãy trọ"></select>
               </div>
@@ -116,7 +115,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -166,13 +164,13 @@ UI.page(() => {
     $('.than-bang-hop-dong').innerHTML = rows.map(h => {
       const p = DB.get('PhongTro', h.MaPhong), tt = DB.hdTrangThai(h), left = DB.hdConLai(h);
       let act;
-      if (tt === 'Đã thanh lý') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="ic ic-printer"></i></a>`;
+      if (tt === 'Đã thanh lý') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="fa-solid fa-eye"></i></a><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="fa-solid fa-print"></i></a>`;
       else if (tt === 'Hết hạn') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="nut nut-nho nut-nhe" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}">Thanh lý</a>`;
-      else if (tt === 'Sắp hết hạn') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a>`;
-      else act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="ic ic-eye"></i></a><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="ic ic-printer"></i></a>
-        <div class="menu-tha trong-dong-khoi"><button class="nut nut-nho nut-nhat" data-mo="menu-tha"><i class="ic ic-three-dots"></i></button><ul class="menu-tha-noi-dung menu-tha-phai">
-        <li><a class="menu-tha-muc" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=1"><i class="ic ic-file-earmark-plus cach-phai-vua"></i>Lập phụ lục</a></li>
-        <li><a class="menu-tha-muc chu-do" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}"><i class="ic ic-box-arrow-right cach-phai-vua"></i>Thanh lý (trả phòng)</a></li></ul></div>`;
+      else if (tt === 'Sắp hết hạn') act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=Gia hạn hợp đồng">Gia hạn</a><a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="fa-solid fa-eye"></i></a>`;
+      else act = `<a class="nut nut-nho nut-nhat" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}" title="Xem"><i class="fa-solid fa-eye"></i></a><a class="nut nut-nho nut-nhat" href="../in/hop-dong.html?id=${h.MaHopDong}" target="_blank" title="In"><i class="fa-solid fa-print"></i></a>
+        <div class="menu-tha trong-dong-khoi"><button class="nut nut-nho nut-nhat" data-mo="menu-tha"><i class="fa-solid fa-ellipsis"></i></button><ul class="menu-tha-noi-dung menu-tha-phai">
+        <li><a class="menu-tha-muc" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}&phuluc=1">Lập phụ lục</a></li>
+        <li><a class="menu-tha-muc chu-do" href="hop-dong-thanh-ly.html?id=${h.MaHopDong}">Thanh lý (trả phòng)</a></li></ul></div>`;
       return `<tr class="${tt === 'Đã thanh lý' ? 'row-muted' : tt === 'Hết hạn' ? 'row-urgent' : ''}">
         <td><a class="cell-main" href="hop-dong-chi-tiet.html?id=${h.MaHopDong}">${DB.ma.hd(h.MaHopDong)}</a></td>
         <td><div class="cell-main chu-thuong">${e(p.TenPhong)}</div><div class="cell-sub">${e(DB.tenDay(p.MaDayTro))}</div></td>

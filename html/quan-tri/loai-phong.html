@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../../css/chung.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../../css/quan-tri/loai-phong.css">
 </head>
 <!-- UC-08 Quản lý loại phòng (bảng LoaiPhong). Tên loại duy nhất; không xóa loại còn phòng.
@@ -19,21 +20,21 @@
   <header class="tieudetrang">
     <div class="bentraitieude">
       <a class="logo-tieude" href="index.html">
-        <span class="logo"><i class="ic ic-house-heart-fill"></i></span>
+        <span class="logo"><i class="fa-solid fa-house"></i></span>
         <span class="ten-nha-tro">Nhà Trọ An Cư</span>
       </a>
-      <a class="menu-item" href="index.html"><i class="ic ic-grid-1x2"></i>Tổng quan</a>
-      <a class="menu-item" href="yeu-cau-thue.html"><i class="ic ic-inbox"></i>Cho thuê</a>
-      <a class="menu-item active" href="day-tro.html"><i class="ic ic-buildings"></i>Nhà trọ</a>
-      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="ic ic-receipt"></i>Hằng tháng</a>
+      <a class="menu-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Tổng quan</a>
+      <a class="menu-item" href="yeu-cau-thue.html"><i class="fa-solid fa-inbox"></i>Cho thuê</a>
+      <a class="menu-item active" href="day-tro.html"><i class="fa-solid fa-building"></i>Nhà trọ</a>
+      <a class="menu-item" href="chi-so-dien-nuoc.html"><i class="fa-solid fa-receipt"></i>Hằng tháng</a>
       <!--[JS] khung-quan-tri.js: nhân viên không thấy mục Chủ trọ (lớp .chi-chu-tro bị xóa)-->
-      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="ic ic-star-fill"></i>Chủ trọ</a>
+      <a class="menu-item chi-chu-tro" href="bao-cao.html"><i class="fa-solid fa-star"></i>Chủ trọ</a>
     </div>
     <!--khu tài khoản: chuông thông báo, ảnh đại diện, tên, đổi mật khẩu, đăng xuất-->
     <div class="hosokhach">
       <!--chuông "Việc cần xử lý". [JS] khung-quan-tri.js: .dot hiện khi có việc mới; .danh-sach-thong-bao do JS vẽ-->
       <div class="menu-tha">
-        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><i class="ic ic-bell"></i><span class="dot an"></span></button>
+        <button class="chuong-thong-bao" type="button" data-mo="menu-tha" aria-label="Thông báo"><span class="dot an"></span></button>
         <div class="menu-tha-noi-dung menu-tha-phai bong-nho dem-khong khung-chuong-thong-bao">
           <div class="dem-ngang-trung dem-doc-vua vien-duoi dam-vua">Việc cần xử lý</div>
           <div class="danh-sach-thong-bao"></div>
@@ -56,14 +57,12 @@
       <!--menu trái: các trang trong nhóm Nhà trọ-->
       <div class="menu-trai">
         <div class="nhom-menu">Nhà trọ</div>
-        <a class="menu-item" href="day-tro.html"><i class="ic ic-buildings"></i>Dãy trọ</a>
-        <a class="menu-item active" href="loai-phong.html"><i class="ic ic-collection"></i>Loại phòng</a>
-        <a class="menu-item" href="phong.html"><i class="ic ic-door-open"></i>Phòng trọ</a>
-        <a class="menu-item" href="dich-vu.html"><i class="ic ic-plug"></i>Dịch vụ &amp; đơn giá</a>
+        <a class="menu-item" href="day-tro.html"><i class="fa-solid fa-building"></i>Dãy trọ</a>
+        <a class="menu-item active" href="loai-phong.html"><i class="fa-solid fa-layer-group"></i>Loại phòng</a>
+        <a class="menu-item" href="phong.html"><i class="fa-solid fa-door-open"></i>Phòng trọ</a>
+        <a class="menu-item" href="dich-vu.html"><i class="fa-solid fa-plug"></i>Dịch vụ &amp; đơn giá</a>
         <div class="chan-menu-trai">
-          <a href="../../index.html" target="_blank"><i class="ic ic-globe2 cach-phai-nho"></i>Xem trang tìm phòng</a>
-          <a href="#" data-reset><i class="ic ic-arrow-counterclockwise cach-phai-nho"></i>Khôi phục dữ liệu mẫu</a>
-          <span>Bản demo · dữ liệu lưu trong trình duyệt</span>
+          <a href="../../index.html" target="_blank">Xem trang tìm phòng</a>
         </div>
       </div>
 
@@ -79,9 +78,9 @@
             </div>
             <div class="actions">
               <!--[JS] .o-tim-loai: gõ là lọc theo mã hoặc tên loại-->
-              <div class="search-box"><i class="ic ic-search"></i><input class="o-nhap o-tim-loai" placeholder="Tìm theo mã hoặc tên loại…"></div>
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="o-nhap o-tim-loai" placeholder="Tìm theo mã hoặc tên loại…"></div>
               <!--[JS] .nut-them-loai: mở hộp thoại thêm loại (.md-loai-phong)-->
-              <button class="nut nut-chinh nut-them-loai"><i class="ic ic-plus-lg cach-phai-nho"></i>Thêm loại phòng</button>
+              <button class="nut nut-chinh nut-them-loai">Thêm loại phòng</button>
             </div>
           </div>
         </div>
@@ -138,7 +137,6 @@
   <!--chân trang-->
   <div class="chan-trang">
     <div>An Cư – Đồ án 2 · Website quản lý phòng trọ</div>
-    <div>Bản demo · dữ liệu lưu trong trình duyệt</div>
   </div>
 </div>
 
@@ -182,9 +180,9 @@ UI.page(() => {
         <td class="chu-phai money">${l.GiaThamKhao != null ? UI.money(l.GiaThamKhao) : '–'}</td><td class="chu-phai">${l.SoNguoiToiDaMacDinh ?? '–'}</td>
         <td class="chu-phai">${n ? `<a href="phong.html?loai=${l.MaLoaiPhong}">${n}</a>` : 0}</td>
         <td class="actions-col">
-          <button class="nut nut-nho nut-nhat" data-sua="${l.MaLoaiPhong}" title="Sửa"><i class="ic ic-pencil"></i></button>
-          ${n ? `<span title="Không xóa được: còn ${n} phòng thuộc loại này"><button class="nut nut-nho nut-nhat" disabled><i class="ic ic-trash"></i></button></span>`
-              : `<button class="nut nut-nho nut-nhat chu-do" data-xoa="${l.MaLoaiPhong}" title="Xóa"><i class="ic ic-trash"></i></button>`}
+          <button class="nut nut-nho nut-nhat" data-sua="${l.MaLoaiPhong}" title="Sửa"><i class="fa-solid fa-pen"></i></button>
+          ${n ? `<span title="Không xóa được: còn ${n} phòng thuộc loại này"><button class="nut nut-nho nut-nhat" disabled><i class="fa-solid fa-trash"></i></button></span>`
+              : `<button class="nut nut-nho nut-nhat chu-do" data-xoa="${l.MaLoaiPhong}" title="Xóa"><i class="fa-solid fa-trash"></i></button>`}
         </td></tr>`;
     }).join('') || UI.emptyRow(7, 'Không tìm thấy loại phòng.');
   }
